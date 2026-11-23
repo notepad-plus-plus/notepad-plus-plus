@@ -18,10 +18,14 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-#include <windows.h>
-#include <dbghelp.h>
-#include <shlwapi.h>
 #include "MiniDumper.h"
+
+#include <windows.h>
+
+#include <dbghelp.h>
+
+#include <string>
+#include <string_view>
 
 typedef BOOL(WINAPI* MINIDUMPWRITEDUMP)(HANDLE hProcess, DWORD dwPid, HANDLE hFile, MINIDUMP_TYPE DumpType,
 	const PMINIDUMP_EXCEPTION_INFORMATION ExceptionParam,
@@ -30,10 +34,10 @@ typedef BOOL(WINAPI* MINIDUMPWRITEDUMP)(HANDLE hProcess, DWORD dwPid, HANDLE hFi
 	);
 
 static const wchar_t msgTitle[] = L"Notepad++ crash analysis";
-static const wchar_t nppDumpName[] = L"NppDump";
-static const wchar_t nppDumpDateId[] = L"_yyyymmdd_hhmmss";
-static const wchar_t nppDumpExt[] = L".dmp";
-static constexpr size_t nppDumpPathEndingLen = _countof(nppDumpName) - 1 + _countof(nppDumpDateId) - 1 + _countof(nppDumpExt) - 1;
+static constexpr std::wstring_view nppDumpName = L"NppDump";
+static constexpr std::wstring_view nppDumpDateId = L"_yyyymmdd_hhmmss";
+static constexpr std::wstring_view nppDumpExt = L".dmp";
+static constexpr size_t nppDumpPathEndingLen = nppDumpName.length() + nppDumpDateId.length() + nppDumpExt.length();
 
 
 // important note:
@@ -78,9 +82,9 @@ bool MiniDumper::writeDump(EXCEPTION_POINTERS* pExceptionInfo, SYSTEMTIME stExc)
 				else
 				{
 					int nWCharsWritten = wsprintfW(_dumppath.data() + dwTempPathLen, L"%s_%04u%02u%02u_%02u%02u%02u%s",
-						nppDumpName,
+						nppDumpName.data(),
 						stExc.wYear, stExc.wMonth, stExc.wDay, stExc.wHour, stExc.wMinute, stExc.wSecond,
-						nppDumpExt);
+						nppDumpExt.data());
 
 					if (nWCharsWritten == nppDumpPathEndingLen)
 						_dumppath.resize(dwTempPathLen + nWCharsWritten);

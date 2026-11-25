@@ -865,7 +865,7 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 					}
 					else // Not Notepad++, we open it here
 					{
-						docOpenInNewInstance(isInCtrlStat?TransferClone:TransferMove, p.x, p.y);
+						docOpenInNewInstance(isInCtrlStat?TransferClone:TransferMove, &p);
 					}
 				}
 			}

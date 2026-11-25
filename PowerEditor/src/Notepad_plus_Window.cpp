@@ -128,7 +128,18 @@ void Notepad_plus_Window::init(HINSTANCE hInst, HWND parent, const wchar_t *cmdL
 
 	if (cmdLineParams->isPointValid())
 	{
-		::MoveWindow(_hSelf, cmdLineParams->_point.x, cmdLineParams->_point.y, nppGUI._appPos.right, nppGUI._appPos.bottom, TRUE);
+		// Keep a part of the title bar on the screen, so that the window can still be reached
+		POINT pt = cmdLineParams->_point;
+		MONITORINFO mi{ sizeof(mi) };
+		::GetMonitorInfo(::MonitorFromPoint(pt, MONITOR_DEFAULTTONEAREST), &mi);
+
+		if (pt.x > (mi.rcWork.right - DPIManagerV2::scale(10, _hSelf)))
+			pt.x -= DPIManagerV2::scale(170, _hSelf);
+
+		if (pt.y > (mi.rcWork.bottom - DPIManagerV2::scale(10, _hSelf)))
+			pt.y -= DPIManagerV2::scale(170, _hSelf);
+
+		::MoveWindow(_hSelf, pt.x, pt.y, nppGUI._appPos.right, nppGUI._appPos.bottom, TRUE);
 	}
 	else
 	{

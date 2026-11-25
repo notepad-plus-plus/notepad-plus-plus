@@ -497,7 +497,7 @@ private:
 	}
 
 	void docGotoAnotherEditView(FileTransferMode mode);	//TransferMode
-	void docOpenInNewInstance(FileTransferMode mode, int x = 0, int y = 0);
+	void docOpenInNewInstance(FileTransferMode mode, const POINT* pos = nullptr);
 
 	void loadBufferIntoView(BufferID id, int whichOne, bool dontClose = false);		//Doesn't _activate_ the buffer
 	bool removeBufferFromView(BufferID id, int whichOne);	//Activates alternative of possible, or creates clean document if not clean already

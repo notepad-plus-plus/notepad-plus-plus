@@ -5117,7 +5117,7 @@ void Notepad_plus::undockUserDlg()
     (ScintillaEditView::getUserDefineDlg())->display();
 }
 
-void Notepad_plus::docOpenInNewInstance(FileTransferMode mode, int x, int y)
+void Notepad_plus::docOpenInNewInstance(FileTransferMode mode, const POINT* pos)
 {
 	BufferID bufferID = _pEditView->getCurrentBufferID();
 	Buffer * buf = MainFileManager.getBufferByID(bufferID);
@@ -5131,20 +5131,12 @@ void Notepad_plus::docOpenInNewInstance(FileTransferMode mode, int x, int y)
 	cmdLine += L"\"";
 	cmdLine += L" \"$(FULL_CURRENT_PATH)\" -multiInst -nosession";
 
-	if (x)
+	if (pos)
 	{
-		wchar_t pX[10]{};
-		_itow(x, pX, 10);
 		cmdLine += L" -x";
-		cmdLine += pX;
-	}
-
-	if (y)
-	{
-		wchar_t pY[10]{};
-		_itow(y, pY, 10);
+		cmdLine += to_wstring(pos->x);
 		cmdLine += L" -y";
-		cmdLine += pY;
+		cmdLine += to_wstring(pos->y);
 	}
 
 	LangType lt = buf->getLangType();

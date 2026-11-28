@@ -1134,11 +1134,11 @@
 			<SaveCurrentModifWarning title="Αποθήκευση τρέχουσας τροποποίησης" message="Θα πρέπει να αποθηκεύσετε την τρέχουσα τροποποίηση.
 Όλες οι αποθηκευμένες τροποποιήσεις δεν μπορούν να αναιρεθούν.
 
-Συνέχεια;"/><!-- HowToReproduce: when you openned file is modified but unsaved yet, and you are changing file encoding. -->
+Συνέχεια;"/><!-- HowToReproduce: when you opened file is modified but unsaved yet, and you are changing file encoding. -->
 			<LoseUndoAbilityWarning title="Προειδοποίηση απώλειας δυνατότητας αναίρεσης" message="Θα πρέπει να αποθηκεύσετε την τρέχουσα τροποποίηση.
 Όλες οι αποθηκευμένες τροποποιήσεις δεν μπορούν να αναιρεθούν.
 
-Συνέχεια;"/><!-- HowToReproduce: when you openned file is modified and saved, then you are changing file encoding. -->
+Συνέχεια;"/><!-- HowToReproduce: when you opened file is modified and saved, then you are changing file encoding. -->
 			<CannotMoveDoc title="Μετακίνηση σε νέα περίπτωση Notepad++" message="Το έγγραφο έχει τροποποιηθεί, αποθηκεύστε το και δοκιμάστε ξανά."/><!-- HowToReproduce: From your Notepad++ drag & drop a clean (not dirty) file to outside of Notepad++, another instance of Notepad++ will be created. Then from your first Notepad++ drag & drop an unsaved file to the new instance. -->
 			<DocReloadWarning title="Επαναφόρτωση" message="Είστε σίγουροι ότι θέλετε να επαναφορτώσετε το τρέχον αρχείο και να χάσετε τις αλλαγές που έγιναν στο Notepad++?"/>
 			<FileLockedWarning title="Αποτυχία αποθήκευσης" message="Ελέγξτε εάν αυτό το αρχείο ανοίγει σε άλλο πρόγραμμα"/>

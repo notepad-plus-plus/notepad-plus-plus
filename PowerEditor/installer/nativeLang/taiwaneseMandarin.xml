@@ -1491,15 +1491,15 @@ $STR_REPLACE$
 			<ContextMenuXmlEditWarning title="編輯快顯功能表" message="編輯 contextMenu.xml 可以變更 Notepad++ 之快顯功能表。
 請於修改後重新啟動 Notepad++ 以使變更生效。"/>
 			<SaveCurrentModifWarning title="警告" message="你必須儲存目前的修改，而儲存後將無法復原。
-你確定要繼續嗎？"/><!-- HowToReproduce: when you openned file is modified but unsaved yet, and you are changing file encoding. -->
+你確定要繼續嗎？"/><!-- HowToReproduce: when you opened file is modified but unsaved yet, and you are changing file encoding. -->
 			<LoseUndoAbilityWarning title="警告" message="你必須儲存目前的修改，而儲存後將無法復原。
-你確定要繼續嗎？"/><!-- HowToReproduce: when you openned file is modified and saved, then you are changing file encoding. -->
+你確定要繼續嗎？"/><!-- HowToReproduce: when you opened file is modified and saved, then you are changing file encoding. -->
 			<CannotMoveDoc title="移至新的 Notepad++ 執行個體" message="文件已被修改，請在儲存後再試一次。"/><!-- HowToReproduce: From your Notepad++ drag & drop a clean (not dirty) file to outside of Notepad++, another instance of Notepad++ will be created. Then from your first Notepad++ drag & drop an unsaved file to the new instance. -->
 			<DocReloadWarning title="重新載入" message="你確定要重新載入目前檔案，並捨棄在 Notepad++ 中所做的修改嗎？"/>
 			<FileLockedWarning title="儲存失敗" message="請檢查其他應用程式是否已開啟此檔案。"/>
 			<FileAlreadyOpenedInNpp title="已開啟" message="這個檔案已在 Notepad++ 中開啟。"/><!-- HowToReproduce: Open a new document and open a file "c:/tmp/foo", save this new document by choosing "c:/tmp/foo" as file to save, reply the override popup "yes", then this message appears. -->
 			<RenameTabTemporaryNameAlreadyInUse title="命名失敗" message="指定的名稱已在另一個頁籤上使用。"/><!-- HowToReproduce: Rename the tab of an untitled document and provide a name that is the same as an already-existing tab of an untitled document. -->
-			<RenameTabTemporaryNameIsEmpty title="命名失敗" message="指定的名稱不能為空字串，或者不能只包含空白字元。"/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white speces. -->
+			<RenameTabTemporaryNameIsEmpty title="命名失敗" message="指定的名稱不能為空字串，或者不能只包含空白字元。"/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white spaces. -->
 			<DeleteFileFailed title="刪除失敗" message="檔案刪除失敗。"/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
 
 			<NbFileToOpenImportantWarning title="開啟檔案" message="你確定要開啟全數 $INT_REPLACE$ 個檔案嗎？"/><!-- HowToReproduce: Check "Open all files of folder instead of launching Folder as Workspace on folder dropping" in "Default Directory" of Preferences dialog, then drop a folder which contains more then 200 files into Notepad++. -->

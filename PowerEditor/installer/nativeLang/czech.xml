@@ -1527,7 +1527,7 @@ Přesto načíst?"/>
 			<FileLockedWarning title="Ukládání selhalo" message="Prosím zkontrolujte, zda tento soubor není otevřen jiným programem"/>
 			<FileAlreadyOpenedInNpp title="" message="Tento soubor je již otevřen v Notepadu++."/>
 			<RenameTabTemporaryNameAlreadyInUse title="Přejmenování selhalo" message="Zadaný název je již použit na jiné záložce."/><!-- HowToReproduce: Rename the tab of an untitled document and provide a name that is the same as an already-existing tab of an untitled document. -->
-			<RenameTabTemporaryNameIsEmpty title="Přejmenování selhalo" message="Zadaný název nemůže být prázdný nebo nemůže být tvořen pouze mezerami či tabulátory."/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white speces. -->
+			<RenameTabTemporaryNameIsEmpty title="Přejmenování selhalo" message="Zadaný název nemůže být prázdný nebo nemůže být tvořen pouze mezerami či tabulátory."/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white spaces. -->
 			<DeleteFileFailed title="Odstranit Soubor" message="Odstranění souboru selhalo"/>
 			<NbFileToOpenImportantWarning title="Velmi mnoho souborů k otevření" message="$INT_REPLACE$ souborů má být otevřeno.\rJste si tím jisti?"/>
 			<SettingsOnCloudError title="Nastavení cloudu" message="Zdá se, že nastavená cesta k i-úložišti ukazuje na jednotku, která je určena pouze ke čtení\r nebo na složku bez oprávnění k zápisu.\rVaše nastavení i-úložiště bude zrušeno. Prosím nastavte znovu odpovídající hodnotu v dialogu Volby..."/>

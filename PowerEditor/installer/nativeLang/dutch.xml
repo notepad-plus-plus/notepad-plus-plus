@@ -1503,17 +1503,17 @@ Wijzigingen worden zichtbaar na het opnieuw starten van Notepad++."/>
 			<SaveCurrentModifWarning title="Huidige wijziging opslaan" message="U moet de huidige wijziging opslaan.
 Alle opgeslagen wijzigingen kunnen niet ongedaan worden gemaakt.
 
-Doorgaan?"/><!-- HowToReproduce: when you openned file is modified but unsaved yet, and you are changing file encoding. -->
+Doorgaan?"/><!-- HowToReproduce: when you opened file is modified but unsaved yet, and you are changing file encoding. -->
 			<LoseUndoAbilityWarning title="Waarschuwing voor verlies van mogelijkheid tot ongedaan maken" message="U moet de huidige wijziging opslaan.
 Alle opgeslagen wijzigingen kunnen niet ongedaan worden gemaakt.
 
-Doorgaan?"/><!-- HowToReproduce: when you openned file is modified and saved, then you are changing file encoding. -->
+Doorgaan?"/><!-- HowToReproduce: when you opened file is modified and saved, then you are changing file encoding. -->
 			<CannotMoveDoc title="Verplaatsen naar nieuwe instantie van Notepad++" message="Document is gewijzigd. Sla het op en probeer het dan opnieuw."/><!-- HowToReproduce: From your Notepad++ drag & drop a clean (not dirty) file to outside of Notepad++, another instance of Notepad++ will be created. Then from your first Notepad++ drag & drop an unsaved file to the new instance. -->
 			<DocReloadWarning title="Opnieuw laden" message="Weet u zeker dat u het huidige bestand opnieuw wilt laden en de wijzigingen die u in Notepad++ hebt gemaakt wilt verliezen?"/>
 			<FileLockedWarning title="Opslaan mislukt" message="Controleer of dit bestand in een ander programma is geopend"/>
 			<FileAlreadyOpenedInNpp title="" message="Het bestand is al geopend in Notepad++."/><!-- HowToReproduce: Open a new document and open a file "c:/tmp/foo", save this new document by choosing "c:/tmp/foo" as file to save, reply the override popup "yes", then this message appears. -->
 			<RenameTabTemporaryNameAlreadyInUse title="Naam wijzigen mislukt" message="De opgegeven naam is al in gebruik op een ander tabblad."/><!-- HowToReproduce: Rename the tab of an untitled document and provide a name that is the same as an already-existing tab of an untitled document. -->
-			<RenameTabTemporaryNameIsEmpty title="Naam wijzigen mislukt" message="De opgegeven naam mag niet leeg zijn of alleen spaties of tabs bevatten."/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white speces. -->
+			<RenameTabTemporaryNameIsEmpty title="Naam wijzigen mislukt" message="De opgegeven naam mag niet leeg zijn of alleen spaties of tabs bevatten."/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white spaces. -->
 			<DeleteFileFailed title="Bestand verwijderen" message="Verwijderen van bestand mislukt"/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
 
 			<NbFileToOpenImportantWarning title="Het aantal geopende bestanden is te groot" message="U staat op het punt om $INT_REPLACE$ bestanden te openen.

@@ -1497,17 +1497,17 @@ Caricare comunque?"/>
 			<SaveCurrentModifWarning title="Salva modifiche correnti" message="Devi salvare le modifiche correnti.
 Tutte le modifiche salvate non possono essere ripristinate.
 
-Continuare?"/><!-- HowToReproduce: when you openned file is modified but unsaved yet, and you are changing file encoding. -->
+Continuare?"/><!-- HowToReproduce: when you opened file is modified but unsaved yet, and you are changing file encoding. -->
 			<LoseUndoAbilityWarning title="Attenzione: Perdita della possibilità di ripristinare" message="Devi salvare le modifiche correnti.
 Tutte le modifiche salvate non possono essere ripristinate.
 
-Continuare?"/><!-- HowToReproduce: when you openned file is modified and saved, then you are changing file encoding. -->
+Continuare?"/><!-- HowToReproduce: when you opened file is modified and saved, then you are changing file encoding. -->
 			<CannotMoveDoc title="Invia a una nuova istanza di Notepad++" message="Il documento è stato modificato, salvarlo prima di continuare."/>
 			<DocReloadWarning title="Ricarica" message="Ricaricare il file? Ogni modifica apportata andrà persa."/>
 			<FileLockedWarning title="Salvataggio non andato a buon fine" message="Verificare che il file non sia aperto da un altro programma."/>
 			<FileAlreadyOpenedInNpp title="" message="Il file è già aperto in Notepad++."/>
 			<RenameTabTemporaryNameAlreadyInUse title="Rinomina non andata a buon fine" message="Il file specificato è già in uso su un&apos;altra scheda."/><!-- HowToReproduce: Rename the tab of an untitled document and provide a name that is the same as an already-existing tab of an untitled document. -->
-			<RenameTabTemporaryNameIsEmpty title="Rinomina non andata a buon fine" message="Il nome inserito non può rimanere vuoto, e non può contenere soltanto spazi o TAB."/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white speces. -->
+			<RenameTabTemporaryNameIsEmpty title="Rinomina non andata a buon fine" message="Il nome inserito non può rimanere vuoto, e non può contenere soltanto spazi o TAB."/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white spaces. -->
 			<DeleteFileFailed title="Eliminazione file non andata a buon fine" message="Eliminazione del file non andata a buon fine."/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
 
 			<NbFileToOpenImportantWarning title="Il numero di file da aprire è troppo grande" message="Si stanno aprendo $INT_REPLACE$ file.

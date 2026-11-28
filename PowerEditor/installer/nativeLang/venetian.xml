@@ -1407,17 +1407,17 @@ Bisogna inviare de novo Notepad++ parchè ƚe modìfeghe aportà a&apos;l file c
 			<SaveCurrentModifWarning title="Salva modìfeghe corenti" message="Te devi salvare ƚe modìfeghe corenti.
 Tute ƚe modìfeghe salvà no ƚe poƚe èsare ripristinà.
 
-Continuare?"/><!-- HowToReproduce: when you openned file is modified but unsaved yet, and you are changing file encoding. -->
+Continuare?"/><!-- HowToReproduce: when you opened file is modified but unsaved yet, and you are changing file encoding. -->
 			<LoseUndoAbilityWarning title="Òcio: Te perdi ƚa posibiƚità de ripristinare" message="Te devi salvare ƚe modìfeghe corenti.
 Tute ƚe modìfeghe salvà no ƚe poƚe èsare ripristinà.
 
-Continuare?"/><!-- HowToReproduce: when you openned file is modified and saved, then you are changing file encoding. -->
+Continuare?"/><!-- HowToReproduce: when you opened file is modified and saved, then you are changing file encoding. -->
 			<CannotMoveDoc title="Manda a na nova istansa de Notepad++" message="El documento el xe stà modifegà, salvarƚo vanti de continuare."/>
 			<DocReloadWarning title="Carga de novo" message="Sito sicuro de voƚer cargare de novo el file? Ogni modìfega aportà ƚa vegnarà persa."/>
 			<FileLockedWarning title="Salvatagio faƚìo" message="Verificare che el file no&apos;l sìpia vèrto co &apos;n altro programa."/>
 			<FileAlreadyOpenedInNpp title="" message="El file el xe xà vèrto en Notepad++."/>
 			<RenameTabTemporaryNameAlreadyInUse title="Rinomena no andà a bon fine" message="El nòme indicà el xe xà doparà so nantra scheda."/><!-- HowToReproduce: Rename the tab of an untitled document and provide a name that is the same as an already-existing tab of an untitled document. -->
-			<RenameTabTemporaryNameIsEmpty title="Rinomena no andà a buon fine" message="El nòme inserìo no'l poƚe rimanere vodo, e no'l poƚe contegnere soltanto spasi o TAB."/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white speces. -->
+			<RenameTabTemporaryNameIsEmpty title="Rinomena no andà a buon fine" message="El nòme inserìo no'l poƚe rimanere vodo, e no'l poƚe contegnere soltanto spasi o TAB."/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white spaces. -->
 			<DeleteFileFailed title="Scanseƚasion file" message="Scanseƚasion de&apos;l file no andà a bon fine."/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
 
 			<NbFileToOpenImportantWarning title="El nùmaro de file da vèrxare el xe masa grando" message="Se xe drìo vèrxare $INT_REPLACE$ file.

@@ -1478,17 +1478,17 @@ Translation note:
 			<SaveCurrentModifWarning title="Save Current Modification" message="நீங்கள் நடப்பு மாற்றங்களை சேமிக்கவேண்டும்.\rஅனைத்து 
 சேமித்த மாற்றங்களும் 
 திறும்ப பெற இயல
-ாது.\r\rதொடரவா?"/><!-- HowToReproduce: when you openned file is modified but unsaved yet, and you are changing file encoding. -->
+ாது.\r\rதொடரவா?"/><!-- HowToReproduce: when you opened file is modified but unsaved yet, and you are changing file encoding. -->
 			<LoseUndoAbilityWarning title="Lose Undo Ability Waning" message="நீங்கள் நடப்பு மாற்றங்களை சேமிக்கவேண்டும்.\rஅனைத்து 
 சேமித்த மாற்றங்களும் 
 திறும்ப பெற இயல
-ாது.\r\rதொடரவா?"/><!-- HowToReproduce: when you openned file is modified and saved, then you are changing file encoding. -->
+ாது.\r\rதொடரவா?"/><!-- HowToReproduce: when you opened file is modified and saved, then you are changing file encoding. -->
 			<CannotMoveDoc title="Move to new Notepad++ Instance" message="கோப்பு மாற்றப்பட்டுள்ளது. சேமி, பிறகு முயற்சி செய்"/><!-- HowToReproduce: From your Notepad++ drag & drop a clean (not dirty) file to outside of Notepad++, another instance of Notepad++ will be created. Then from your first Notepad++ drag & drop an unsaved file to the new instance. -->
 			<DocReloadWarning title="Reload" message="உறுதியாக நடப்பு கோப்பை மறு ஏற்றம் செய்யவா? செய்த மாற்றங்களை இழப்பீர்கள்"/>
 			<FileLockedWarning title="Save failed" message="இந்த கோப்பு மற்றுமொரு நிரலில் திறக்கப்பட்டுள்ளதா எனச் சோதி"/>
 			<FileAlreadyOpenedInNpp title="" message="இந்த கோப்பு ஏற்கனவே Notepad++இல் திறக்கப்பட்டுள்ளது."/><!-- HowToReproduce: Open a new document and open a file "c:/tmp/foo", save this new document by choosing "c:/tmp/foo" as file to save, reply the override popup "yes", then this message appears. -->
 			<RenameTabTemporaryNameAlreadyInUse title="Rename தோல்வியடைந்தது" message="specified name is already இல் use on another தாவல்."/><!-- HowToReproduce: Rename the tab of an untitled document and provide a name that is the same as an already-existing tab of an untitled document. -->
-			<RenameTabTemporaryNameIsEmpty title="Rename தோல்வியடைந்தது" message="specified name முடியாது be empty, அல்லது it முடியாது contain மட்டும் space(s) அல்லது TAB(s)."/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white speces. -->
+			<RenameTabTemporaryNameIsEmpty title="Rename தோல்வியடைந்தது" message="specified name முடியாது be empty, அல்லது it முடியாது contain மட்டும் space(s) அல்லது TAB(s)."/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white spaces. -->
 			<DeleteFileFailed title="Delete File" message="கோப்பு நீக்கம் வெற்றியடையவில்லை"/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
 
 			<NbFileToOpenImportantWarning title="திறந்திருக்கும் கோப்புகளின் எண்ணிக்கை மிகவும் அதிகமாக உள்ளது" message="$INT_REPLACE$ கோப்புகள் திறக்கவுள்ளன.\rநீங்கள் 

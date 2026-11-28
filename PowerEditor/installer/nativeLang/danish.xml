@@ -1323,11 +1323,11 @@ Du skal genstarte Notepad++ for at anvende ændringerne."/>
 			<SaveCurrentModifWarning title="Gem aktuel ændring" message="Du bør gemme den aktuelle ændring.
 Alle gemte ændringer kan ikke fortrydes.
 
-Fortsæt?"/><!-- HowToReproduce: when you openned file is modified but unsaved yet, and you are changing file encoding. -->
+Fortsæt?"/><!-- HowToReproduce: when you opened file is modified but unsaved yet, and you are changing file encoding. -->
 			<LoseUndoAbilityWarning title="Advarsel: Mist fortrydelsesret" message="Du bør gemme den aktuelle ændring.
 
 
-Fortsæt?"/><!-- HowToReproduce: when you openned file is modified and saved, then you are changing file encoding. -->
+Fortsæt?"/><!-- HowToReproduce: when you opened file is modified and saved, then you are changing file encoding. -->
 			<CannotMoveDoc title="Flyt til ny instans af Notepad++" message="Dokument er ændret. Gem det og prøv igen."/>
 			<DocReloadWarning title="Genindlæs" message="Vil du genindlæse den aktuelle fil og miste de ændringer der er lavet i Notepad++?"/>
 			<FileLockedWarning title="Gem mislykkedes" message="Kontrollér om filen er åbnet i et andet program"/>

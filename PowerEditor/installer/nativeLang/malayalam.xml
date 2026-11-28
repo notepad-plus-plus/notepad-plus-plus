@@ -1496,18 +1496,18 @@ contextMenu.xml-ൽ മാറ്റങ്ങൾ വരുത്തിയ ശേ�
 സംരക്ഷിച്ച എല്ലാ പരിഷ്കാരങ്ങളും പഴയപടിയാക്കാൻ കഴിയില്ല.
 
 തുടരണോ?"/>
-<!-- HowToReproduce: when you openned file is modified but unsaved yet, and you are changing file encoding. -->
+<!-- HowToReproduce: when you opened file is modified but unsaved yet, and you are changing file encoding. -->
 			<LoseUndoAbilityWarning title="നഷ്ടപ്പെടുത്തൽ ശേഷി മുന്നറിയിപ്പ്" message="നിലവിലുള്ള പരിഷ്കരണങ്ങൾ നിങ്ങൾ സേവ് ചെയ്യണം.
 
 സംരക്ഷിച്ച എല്ലാ പരിഷ്കാരങ്ങളും പഴയപടിയാക്കാൻ കഴിയില്ല.
 
-തുടരണോ?"/><!-- HowToReproduce: when you openned file is modified and saved, then you are changing file encoding. -->
+തുടരണോ?"/><!-- HowToReproduce: when you opened file is modified and saved, then you are changing file encoding. -->
 			<CannotMoveDoc title="പുതിയ Notepad++ ഇൻസ്റ്റൻസിലേക്ക് മാറ്റുക" message="രേഖയിൽ മാറ്റം വരുത്തിയിട്ടുണ്ട്; അത് സേവ് ചെയ്ത ശേഷം വീണ്ടും ശ്രമിക്കുക."/><!-- HowToReproduce: From your Notepad++ drag & drop a clean (not dirty) file to outside of Notepad++, another instance of Notepad++ will be created. Then from your first Notepad++ drag & drop an unsaved file to the new instance. -->
 			<DocReloadWarning title="വീണ്ടും ലോഡ് ചെയ്യുക" message="നിലവിലെ ഫയൽ റീലോഡ് ചെയ്യാനും, അതുവഴി Notepad++-ൽ വരുത്തിയ മാറ്റങ്ങൾ നഷ്ടപ്പെടുത്താനും നിങ്ങൾ ആഗ്രഹിക്കുന്നുവെന്ന് ഉറപ്പാണോ?"/>
 			<FileLockedWarning title="സംരക്ഷണം പരാജയപ്പെട്ടു" message="ഈ ഫയൽ മറ്റൊരു പ്രോഗ്രാമിൽ തുറന്നിട്ടുണ്ടോ എന്ന് പരിശോധിക്കുക."/>
 			<FileAlreadyOpenedInNpp title="" message="ഫയൽ ഇതിനകം Notepad++-ൽ തുറന്നിട്ടുണ്ട്."/><!-- HowToReproduce: Open a new document and open a file "c:/tmp/foo", save this new document by choosing "c:/tmp/foo" as file to save, reply the override popup "yes", then this message appears. -->
 			<RenameTabTemporaryNameAlreadyInUse title="പേരുമാറ്റം പരാജയപ്പെട്ടു" message="നിർദ്ദിഷ്ട നാമം മറ്റൊരു ടാബിൽ ഇതിനകം ഉപയോഗത്തിലുണ്ട്."/><!-- HowToReproduce: Rename the tab of an untitled document and provide a name that is the same as an already-existing tab of an untitled document. -->
-			<RenameTabTemporaryNameIsEmpty title="പേരുമാറ്റം പരാജയപ്പെട്ടു" message="നിർദ്ദിഷ്ട നാമം ശൂന്യമാകാൻ പാടില്ല; അതുപോലെ, അതിൽ സ്‌പെയ്‌സുകളോ ടാബുകളോ (TABs) മാത്രവും ഉണ്ടാകാൻ പാടില്ല."/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white speces. -->
+			<RenameTabTemporaryNameIsEmpty title="പേരുമാറ്റം പരാജയപ്പെട്ടു" message="നിർദ്ദിഷ്ട നാമം ശൂന്യമാകാൻ പാടില്ല; അതുപോലെ, അതിൽ സ്‌പെയ്‌സുകളോ ടാബുകളോ (TABs) മാത്രവും ഉണ്ടാകാൻ പാടില്ല."/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white spaces. -->
 			<DeleteFileFailed title="ഫയൽ നീക്കം ചെയ്യുക" message="ഫയൽ നീക്കം ചെയ്യുന്നത് പരാജയപ്പെട്ടു."/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
 
 			<NbFileToOpenImportantWarning title="തുറക്കേണ്ട ഫയലുകളുടെ എണ്ണം വളരെ കൂടുതലാണ്." message="$INT_REPLACE$ ഫയലുകൾ തുറക്കാൻ പോകുന്നു.

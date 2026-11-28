@@ -1468,17 +1468,17 @@
 			<SaveCurrentModifWarning title="Сачувај тренутну измену" message="Требало би да сачувате тренутну измену.
 Сачуване измене се не могу опозвати.
 
-Наставите?"/><!-- HowToReproduce: when you openned file is modified but unsaved yet, and you are changing file encoding. -->
+Наставите?"/><!-- HowToReproduce: when you opened file is modified but unsaved yet, and you are changing file encoding. -->
 			<LoseUndoAbilityWarning title="Губитак могућности за опозив" message="Требало би да сачувате тренутну измену.
 Сачуване измене се не могу опозвати.
 
-Наставите?"/><!-- HowToReproduce: when you openned file is modified and saved, then you are changing file encoding. -->
+Наставите?"/><!-- HowToReproduce: when you opened file is modified and saved, then you are changing file encoding. -->
 			<CannotMoveDoc title="Премести у нову Notepad++ инстанцу" message="Документ је измењен, сачувајте га и покушајте поново."/><!-- HowToReproduce: From your Notepad++ drag & drop a clean (not dirty) file to outside of Notepad++, another instance of Notepad++ will be created. Then from your first Notepad++ drag & drop an unsaved file to the new instance. -->
 			<DocReloadWarning title="Поново учитај" message="Да ли сте сигурни да желите да поново учитате тренутну датотеку и изгубите направљене промене?"/>
 			<FileLockedWarning title="Неуспешно чување" message="Проверите да ли је ова датотека отворена у другом програму"/>
 			<FileAlreadyOpenedInNpp title="" message="Датотека је већ отворена у Notepad++."/><!-- HowToReproduce: Open a new document and open a file "c:/tmp/foo", save this new document by choosing "c:/tmp/foo" as file to save, reply the override popup "yes", then this message appears. -->
 			<RenameTabTemporaryNameAlreadyInUse title="Неуспешно преименовање" message="Наведени назив се већ користи у другом tab-у."/><!-- HowToReproduce: Rename the tab of an untitled document and provide a name that is the same as an already-existing tab of an untitled document. -->
-			<RenameTabTemporaryNameIsEmpty title="Неуспешно преименовање" message="Наведени назив не може бити празан, нити садржати само размаке и tab-ове."/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white speces. -->
+			<RenameTabTemporaryNameIsEmpty title="Неуспешно преименовање" message="Наведени назив не може бити празан, нити садржати само размаке и tab-ове."/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white spaces. -->
 			<DeleteFileFailed title="Избриши датотеку" message="Неуспешно брисање датотеке"/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
 
 			<NbFileToOpenImportantWarning title="Количина датотека за отварање је превелика" message="$INT_REPLACE$ датотека ће бити отворено.

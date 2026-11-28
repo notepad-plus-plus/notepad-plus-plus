@@ -1220,11 +1220,11 @@ Notepad++ berrabiarazi behar duzu contextMenu.xml aldatu ondorengo aldaketek era
 			<SaveCurrentModifWarning title="Gorde Oraingo Aldaketa" message="Oraingo aldaketa gorde beharko zenuke.
 Gordetako aldaketak ezin dira desegin.
 
-Jarraitu?"/><!-- HowToReproduce: when you openned file is modified but unsaved yet, and you are changing file encoding. -->
+Jarraitu?"/><!-- HowToReproduce: when you opened file is modified but unsaved yet, and you are changing file encoding. -->
 			<LoseUndoAbilityWarning title="Desegiteko Aukera Galtzearen Oharra" message="Oraingo aldaketa gorde beharko zenuke.
 Gordetako aldaketak ezin dira desegin.
 
-Jarraitu?"/><!-- HowToReproduce: when you openned file is modified and saved, then you are changing file encoding. -->
+Jarraitu?"/><!-- HowToReproduce: when you opened file is modified and saved, then you are changing file encoding. -->
 			<CannotMoveDoc title="Mugitu Notepad++ Instantzia Berrira" message="Dokumentua aldatu da, gorde eta ondoren saiatu berriz ere."/><!-- HowToReproduce: From your Notepad++ drag & drop a clean (not dirty) file to outside of Notepad++, another instance of Notepad++ will be created. Then from your first Notepad++ drag & drop an unsaved file to the new instance. -->
 			<DocReloadWarning title="Berriz kargatu" message="Ziur zaude oraingo fitxategia berriz kargatu eta Notepad++en egindako aldaketak galdu nahi dituzula?"/>
 			<FileLockedWarning title="Gordetzeak huts egin du" message="Egiaztatu ezazu mesedez fitxategi hau ez dagoela irekita beste programa batean."/>

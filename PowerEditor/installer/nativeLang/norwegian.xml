@@ -1415,17 +1415,17 @@ Du må starte Notepad++ på nytt for å aktivere endringene etter å ha endret c
 			<SaveCurrentModifWarning title="Lagre gjeldende endring" message="Du bør lagre gjeldende endring.
 Lagrede endringer kan ikke angres.
 
-Fortsette?"/><!-- HowToReproduce: when you openned file is modified but unsaved yet, and you are changing file encoding. -->
+Fortsette?"/><!-- HowToReproduce: when you opened file is modified but unsaved yet, and you are changing file encoding. -->
 			<LoseUndoAbilityWarning title="Advarsel: mister angre-evne" message="Du bør lagre gjeldende endring.
 Lagrede endringer kan ikke angres.
 
-Fortsette?"/><!-- HowToReproduce: when you openned file is modified and saved, then you are changing file encoding. -->
+Fortsette?"/><!-- HowToReproduce: when you opened file is modified and saved, then you are changing file encoding. -->
 			<CannotMoveDoc title="Flytt til ny Notepad++-instans" message="Dokumentet er endret, lagre det og prøv igjen."/><!-- HowToReproduce: From your Notepad++ drag & drop a clean (not dirty) file to outside of Notepad++, another instance of Notepad++ will be created. Then from your first Notepad++ drag & drop an unsaved file to the new instance. -->
 			<DocReloadWarning title="Les inn på nytt" message="Er du sikker på at du vil laste den gjeldende filen på nytt og miste endringene som er gjort i Notepad++?"/>
 			<FileLockedWarning title="Lagring mislyktes" message="Vennligst sjekk om denne filen er åpnet i et annet program"/>
 			<FileAlreadyOpenedInNpp title="" message="Filen er allerede åpnen i Notepad++."/><!-- HowToReproduce: Open a new document and open a file "c:/tmp/foo", save this new document by choosing "c:/tmp/foo" as file to save, reply the override popup "yes", then this message appears. -->
 			<RenameTabTemporaryNameAlreadyInUse title="Endre navn mislyktes" message="Det angitte navnet er allerede i bruk på en annen fane."/><!-- HowToReproduce: Rename the tab of an untitled document and provide a name that is the same as an already-existing tab of an untitled document. -->
-			<RenameTabTemporaryNameIsEmpty title="Endre navn mislyktes" message="Det spesifikke navnet kan ikke være tomt, inneholde kun mellomrm eller TAB."/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white speces. -->
+			<RenameTabTemporaryNameIsEmpty title="Endre navn mislyktes" message="Det spesifikke navnet kan ikke være tomt, inneholde kun mellomrm eller TAB."/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white spaces. -->
 			<DeleteFileFailed title="Slett fil" message="Sletting av fil mislyktes"/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
 
 			<NbFileToOpenImportantWarning title="Antall filer som skal åpnes er for høy" message="$INT_REPLACE$ filer er i ferd med å bli åpnet.

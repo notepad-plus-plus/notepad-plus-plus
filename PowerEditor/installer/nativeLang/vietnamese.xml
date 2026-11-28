@@ -1464,17 +1464,17 @@ Bạn phải khởi động lại Notepad++ để nó có hiệu lực sau khi s
 			<SaveCurrentModifWarning title="Lưu chỉnh sửa hiện tại" message="Bạn nên lưu chỉnh sửa hiện tại lại.
 Tất cả chỉnh sửa được lưu sẽ không thể được làm lại.
 
-Tiếp tục chứ?"/><!-- HowToReproduce: when you openned file is modified but unsaved yet, and you are changing file encoding. -->
+Tiếp tục chứ?"/><!-- HowToReproduce: when you opened file is modified but unsaved yet, and you are changing file encoding. -->
 			<LoseUndoAbilityWarning title="Cảnh báo mất khả năng hoàn tác" message="Bạn nên lưu chỉnh sửa hiện tại lại.
 Tất cả chỉnh sửa được lưu sẽ không thể được làm lại.
 
-Tiếp tục chứ?"/><!-- HowToReproduce: when you openned file is modified and saved, then you are changing file encoding. -->
+Tiếp tục chứ?"/><!-- HowToReproduce: when you opened file is modified and saved, then you are changing file encoding. -->
 			<CannotMoveDoc title="Di chuyển sang hiện thể Notepad++ mới" message="Tài liệu đã được chỉnh sửa, hãy lưu nó và thử lại."/><!-- HowToReproduce: From your Notepad++ drag & drop a clean (not dirty) file to outside of Notepad++, another instance of Notepad++ will be created. Then from your first Notepad++ drag & drop an unsaved file to the new instance. -->
 			<DocReloadWarning title="Reload" message="Bạn có chắc là muốn tải lại tệp hiện tại và để mất các thay đổi ở trong Notepad++ không?"/>
 			<FileLockedWarning title="Lưu thất bại" message="Xin hãy kiểm tra xem liệu tệp này có được mở trong chương trình khác hay không"/>
 			<FileAlreadyOpenedInNpp title="" message="Tệp này đã được mở trong Notepad++ rồi."/><!-- HowToReproduce: Open a new document and open a file "c:/tmp/foo", save this new document by choosing "c:/tmp/foo" as file to save, reply the override popup "yes", then this message appears. -->
 			<RenameTabTemporaryNameAlreadyInUse title="Đổi tên thất bại" message="Tên được chỉ định đã được sử dụng trong một thẻ khác."/><!-- HowToReproduce: Rename the tab of an untitled document and provide a name that is the same as an already-existing tab of an untitled document. -->
-			<RenameTabTemporaryNameIsEmpty title="Đổi tên thất bại" message="Tên được chỉ định không được rỗng, hoặc không được chứa toàn dấu cách hoặc dấu TAB."/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white speces. -->
+			<RenameTabTemporaryNameIsEmpty title="Đổi tên thất bại" message="Tên được chỉ định không được rỗng, hoặc không được chứa toàn dấu cách hoặc dấu TAB."/><!-- HowToReproduce: Rename the tab of an untitled document and provide an empty string or only some white spaces. -->
 			<DeleteFileFailed title="Xoá tệp" message="Xoá tệp thất bại"/><!-- HowToReproduce: this message prevents from system failure. It's hard to reproduce. -->
 
 			<NbFileToOpenImportantWarning title="Số lượng tệp cần mở là quá lớn" message="$INT_REPLACE$ tệp sắp sửa được mở.

@@ -264,5 +264,8 @@ protected:
 	void notify(int notifyCode, int tabIndex);
 	void trackMouseEvent(DWORD event2check);
 
+	[[nodiscard]] virtual bool grabFocus() { return false; }
+
+	using Window::grabFocus;
 	using TabBar::init;
 };

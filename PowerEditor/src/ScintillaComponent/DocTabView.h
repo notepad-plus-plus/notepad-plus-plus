@@ -101,4 +101,13 @@ private :
 	int _iconListIndexChoice = -1;
 
 	using TabBarPlus::init;
+
+	[[nodiscard]] bool grabFocus() override {
+		if (_pView != nullptr)
+		{
+			_pView->grabFocus();
+			return true;
+		}
+		return false;
+	}
 };

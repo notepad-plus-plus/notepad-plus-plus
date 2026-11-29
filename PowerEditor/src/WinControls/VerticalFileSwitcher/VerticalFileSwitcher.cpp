@@ -20,8 +20,10 @@
 #include <windows.h>
 
 #include <commctrl.h>
+#include <shlwapi.h>
 #include <windowsx.h>
 
+#include <algorithm>
 #include <string>
 
 #include "Buffer.h"
@@ -233,7 +235,7 @@ LRESULT CALLBACK VerticalFileSwitcher::FileSwitcherNotifySubclass(
 	DWORD_PTR dwRefData
 )
 {
-	auto vfs = reinterpret_cast<VerticalFileSwitcher*>(dwRefData);
+	const VerticalFileSwitcher* vfs = reinterpret_cast<VerticalFileSwitcher*>(dwRefData);
 
 	switch (uMsg)
 	{
@@ -261,6 +263,119 @@ LRESULT CALLBACK VerticalFileSwitcher::FileSwitcherNotifySubclass(
 		}
 	}
 	return DefSubclassProc(hWnd, uMsg, wParam, lParam);
+}
+
+void VerticalFileSwitcher::setBackgroundColor(COLORREF bgColour)
+{
+	_fileListView.setBackgroundColor(bgColour);
+
+	auto r = GetRValue(bgColour);
+	auto g = GetGValue(bgColour);
+	auto b = GetBValue(bgColour);
+
+	NppParameters& nppParam = NppParameters::getInstance();
+	if ((nppParam.getNppGUI()._tabStatus & TAB_ALTICONS) == 0 && NppDarkMode::isEnabled())
+	{
+		static constexpr double lightnessThreshold = 50.0 - 3.0;
+		setImageList((NppDarkMode::calculatePerceivedLightness(bgColour) < lightnessThreshold)
+			!= (NppDarkMode::calculatePerceivedLightness(_bgColor) < lightnessThreshold));
+	}
+
+	static constexpr int luminenceIncrementBy = 333; // 33.3 %
+
+	// main color is blue
+	// but difference must be high
+	// can have similar blue color as header
+	static constexpr int difference = 12;
+	const auto bAdjusted = static_cast<BYTE>(std::max<int>(0, static_cast<int>(b) - difference));
+	if (bAdjusted > r && bAdjusted > g)
+	{
+		// using values from NppDarkMode.cpp
+		// from double calculatePerceivedLighness(COLORREF c)
+		// double luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+		// values multiplied by 1024 and then shift result by 10 - "fake" divide by 1024
+		// for performance
+		const auto grayscale = static_cast<BYTE>((r * 218 + g * 732 + b * 74) >> 10);
+		_bgColor = ::ColorAdjustLuma(RGB(grayscale, grayscale, grayscale), luminenceIncrementBy, TRUE);
+	}
+	else
+	{
+		_bgColor = ::ColorAdjustLuma(bgColour, luminenceIncrementBy, TRUE);
+	}
+}
+
+bool VerticalFileSwitcher::setImageList(bool changeIconSet)
+{
+	static constexpr std::array lightIcoIDs{ IDI_SAVED_ICON, IDI_UNSAVED_ICON, IDI_READONLY_ICON, IDI_READONLYSYS_ICON, IDI_MONITORING_ICON };
+	static constexpr std::array darkIcoIDs{ IDI_SAVED_DM_ICON, IDI_UNSAVED_DM_ICON, IDI_READONLY_DM_ICON, IDI_READONLYSYS_DM_ICON, IDI_MONITORING_DM_ICON };
+	static constexpr std::array altIcoIDs{ IDI_SAVED_ALT_ICON, IDI_UNSAVED_ALT_ICON, IDI_READONLY_ALT_ICON, IDI_READONLYSYS_ALT_ICON, IDI_MONITORING_ICON };
+
+	auto getImageIds = [&]()
+	{
+		NppParameters& nppParam = NppParameters::getInstance();
+		if ((nppParam.getNppGUI()._tabStatus & TAB_ALTICONS) != 0)
+		{
+			return &altIcoIDs;
+		}
+
+		if (NppDarkMode::isEnabled() && NppDarkMode::isThemeDark())
+		{
+			return &darkIcoIDs;
+		}
+
+		return &lightIcoIDs;
+	};
+
+	const int nbImage = static_cast<int>(lightIcoIDs.size());
+
+	const int imgSize = g_TabIconSize;
+	const int dpiImgSize = DPIManagerV2::scale(imgSize, _hSelf);
+
+	if (_hImaLst != nullptr)
+	{
+		int prevImageSize = 0;
+		::ImageList_GetIconSize(_hImaLst, &prevImageSize, nullptr);
+		if (prevImageSize == dpiImgSize && !changeIconSet)
+		{
+			return false;
+		}
+	}
+
+	HIMAGELIST hImgLstNew = ::ImageList_Create(dpiImgSize, dpiImgSize, ILC_COLOR32 | ILC_MASK, nbImage, 0);
+	if (hImgLstNew == nullptr)
+	{
+		return false;
+	}
+
+	for (const int id : *getImageIds())
+	{
+		HICON hIcon = nullptr;
+		DPIManagerV2::loadIcon(_hInst, MAKEINTRESOURCE(id), dpiImgSize, dpiImgSize, &hIcon, LR_LOADMAP3DCOLORS | LR_LOADTRANSPARENT);
+
+		if (hIcon == nullptr)
+		{
+			::ImageList_Destroy(hImgLstNew);
+			return false;
+		}
+
+		const int icoIdx = ::ImageList_AddIcon(hImgLstNew, hIcon);
+		::DestroyIcon(hIcon);
+		if (icoIdx == -1)
+		{
+			::ImageList_Destroy(hImgLstNew);
+			return false;
+		}
+	}
+
+	HIMAGELIST hImgLstOld = _fileListView.setImageList(hImgLstNew);
+	_hImaLst = hImgLstNew;
+
+	if (hImgLstOld != nullptr && hImgLstOld != hImgLstNew)
+	{
+		::ImageList_Destroy(hImgLstOld);
+	}
+
+	return true;
 }
 
 intptr_t CALLBACK VerticalFileSwitcher::run_dlgProc(UINT message, WPARAM wParam, LPARAM lParam)
@@ -500,6 +615,11 @@ intptr_t CALLBACK VerticalFileSwitcher::run_dlgProc(UINT message, WPARAM wParam,
 		{
 			_fileListView.destroy();
 			::DestroyMenu(_hGlobalMenu);
+			if (_hImaLst != nullptr)
+			{
+				::ImageList_Destroy(_hImaLst);
+				_hImaLst = nullptr;
+			}
 			break;
 		}
 

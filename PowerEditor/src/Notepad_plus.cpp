@@ -101,7 +101,6 @@ using namespace std;
 
 chrono::steady_clock::duration g_pluginsLoadingTime{};
 
-enum tb_stat {tb_saved, tb_unsaved, tb_ro, tb_rosys, tb_monitored};
 #define DIR_LEFT true
 #define DIR_RIGHT false
 
@@ -6015,8 +6014,8 @@ bool Notepad_plus::switchToFile(BufferID id)
 
 void Notepad_plus::getTaskListInfo(TaskListInfo* tli)
 {
-	int currentNbDoc = static_cast<int32_t>(_pDocTab->nbItem());
-	int nonCurrentNbDoc = static_cast<int32_t>(_pNonDocTab->nbItem());
+	const int currentNbDoc = static_cast<int>(_pDocTab->nbItem());
+	int nonCurrentNbDoc = static_cast<int>(_pNonDocTab->nbItem());
 
 	tli->_currentIndex = 0;
 
@@ -6026,20 +6025,17 @@ void Notepad_plus::getTaskListInfo(TaskListInfo* tli)
 	for (int i = 0 ; i < currentNbDoc ; ++i)
 	{
 		BufferID bufID = _pDocTab->getBufferByIndex(i);
-		Buffer * b = MainFileManager.getBufferByID(bufID);
-		int status = b->isMonitoringOn() ? tb_monitored : (b->getFileReadOnly() ? tb_rosys : b->getUserReadOnly() ? tb_ro : (b->isDirty() ? tb_unsaved : tb_saved));
-		tli->_openedDocInfoList.push_back(OpenedDocInfo(currentView(), i, b->getFullPathName(), status, (void *)bufID, b->getDocColorId()));
+		const Buffer* b = FileManager::getBufferByID(bufID);
+		tli->_openedDocInfoList.emplace_back(currentView(), i, b->getFullPathName(), b->getIconStatusIdx(), bufID, b->getDocColorId());
 	}
 
 	for (int i = 0 ; i < nonCurrentNbDoc ; ++i)
 	{
 		BufferID bufID = _pNonDocTab->getBufferByIndex(i);
-		Buffer * b = MainFileManager.getBufferByID(bufID);
-		int status = b->isMonitoringOn()?tb_monitored:(b->getFileReadOnly() ? tb_rosys : b->getUserReadOnly() ? tb_ro : (b->isDirty() ? tb_unsaved : tb_saved));
-		tli->_openedDocInfoList.push_back(OpenedDocInfo(otherView(), i, b->getFullPathName(), status, (void *)bufID, b->getDocColorId()));
+		const Buffer* b = FileManager::getBufferByID(bufID);
+		tli->_openedDocInfoList.emplace_back(otherView(), i, b->getFullPathName(), b->getIconStatusIdx(), bufID, b->getDocColorId());
 	}
 }
-
 
 bool Notepad_plus::goToPreviousIndicator(int indicID2Search, bool isWrap) const
 {
@@ -7621,25 +7617,15 @@ void Notepad_plus::launchClipboardHistoryPanel()
 }
 
 
-void Notepad_plus::launchDocumentListPanel(bool changeFromBtnCmd)
+void Notepad_plus::launchDocumentListPanel()
 {
 	if (!_pDocumentListPanel)
 	{
 		NppParameters& nppParams = NppParameters::getInstance();
-		int tabBarStatus = nppParams.getNppGUI()._tabStatus;
 
 		_pDocumentListPanel = new VerticalFileSwitcher;
 
-		
-		int tabIconSet = changeFromBtnCmd ? -1 : NppDarkMode::getTabIconSet(NppDarkMode::isEnabled());
-
-		if (tabIconSet == -1)
-			tabIconSet = (((tabBarStatus & TAB_ALTICONS) == TAB_ALTICONS) ? 1 : NppDarkMode::isEnabled() ? 2 : 0);
-
-		HIMAGELIST hImgLst = _mainDocTab.getImgLst(tabIconSet);
-
-
-		_pDocumentListPanel->init(_pPublicInterface->getHinst(), _pPublicInterface->getHSelf(), hImgLst);
+		_pDocumentListPanel->init(_pPublicInterface->getHinst(), _pPublicInterface->getHSelf());
 		NativeLangSpeaker *pNativeSpeaker = nppParams.getNativeLangSpeaker();
 		bool isRTL = pNativeSpeaker->isRTL();
 		DockedWidgetData	data{};
@@ -7678,37 +7664,9 @@ void Notepad_plus::launchDocumentListPanel(bool changeFromBtnCmd)
 
 void Notepad_plus::changeDocumentListIconSet(bool changeFromBtnCmd)
 {
-	//restart document list with the same icons as the DocTabs
 	if (_pDocumentListPanel)
 	{
-		if (!_pDocumentListPanel->isClosed()) // if doclist is open
-		{
-			//close the doclist
-			_pDocumentListPanel->display(false);
-
-			//clean doclist
-			_pDocumentListPanel->destroy();
-			_pDocumentListPanel = nullptr;
-
-			//relaunch with new icons
-			launchDocumentListPanel(changeFromBtnCmd);
-		}
-		else //if doclist is closed
-		{
-			//clean doclist
-			_pDocumentListPanel->destroy();
-			_pDocumentListPanel = nullptr;
-
-			//relaunch doclist with new icons and close it
-			launchDocumentListPanel(changeFromBtnCmd);
-			if (_pDocumentListPanel)
-			{
-				_pDocumentListPanel->display(false);
-				_pDocumentListPanel->setClosed(true);
-				checkMenuItem(IDM_VIEW_DOCLIST, false);
-				_toolBar.setCheck(IDM_VIEW_DOCLIST, false);
-			}
-		}
+		_pDocumentListPanel->setImageList(changeFromBtnCmd);
 	}
 }
 

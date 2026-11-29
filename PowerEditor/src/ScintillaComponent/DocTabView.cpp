@@ -28,15 +28,6 @@
 #include "TabBar.h"
 #include "resource.h"
 
-enum ImgIdx
-{
-	SAVED_IMG_INDEX,
-	UNSAVED_IMG_INDEX,
-	REDONLY_IMG_INDEX,
-	REDONLYSYS_IMG_INDEX,
-	MONITORING_IMG_INDEX,
-};
-
 static constexpr int docTabIconIDs[] = { IDI_SAVED_ICON, IDI_UNSAVED_ICON, IDI_READONLY_ICON, IDI_READONLYSYS_ICON, IDI_MONITORING_ICON };
 static constexpr int docTabIconIDs_darkMode[] = { IDI_SAVED_DM_ICON, IDI_UNSAVED_DM_ICON, IDI_READONLY_DM_ICON, IDI_READONLYSYS_DM_ICON, IDI_MONITORING_DM_ICON };
 static constexpr int docTabIconIDs_alt[] = { IDI_SAVED_ALT_ICON, IDI_UNSAVED_ALT_ICON, IDI_READONLY_ALT_ICON, IDI_READONLYSYS_ALT_ICON, IDI_MONITORING_ICON };
@@ -77,7 +68,7 @@ void DocTabView::addBuffer(BufferID buffer)
 		return;
 	if (getIndexByBuffer(buffer) != -1)	//no duplicates
 		return;
-	const Buffer* buf = MainFileManager.getBufferByID(buffer);
+	const Buffer* buf = FileManager::getBufferByID(buffer);
 	TCITEM tie{};
 	tie.mask = TCIF_TEXT | TCIF_IMAGE | TCIF_PARAM;
 
@@ -141,7 +132,7 @@ BufferID DocTabView::findBufferByName(const wchar_t * fullfilename) //-1 if not 
 	{
 		::SendMessage(_hSelf, TCM_GETITEM, i, reinterpret_cast<LPARAM>(&tie));
 		BufferID id = reinterpret_cast<BufferID>(tie.lParam);
-		const Buffer* buf = MainFileManager.getBufferByID(id);
+		const Buffer* buf = FileManager::getBufferByID(id);
 		if (_wcsicmp(fullfilename, buf->getFullPathName()) == 0)
 		{
 			return id;
@@ -190,19 +181,7 @@ void DocTabView::bufferUpdated(const Buffer* buffer, int mask)
 	if (mask & BufferChangeReadonly || mask & BufferChangeDirty)
 	{
 		tie.mask |= TCIF_IMAGE;
-		tie.iImage = buffer->isDirty()?UNSAVED_IMG_INDEX:SAVED_IMG_INDEX;
-		if (buffer->isMonitoringOn())
-		{
-			tie.iImage = MONITORING_IMG_INDEX;
-		}
-		else if (buffer->getFileReadOnly())
-		{
-			tie.iImage = REDONLYSYS_IMG_INDEX;
-		}
-		else if (buffer->getUserReadOnly())
-		{
-			tie.iImage = REDONLY_IMG_INDEX;
-		}
+		tie.iImage = buffer->getIconStatusIdx();
 	}
 
 	//We must make space for the added ampersand characters.
@@ -254,7 +233,7 @@ void DocTabView::setBuffer(size_t index, BufferID id)
 	tie.mask = TCIF_PARAM;
 	::SendMessage(_hSelf, TCM_SETITEM, index, reinterpret_cast<LPARAM>(&tie));
 
-	bufferUpdated(MainFileManager.getBufferByID(id), BufferChangeMask);	//update tab, everything has changed
+	bufferUpdated(FileManager::getBufferByID(id), BufferChangeMask); //update tab, everything has changed
 
 	::SendMessage(_hParent, WM_SIZE, 0, 0);
 }

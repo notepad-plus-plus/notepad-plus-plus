@@ -40,7 +40,6 @@ static constexpr int kViewsLimit = 2; // only 2 views max can have same buffer
 void VerticalFileSwitcherListView::init(HINSTANCE hInst, HWND hParent, UINT_PTR listViewID, HIMAGELIST hImaLst)
 {
 	Window::init(hInst, hParent);
-	_hImaLst = hImaLst;
 	INITCOMMONCONTROLSEX icex{};
 
 	// Ensure that the common control DLL is loaded. 
@@ -70,7 +69,7 @@ void VerticalFileSwitcherListView::init(HINSTANCE hInst, HWND hParent, UINT_PTR 
 	NppDarkMode::subclassListViewControl(_hSelf);
 
 	ListView_SetExtendedListViewStyle(_hSelf, LVS_EX_FULLROWSELECT | LVS_EX_BORDERSELECT | LVS_EX_INFOTIP | LVS_EX_DOUBLEBUFFER);
-	ListView_SetImageList(_hSelf, _hImaLst, LVSIL_SMALL);
+	setImageList(hImaLst);
 
 	LVGROUP group{};
 	constexpr size_t headerLen = 1;
@@ -158,38 +157,31 @@ void VerticalFileSwitcherListView::initList()
 
 	for (size_t i = 0; i < len; ++i)
 	{
-		OpenedDocInfo & fileNameStatus = taskListInfo._openedDocInfoList[i];
+		auto vfsItem = VFSItem(taskListInfo._openedDocInfoList[i]);
 
-		OpenedDocInfo *tl = new OpenedDocInfo(fileNameStatus);
+		std::wstring fn = vfsItem.getFn(!isExtColumn);
+		std::wstring ext = vfsItem.getExt();
+		std::wstring dir = vfsItem.getDir();
 
-		wchar_t fn[MAX_PATH] = { '\0' };
-		wcscpy_s(fn, ::PathFindFileName(fileNameStatus._fullPathName.c_str()));
-
-		if (isExtColumn)
-		{
-			::PathRemoveExtension(fn);
-		}
 		LVITEM item{};
 		item.mask = LVIF_TEXT | LVIF_IMAGE | LVIF_PARAM | LVIF_GROUPID;
-		
-		item.pszText = fn;
+
+		item.pszText = fn.data();
 		item.iItem = static_cast<int>(i);
 		item.iSubItem = 0;
-		item.iImage = fileNameStatus._status;
-		item.lParam = reinterpret_cast<LPARAM>(tl);
-		item.iGroupId = fileNameStatus._iView;
+		item.iImage = vfsItem._odi->_status;
+		item.iGroupId = vfsItem._odi->_iView;
+		item.lParam = reinterpret_cast<LPARAM>(vfsItem._odi.release());
 		ListView_InsertItem(_hSelf, &item);
+
 		int colIndex2 = 0;
 		if (isExtColumn)
 		{
-			ListView_SetItemText(_hSelf, i, ++colIndex2, ::PathFindExtension(fileNameStatus._fullPathName.c_str()));
+			ListView_SetItemText(_hSelf, i, ++colIndex2, ext.data());
 		}
 		if (isPathColumn)
 		{
-			wchar_t dir[MAX_PATH] = { '\0' }, drive[MAX_PATH] = { '\0' };
-			_wsplitpath_s(fileNameStatus._fullPathName.c_str(), drive, MAX_PATH, dir, MAX_PATH, NULL, 0, NULL, 0);
-			wcscat_s(drive, dir);
-			ListView_SetItemText(_hSelf, i, ++colIndex2, drive);
+			ListView_SetItemText(_hSelf, i, ++colIndex2, dir.data());
 		}
 	}
 	_currentIndex = taskListInfo._currentIndex;
@@ -262,7 +254,7 @@ void VerticalFileSwitcherListView::setItemIconStatus(BufferID bufferID)
 	LVITEM item{};
 	item.pszText = fn;
 	item.iSubItem = 0;
-	item.iImage = buf->isMonitoringOn()? 4 : (buf->getFileReadOnly() ? 3 : buf->getUserReadOnly()? 2 : (buf->isDirty() ? 1 : 0));
+	item.iImage = buf->getIconStatusIdx();
 
 	int nbItem = ListView_GetItemCount(_hSelf);
 
@@ -377,45 +369,42 @@ int VerticalFileSwitcherListView::add(BufferID bufferID, int iView)
 {
 	_currentIndex = ListView_GetItemCount(_hSelf);
 	Buffer *buf = bufferID;
-	const wchar_t *fileName = buf->getFileName();
 	const NppGUI& nppGUI = NppParameters::getInstance().getNppGUI();
-	OpenedDocInfo* tl = new OpenedDocInfo(iView, 0, buf->getFullPathName(), 0, bufferID, -1);
 
-	wchar_t fn[MAX_PATH] = { '\0' };
-	wcscpy_s(fn, ::PathFindFileName(fileName));
-	bool isExtColumn = !nppGUI._fileSwitcherWithoutExtColumn;
-	bool isPathColumn = !nppGUI._fileSwitcherWithoutPathColumn;
-	if (isExtColumn)
-	{
-		::PathRemoveExtension(fn);
-	}
+	auto vfsItem = VFSItem(iView, 0, buf->getFullPathName(), 0, bufferID, -1);
+
+	const bool isExtColumn = !nppGUI._fileSwitcherWithoutExtColumn;
+	const bool isPathColumn = !nppGUI._fileSwitcherWithoutPathColumn;
+
+	std::wstring fn = vfsItem.getFn(!isExtColumn);
+	std::wstring ext = vfsItem.getExt();
+	std::wstring dir = vfsItem.getDir();
+
 	LVITEM item{};
 	item.mask = LVIF_TEXT | LVIF_IMAGE | LVIF_PARAM | LVIF_GROUPID;
 	
-	item.pszText = fn;
+	item.pszText = fn.data();
 	item.iItem = _currentIndex;
 	item.iSubItem = 0;
-	item.iImage = buf->isMonitoringOn()?4:(buf->getFileReadOnly()?3:buf->getUserReadOnly()?2:(buf->isDirty()?1:0));
-	item.lParam = reinterpret_cast<LPARAM>(tl);
+	item.iImage = buf->getIconStatusIdx();
+	item.lParam = reinterpret_cast<LPARAM>(vfsItem._odi.release());
 	item.iGroupId = iView;
 	ListView_InsertItem(_hSelf, &item);
+
 	int colIndex = 0;
 	if (isExtColumn)
 	{
-		ListView_SetItemText(_hSelf, _currentIndex, ++colIndex, ::PathFindExtension(fileName));
+		ListView_SetItemText(_hSelf, _currentIndex, ++colIndex, ext.data());
 	}
 	if (isPathColumn)
 	{
-		wchar_t dir[MAX_PATH] = { '\0' }, drive[MAX_PATH] = { '\0' };
-		_wsplitpath_s(buf->getFullPathName(), drive, MAX_PATH, dir, MAX_PATH, NULL, 0, NULL, 0);
-		wcscat_s(drive, dir);
-		ListView_SetItemText(_hSelf, _currentIndex, ++colIndex, drive);
+		ListView_SetItemText(_hSelf, _currentIndex, ++colIndex, dir.data());
 	}
+
 	selectCurrentItem();
 
 	return _currentIndex;
 }
-
 
 void VerticalFileSwitcherListView::remove(int index, bool removeFromListview)
 {

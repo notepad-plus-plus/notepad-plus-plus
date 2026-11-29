@@ -14,12 +14,25 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+
 #pragma once
 
-#include <mutex>
-#include <cstdio>
-#include "Utf8_16.h"
+#include <windows.h>
 
+#include <cassert>
+#include <cstdint>
+#include <cstdio>
+#include <mutex>
+#include <string>
+#include <vector>
+
+#include <Scintilla.h>
+#include <Utf8_16.h>
+
+#include "Common.h"
+#include "Notepad_plus_msgs.h"
+#include "NppConstants.h"
+#include "Parameters.h"
 
 class Notepad_plus;
 class Buffer;
@@ -110,13 +123,13 @@ public:
 	size_t getNbDirtyBuffers() const;
 	int getBufferIndexByID(BufferID id);
 	Buffer * getBufferByIndex(size_t index);
-	Buffer * getBufferByID(BufferID id) {return id;}
+	[[nodiscard]] static Buffer* getBufferByID(BufferID id) noexcept { return id; }
 
 	void beNotifiedOfBufferChange(Buffer * theBuf, int mask);
 
 	void closeBuffer(BufferID, const ScintillaEditView* identifer);		//called by Notepad++
 
-	void addBufferReference(BufferID id, ScintillaEditView * identifer);	//called by Scintilla etc indirectly
+	static void addBufferReference(BufferID id, ScintillaEditView* identifer); //called by Scintilla etc indirectly
 
 	BufferID loadFile(const wchar_t * filename, Document doc = static_cast<Document>(NULL), int encoding = -1, const wchar_t *backupFileName = nullptr, FILETIME fileNameTimestamp = {});	//ID == BUFFER_INVALID on failure. If Doc == NULL, a new file is created, otherwise data is loaded in given document
 
@@ -275,7 +288,7 @@ public:
 
 	DocFileStatus getStatus() const { return _currentStatus; }
 
-	Document getDocument() { return _doc; }
+	Document getDocument() const { return _doc; }
 
 	void setDirty(bool dirty);
 
@@ -422,7 +435,7 @@ public:
 		_docColorId = idx;
 	}
 
-	int getDocColorId() {
+	int getDocColorId() const {
 		return _docColorId;
 	}
 
@@ -434,6 +447,18 @@ public:
 
 	bool isPinned() const { return _isPinned; }
 	void setPinned(bool isPinned) { _isPinned = isPinned; }
+
+	[[nodiscard]] int getIconStatusIdx() const noexcept {
+		enum ImgIdx : int
+		{
+			SAVED,
+			UNSAVED,
+			REDONLY,
+			REDONLYSYS,
+			MONITORING,
+		};
+		return isMonitoringOn() ? MONITORING : (getFileReadOnly() ? REDONLYSYS : getUserReadOnly() ? REDONLY : (isDirty() ? UNSAVED : SAVED));
+	}
 
 private:
 	int indexOfReference(const ScintillaEditView * identifier) const;

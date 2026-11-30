@@ -966,6 +966,8 @@ void Notepad_plus::killAllChildren()
     _mainDocTab.destroy();
     _subDocTab.destroy();
 
+	MainFileManager.releaseAllDocuments(); // must be done before destroying the Scintilla views
+
 	_mainEditView.destroy();
     _subEditView.destroy();
 	_invisibleEditView.destroy();

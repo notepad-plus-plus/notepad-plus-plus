@@ -1949,11 +1949,13 @@ void NppParameters::destroyInstance()
 	delete _xmlUserDoc._doc;
 	delete _pXmlUserStylerDoc._doc;
 
-	//delete _pXmlUserLangDoc; will be deleted in the vector
 	for (const auto& l : _pXmlUserLangsDoc)
 	{
+		if (l._udlXmlDoc == _pXmlUserLangDoc._doc)
+			_pXmlUserLangDoc._doc = nullptr;
 		delete l._udlXmlDoc;
 	}
+	delete _pXmlUserLangDoc._doc; // created by writeDefaultUDL(), not in the vector
 
 	if (_pXmlServerWhiteListDoc)
 	{

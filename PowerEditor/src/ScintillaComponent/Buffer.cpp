@@ -943,6 +943,18 @@ void FileManager::closeBuffer(BufferID id, const ScintillaEditView* identifier)
 }
 
 
+void FileManager::releaseAllDocuments()
+{
+	// documents still shown in a view are freed when that view is destroyed
+	for (Buffer* buf : _buffers)
+	{
+		_pscratchTilla->execute(SCI_RELEASEDOCUMENT, 0, buf->_doc);
+		buf->_doc = 0;
+	}
+	_pscratchTilla->execute(SCI_RELEASEDOCUMENT, 0, _scratchDocDefault);
+}
+
+
 // backupFileName is sentinel of backup mode: if it's not NULL, then we use it (load it). Otherwise we use filename
 BufferID FileManager::loadFile(const wchar_t* filename, Document doc, int encoding, const wchar_t* backupFileName, FILETIME fileNameTimestamp)
 {

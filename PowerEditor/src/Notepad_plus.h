@@ -550,6 +550,7 @@ private:
 	}
 
 	bool isConditionExprLine(intptr_t lineNumber);
+	bool isOnlyWhiteSpaceBeforeTypedChar(intptr_t line);
 	intptr_t findMachedBracePos(size_t startPos, size_t endPos, char targetSymbol, char matchedSymbol);
 	void maintainIndentation(wchar_t ch);
 

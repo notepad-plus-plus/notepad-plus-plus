@@ -1390,9 +1390,14 @@ bool NppParameters::load()
 			WcharMbcsConvertor& wmc = WcharMbcsConvertor::getInstance();
 			cloudChoiceStrW = wmc.char2wchar(cloudChoiceStr.c_str(), SC_CP_UTF8);
 		}
-		if (!cloudChoiceStrW.empty() && doesDirectoryExist(cloudChoiceStrW.c_str()))
+
+		// A relative path is relative to the Notepad++ folder: the current directory could be any folder here
+		std::wstring cloudFullPath = ::PathIsRelative(cloudChoiceStrW.c_str()) ? _nppPath + L"\\" : L"";
+		cloudFullPath += cloudChoiceStrW;
+
+		if (!cloudChoiceStrW.empty() && doesDirectoryExist(cloudFullPath.c_str()))
 		{
-			_userPath = cloudChoiceStrW;
+			_userPath = cloudFullPath;
 			_nppGUI._cloudPath = cloudChoiceStrW;
 			_initialCloudChoice = _nppGUI._cloudPath;
 		}

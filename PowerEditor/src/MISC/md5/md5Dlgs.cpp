@@ -315,7 +315,7 @@ void HashFromFilesDlg::doDialog(bool isRTL)
 
 			case hash_sha512:
 			{
-				title = L"Generate SHA-1 digest from files";
+				title = L"Generate SHA-512 digest from files";
 				buttonText = L"Choose files to &generate SHA-512...";
 			}
 			break;

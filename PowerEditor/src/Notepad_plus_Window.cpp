@@ -15,8 +15,33 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-#include <shlwapi.h>
 #include "Notepad_plus_Window.h"
+
+#include <windows.h>
+
+#include <shlwapi.h>
+
+#include <chrono>
+#include <ostream>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+#include <Scintilla.h>
+
+#include "Common.h"
+#include "Notepad_plus.h"
+#include "Notepad_plus_msgs.h"
+#include "NppConstants.h"
+#include "NppDarkMode.h"
+#include "Parameters.h"
+#include "Window.h"
+#include "WordStyleDlg.h"
+#include "dpiManagerV2.h"
+#include "menuCmdID.h"
+#include "resource.h"
+#include "trayIconControler.h"
 
 HWND Notepad_plus_Window::gNppHWND = NULL;
 
@@ -47,16 +72,13 @@ namespace // anonymous
 
 } // anonymous namespace
 
-using namespace std;
-
 void Notepad_plus_Window::setStartupBgColor(COLORREF BgColor)
 {
 	RECT windowClientArea;
 	HDC hdc = GetDCEx(_hSelf, NULL, DCX_CACHE | DCX_LOCKWINDOWUPDATE); //lock window update flag due to PaintLocker
 	GetClientRect(_hSelf, &windowClientArea);
-	HBRUSH hBrush = ::CreateSolidBrush(BgColor);
-	::FillRect(hdc, &windowClientArea, hBrush);
-	::DeleteObject(hBrush);
+	::SetDCBrushColor(hdc, BgColor);
+	::FillRect(hdc, &windowClientArea, static_cast<HBRUSH>(::GetStockObject(DC_BRUSH)));
 	ReleaseDC(_hSelf, hdc);
 }
 
@@ -73,7 +95,7 @@ void Notepad_plus_Window::init(HINSTANCE hInst, HWND parent, const wchar_t *cmdL
 	nppClass.hInstance = _hInst;
 	nppClass.hIcon = ::LoadIcon(hInst, MAKEINTRESOURCE(IDI_M30ICON));
 	nppClass.hCursor = ::LoadCursor(NULL, IDC_ARROW);
-	nppClass.hbrBackground = ::CreateSolidBrush(::GetSysColor(COLOR_MENU));
+	nppClass.hbrBackground = reinterpret_cast<HBRUSH>(COLOR_MENU + 1);
 	nppClass.lpszMenuName = MAKEINTRESOURCE(IDR_M30_MENU);
 	nppClass.lpszClassName = _className;
 
@@ -104,7 +126,7 @@ void Notepad_plus_Window::init(HINSTANCE hInst, HWND parent, const wchar_t *cmdL
 		// CreateWindowEx bug : set all 0 to walk around the problem
 		0, 0, 0, 0,
 		_hParent, nullptr, _hInst,
-		(LPVOID) this); // pass the ptr of this instantiated object
+		this); // pass the ptr of this instantiated object
         // for retrieve it in Notepad_plus_Proc from
         // the CREATESTRUCT.lpCreateParams afterward.
 
@@ -130,14 +152,19 @@ void Notepad_plus_Window::init(HINSTANCE hInst, HWND parent, const wchar_t *cmdL
 	{
 		// Keep a part of the title bar on the screen, so that the window can still be reached
 		POINT pt = cmdLineParams->_point;
-		MONITORINFO mi{ sizeof(mi) };
+		MONITORINFO mi{};
+		mi.cbSize = sizeof(mi);
 		::GetMonitorInfo(::MonitorFromPoint(pt, MONITOR_DEFAULTTONEAREST), &mi);
 
-		if (pt.x > (mi.rcWork.right - DPIManagerV2::scale(10, _hSelf)))
-			pt.x -= DPIManagerV2::scale(170, _hSelf);
+		const UINT dpi = DPIManagerV2::getDpiForWindow(_hSelf);
+		const int offsetWorkspace = DPIManagerV2::scale(10, dpi);
+		const int offsetWindow = DPIManagerV2::scale(170, dpi);
 
-		if (pt.y > (mi.rcWork.bottom - DPIManagerV2::scale(10, _hSelf)))
-			pt.y -= DPIManagerV2::scale(170, _hSelf);
+		if (pt.x > (mi.rcWork.right - offsetWorkspace))
+			pt.x -= offsetWindow;
+
+		if (pt.y > (mi.rcWork.bottom - offsetWorkspace))
+			pt.y -= offsetWindow;
 
 		::MoveWindow(_hSelf, pt.x, pt.y, nppGUI._appPos.right, nppGUI._appPos.bottom, TRUE);
 	}
@@ -151,10 +178,10 @@ void Notepad_plus_Window::init(HINSTANCE hInst, HWND parent, const wchar_t *cmdL
 		else
 			posInfo.showCmd = nppGUI._isMaximized ? SW_SHOWMAXIMIZED : SW_SHOWNORMAL;
 
-		posInfo.ptMinPosition.x = (LONG)-1;
-		posInfo.ptMinPosition.y = (LONG)-1;
-		posInfo.ptMaxPosition.x = (LONG)-1;
-		posInfo.ptMaxPosition.y = (LONG)-1;
+		posInfo.ptMinPosition.x = static_cast<LONG>(-1);
+		posInfo.ptMinPosition.y = static_cast<LONG>(-1);
+		posInfo.ptMaxPosition.x = static_cast<LONG>(-1);
+		posInfo.ptMaxPosition.y = static_cast<LONG>(-1);
 		posInfo.rcNormalPosition.left   = nppGUI._appPos.left;
 		posInfo.rcNormalPosition.top    = nppGUI._appPos.top;
 		posInfo.rcNormalPosition.bottom = nppGUI._appPos.top + nppGUI._appPos.bottom;

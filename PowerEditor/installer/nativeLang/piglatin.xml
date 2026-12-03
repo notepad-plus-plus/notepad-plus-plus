@@ -842,7 +842,6 @@
 					<Item id="21102" name="Ylerstay"/>
 					<Item id="21103" name="Useryay Efinedday Anguageslay onlineyay elphay"/>
 					<Item id="21105" name="Ocumentationday:"/>
-					<Item id="21104" name="Emporarytay ocday itesay:"/>
 					<Item id="21106" name="Oldfay ompa&amp;ctcay (oldfay emptyyay ineslay ootay)"/>
 					<Item id="21220" name="Oldingfay inyay odecay 1 ylestay:"/>
 					<Item id="21224" name="Openyay:"/>
@@ -1825,7 +1824,6 @@ Ethay exttay astedpay intoyay isthay ieldfay includesyay invisibleyay (aybemay i
 			<finder-uncollapse-all value="Uncollapseyay allyay"/>
 			<finder-copy value="Opycay"/>
 			<finder-copy-selected-paths value="Opycay Electedsay Athname(s)pay"/>
-			<finder-select-all value="Electsay allyay"/>
 			<finder-clear-all value="Earclay allyay"/>
 			<finder-open-selected-paths value="Openyay Electedsay Athname(s)pay"/>
 			<finder-purge-for-every-search value="Urgepay orfay everyyay earchsay"/>

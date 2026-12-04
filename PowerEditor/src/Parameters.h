@@ -698,6 +698,12 @@ struct DarkModeConf final
 	NppDarkMode::ColorTone _colorTone = NppDarkMode::ColorTone::blackTone;
 	NppDarkMode::Colors _customColors = NppDarkMode::getDarkModeDefaultColors();
 	AdvancedOptions _advOptions{};
+
+	// automatic schedule switch between dark and light mode (issue #12204)
+	// dark mode is applied between _scheduleStartMin and _scheduleEndMin (minutes since midnight)
+	bool _scheduleEnabled = false;
+	int _scheduleStartMin = 20 * 60 + 30; // 20:30
+	int _scheduleEndMin = 7 * 60;        // 07:00
 };
 
 

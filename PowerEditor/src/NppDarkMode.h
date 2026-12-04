@@ -83,8 +83,14 @@ namespace NppDarkMode
 
 	constexpr UINT WM_SETBUTTONIDEALSIZE = (WM_USER + 4200);
 
+	// automatic schedule switch between dark and light mode (issue #12204)
+	constexpr UINT IDT_DARKMODE_SCHEDULE_TIMER = 0x12204;
+	constexpr UINT SCHEDULE_TIMER_INTERVAL_MS = 30 * 1000; // check every 30 seconds
+
 	void initDarkMode();				// pulls options from NppParameters
 	void refreshDarkMode(HWND hwnd, bool forceRefresh = false);	// attempts to apply new options from NppParameters, sends NPPM_INTERNAL_REFRESHDARKMODE to hwnd's top level parent
+	void startScheduleTimer(HWND hwnd);	// starts the periodic check of the scheduled dark/light switch
+	bool checkScheduledTheme();	// applies dark/light mode depending on the current time and the schedule; returns true if the mode changed
 
 	void initAdvancedOptions();
 

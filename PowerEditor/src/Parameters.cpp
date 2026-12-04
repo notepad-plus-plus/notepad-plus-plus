@@ -7053,6 +7053,17 @@ void NppParameters::feedGUIParameters(const NppXml::Element& element)
 		{
 			_nppGUI._darkmode._isEnabled = getBoolAttribute(childNode, "enable");
 
+			// automatic schedule switch (issue #12204)
+			_nppGUI._darkmode._scheduleEnabled = getBoolAttribute(childNode, "scheduleEnable");
+			const int scheduleStart = NppXml::intAttribute(childNode, "scheduleStart", 20 * 60 + 30);
+			_nppGUI._darkmode._scheduleStartMin = (scheduleStart >= 0 && scheduleStart <= 23 * 60 + 59)
+				? scheduleStart
+				: (20 * 60 + 30);
+			const int scheduleEnd = NppXml::intAttribute(childNode, "scheduleEnd", 7 * 60);
+			_nppGUI._darkmode._scheduleEndMin = (scheduleEnd >= 0 && scheduleEnd <= 23 * 60 + 59)
+				? scheduleEnd
+				: (7 * 60);
+
 			using enum NppDarkMode::ColorTone;
 			const int clrTone = NppXml::intAttribute(childNode, "colorTone", 0);
 			if (clrTone == static_cast<int>(customizedTone)
@@ -8236,6 +8247,12 @@ void NppParameters::createXmlTreeFromGUIParams()
 		NppDarkMode::setAdvancedOptions();
 
 		setBoolAttribute(GUIConfigElement, "enable", _nppGUI._darkmode._isEnabled);
+
+		// automatic schedule switch (issue #12204)
+		setBoolAttribute(GUIConfigElement, "scheduleEnable", _nppGUI._darkmode._scheduleEnabled);
+		NppXml::setAttribute(GUIConfigElement, "scheduleStart", _nppGUI._darkmode._scheduleStartMin);
+		NppXml::setAttribute(GUIConfigElement, "scheduleEnd", _nppGUI._darkmode._scheduleEndMin);
+
 		NppXml::setAttribute(GUIConfigElement, "colorTone", _nppGUI._darkmode._colorTone);
 
 		NppXml::setAttribute(GUIConfigElement, "customColorTop", _nppGUI._darkmode._customColors.pureBackground);

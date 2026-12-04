@@ -328,6 +328,20 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 			return ::DefWindowProc(hwnd, message, wParam, lParam);
 		}
 
+		case WM_TIMER:
+		{
+			if (wParam == NppDarkMode::IDT_DARKMODE_SCHEDULE_TIMER)
+			{
+				// periodic check of the scheduled dark/light switch (issue #12204)
+				if (NppDarkMode::checkScheduledTheme())
+				{
+					NppDarkMode::refreshDarkMode(hwnd, true);
+				}
+				return TRUE;
+			}
+			return ::DefWindowProc(hwnd, message, wParam, lParam);
+		}
+
 		case WM_SETTINGCHANGE:
 		{
 			NppDarkMode::handleSettingChange(hwnd, lParam);

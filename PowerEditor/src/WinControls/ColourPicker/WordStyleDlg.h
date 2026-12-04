@@ -66,6 +66,7 @@ private :
     HWND _hCheckItalic = nullptr;
 	HWND _hCheckUnderline = nullptr;
     HWND _hFontNameCombo = nullptr;
+	HWND _hFallbackFontCombo = nullptr;
     HWND _hFontSizeCombo = nullptr;
 	HWND _hSwitch2ThemeCombo = nullptr;
 
@@ -112,6 +113,7 @@ private :
 	void updateFontStyleStatus(fontStyleType whitchStyle);
 	void updateExtension();
 	void updateFontName();
+	void updateFallbackFontName();
 	void updateFontSize();
 	void updateUserKeywords();
 	void switchToTheme();

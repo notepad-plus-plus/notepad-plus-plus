@@ -211,6 +211,7 @@
 
 #define IDC_CHECK_DISABLESELECTEDTEXTDRAGDROP          6266
 #define IDC_CHECK_WORDWRAPBYDEFAULT                    6280
+#define IDC_CHECK_UNDOAFTERRELOAD                      6281
 
 #define IDC_WITHCLOUD_RADIO                            6267
 #define IDC_CLOUDPATH_EDIT                             6268

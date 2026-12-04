@@ -75,10 +75,10 @@
 static constexpr const wchar_t localConfFile[] = L"doLocalConf.xml";
 static constexpr const wchar_t notepadStyleFile[] = L"asNotepad.xml";
 
-static constexpr int NB_MAX_FINDHISTORY_FIND = 30;
-static constexpr int NB_MAX_FINDHISTORY_REPLACE = 30;
-static constexpr int NB_MAX_FINDHISTORY_PATH = 30;
-static constexpr int NB_MAX_FINDHISTORY_FILTER = 20;
+static constexpr int NB_MAX_FINDHISTORY_FIND = 100;
+static constexpr int NB_MAX_FINDHISTORY_REPLACE = 100;
+static constexpr int NB_MAX_FINDHISTORY_PATH = 100;
+static constexpr int NB_MAX_FINDHISTORY_FILTER = 100;
 
 namespace // anonymous namespace
 {

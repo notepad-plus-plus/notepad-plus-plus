@@ -336,7 +336,7 @@ enum class FluentColor
 };
 
 inline constexpr int NB_LIST = 20;
-inline constexpr int NB_MAX_LRF_FILE = 30;
+inline constexpr int NB_MAX_LRF_FILE = 100;
 inline constexpr int NB_MAX_USER_LANG = 30;
 inline constexpr int NB_MAX_EXTERNAL_LANG = 30;
 inline constexpr int NB_MAX_IMPORTED_UDL = 50;

@@ -532,6 +532,8 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 				}
 				_isSyncingZoom = false;
 			}
+
+			updateStatusBar();
 			break;
 		}
 

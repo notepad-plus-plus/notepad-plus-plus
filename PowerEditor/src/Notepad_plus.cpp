@@ -504,12 +504,13 @@ LRESULT Notepad_plus::init(HWND hwnd)
 
 	//--Status Bar Section--//
 	bool willBeShown = nppGUI._statusBarShow;
-	_statusBar.init(_pPublicInterface->getHinst(), hwnd, 6);
+	_statusBar.init(_pPublicInterface->getHinst(), hwnd, 7);
 	_statusBar.setPartWidth(STATUSBAR_DOC_SIZE, DPIManagerV2::scale(220, dpi));
 	_statusBar.setPartWidth(STATUSBAR_CUR_POS, DPIManagerV2::scale(260, dpi));
 	_statusBar.setPartWidth(STATUSBAR_EOF_FORMAT, DPIManagerV2::scale(110, dpi));
 	_statusBar.setPartWidth(STATUSBAR_UNICODE_TYPE, DPIManagerV2::scale(120, dpi));
 	_statusBar.setPartWidth(STATUSBAR_TYPING_MODE, DPIManagerV2::scale(45, dpi));
+	_statusBar.setPartWidth(STATUSBAR_ZOOM, DPIManagerV2::scale(90, dpi));
 	_statusBar.display(willBeShown);
 
 	_pMainWindow = &_mainDocTab;
@@ -4691,7 +4692,13 @@ void Notepad_plus::updateStatusBar()
 	_statusBar.setText(statusbarLnColSelStr.c_str(), STATUSBAR_CUR_POS);
 
 	_statusBar.setText(_pEditView->execute(SCI_GETOVERTYPE) ? L"OVR" : L"INS", STATUSBAR_TYPING_MODE);
-	
+
+	// Scintilla zoom is in 1/20 percent units (e.g. 200 = 100%)
+	const size_t zoomPercent = static_cast<size_t>(_pEditView->execute(SCI_GETZOOM)) / 20;
+	wstring statusbarZoomStr = pNativeSpeaker->getLocalizedStrFromID("statusbar-Zoom", L"Zoom: $STR_REPLACE1$%");
+	statusbarZoomStr = stringReplace(statusbarZoomStr, L"$STR_REPLACE1$", commafyInt(zoomPercent));
+	_statusBar.setText(statusbarZoomStr.c_str(), STATUSBAR_ZOOM);
+
 	if (_goToLineDlg.isCreated() && _goToLineDlg.isVisible())
 	{
 		_goToLineDlg.updateLinesNumbers();

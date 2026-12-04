@@ -2460,6 +2460,24 @@ void FileManager::releaseSearchDocument(Document doc)
 	_pscratchTilla->execute(SCI_RELEASEDOCUMENT, 0, doc);
 }
 
+// issue #12342: a file is considered binary if its first bytes contain a control
+// byte other than tab (0x09), LF (0x0A) or CR (0x0D)
+bool FileManager::isBinaryFile(FILE* fp, int64_t fileSize)
+{
+	const size_t probeSize = 8192;
+	unsigned char buffer[probeSize];
+	const size_t readSize = static_cast<size_t>(std::min<int64_t>(probeSize, fileSize));
+	const size_t readBytes = fread(buffer, 1, readSize, fp);
+
+	for (size_t i = 0; i < readBytes; ++i)
+	{
+		const unsigned char c = buffer[i];
+		if ((c <= 0x1F) && (c != 0x09) && (c != 0x0A) && (c != 0x0D))
+			return true;
+	}
+	return false;
+}
+
 SearchLoadResult FileManager::loadFileContentForSearch(const SearchFillRequest& request)
 {
 	SearchLoadResult result;
@@ -2496,6 +2514,12 @@ SearchLoadResult FileManager::loadFileContentForSearch(const SearchFillRequest& 
 	FILE* fp = _wfopen(request._path, L"rb");
 	if (!fp)
 		return result;
+
+	if (request._excludeBinary && isBinaryFile(fp, fileSize))
+	{
+		fclose(fp);
+		return result;
+	}
 
 	char* data = new char[blockSize + 8]; // +8 for incomplete multibyte char
 

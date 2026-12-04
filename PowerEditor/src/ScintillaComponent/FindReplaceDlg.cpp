@@ -418,6 +418,7 @@ void FindReplaceDlg::fillFindHistory()
 	::SendDlgItemMessage(_hSelf, IDC_BACKWARDDIRECTION, BM_SETCHECK, !findHistory._isDirectionDown, 0);
 
 	::SendDlgItemMessage(_hSelf, IDD_FINDINFILES_INHIDDENDIR_CHECK, BM_SETCHECK, findHistory._isFifInHiddenFolder, 0);
+	::SendDlgItemMessage(_hSelf, IDD_FINDINFILES_EXCLUDEBINARY_CHECK, BM_SETCHECK, findHistory._isFifExcludeBinary, 0);
 	::SendDlgItemMessage(_hSelf, IDD_FINDINFILES_RECURSIVE_CHECK, BM_SETCHECK, findHistory._isFifRecursive, 0);
 
 	::SendDlgItemMessage(_hSelf, IDD_FINDINFILES_PROJECT1_CHECK, BM_SETCHECK, findHistory._isFifProjectPanel_1, 0);
@@ -2937,6 +2938,13 @@ intptr_t CALLBACK FindReplaceDlg::run_dlgProc(UINT message, WPARAM wParam, LPARA
 				}
 				return TRUE;
 
+				case IDD_FINDINFILES_EXCLUDEBINARY_CHECK :
+				{
+					if (_currentStatus == FINDINFILES_DLG)
+						findHistory._isFifExcludeBinary = _options._isExcludeBinary = isCheckedOrNot(IDD_FINDINFILES_EXCLUDEBINARY_CHECK);
+				}
+				return TRUE;
+
 				case IDD_FINDINFILES_PROJECT1_CHECK:
 				case IDD_FINDINFILES_PROJECT2_CHECK:
 				case IDD_FINDINFILES_PROJECT3_CHECK:
@@ -4439,6 +4447,7 @@ void FindReplaceDlg::enableFindInFilesControls(bool isEnable, bool projectPanels
 	showFindDlgItem(IDD_FINDINFILES_FIND_BUTTON, isEnable);
 	showFindDlgItem(IDD_FINDINFILES_RECURSIVE_CHECK, isEnable && (!projectPanels) && isLessModeOff);
 	showFindDlgItem(IDD_FINDINFILES_INHIDDENDIR_CHECK, isEnable && (!projectPanels) && isLessModeOff);
+	showFindDlgItem(IDD_FINDINFILES_EXCLUDEBINARY_CHECK, isEnable && (!projectPanels) && isLessModeOff);
 	showFindDlgItem(IDD_FINDINFILES_PROJECT1_CHECK, isEnable && projectPanels && isLessModeOff);
 	showFindDlgItem(IDD_FINDINFILES_PROJECT2_CHECK, isEnable && projectPanels && isLessModeOff);
 	showFindDlgItem(IDD_FINDINFILES_PROJECT3_CHECK, isEnable && projectPanels && isLessModeOff);
@@ -4487,6 +4496,7 @@ void FindReplaceDlg::saveInMacro(size_t cmd, int cmdType)
 		::SendMessage(_hParent, WM_FRSAVE_STR, IDD_FINDINFILES_FILTERS_COMBO, reinterpret_cast<LPARAM>(wstring2string(_options._filters, CP_UTF8).c_str()));
 		booleans |= _options._isRecursive?IDF_FINDINFILES_RECURSIVE_CHECK:0;
 		booleans |= _options._isInHiddenDir?IDF_FINDINFILES_INHIDDENDIR_CHECK:0;
+		booleans |= _options._isExcludeBinary?IDF_FINDINFILES_EXCLUDEBINARY_CHECK:0;
 	}
 	if (cmdType & FR_OP_FIP)
 	{
@@ -4660,6 +4670,7 @@ void FindReplaceDlg::execSavedCommand(int cmd, uptr_t intValue, const wstring& s
 				_env->_isMatchCase = ((intValue & IDF_MATCHCASE) > 0);
 				_env->_isRecursive = ((intValue & IDF_FINDINFILES_RECURSIVE_CHECK) > 0);
 				_env->_isInHiddenDir = ((intValue & IDF_FINDINFILES_INHIDDENDIR_CHECK) > 0);
+				_env->_isExcludeBinary = ((intValue & IDF_FINDINFILES_EXCLUDEBINARY_CHECK) > 0);
 				_env->_isProjectPanel_1 = ((intValue & IDF_FINDINFILES_PROJECT1_CHECK) > 0);
 				_env->_isProjectPanel_2 = ((intValue & IDF_FINDINFILES_PROJECT2_CHECK) > 0);
 				_env->_isProjectPanel_3 = ((intValue & IDF_FINDINFILES_PROJECT3_CHECK) > 0);
@@ -5060,6 +5071,7 @@ void FindReplaceDlg::initOptionsFromDlg()
 
 	_options._isRecursive = isCheckedOrNot(IDD_FINDINFILES_RECURSIVE_CHECK);
 	_options._isInHiddenDir = isCheckedOrNot(IDD_FINDINFILES_INHIDDENDIR_CHECK);
+	_options._isExcludeBinary = isCheckedOrNot(IDD_FINDINFILES_EXCLUDEBINARY_CHECK);
 	_options._isProjectPanel_1 =  isCheckedOrNot(IDD_FINDINFILES_PROJECT1_CHECK);
 	_options._isProjectPanel_2 =  isCheckedOrNot(IDD_FINDINFILES_PROJECT2_CHECK);
 	_options._isProjectPanel_3 =  isCheckedOrNot(IDD_FINDINFILES_PROJECT3_CHECK);

@@ -1177,6 +1177,7 @@ struct FindHistory final
 
 	bool _isFifRecursive = true;
 	bool _isFifInHiddenFolder = false;
+	bool _isFifExcludeBinary = false;
 	bool _isFifProjectPanel_1 = false;
 	bool _isFifProjectPanel_2 = false;
 	bool _isFifProjectPanel_3 = false;

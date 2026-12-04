@@ -2346,7 +2346,7 @@ bool Notepad_plus::findInFilelist(std::vector<SearchCandidate> & fileNames)
 			if (_invisibleEditView.execute(SCI_GETDOCPOINTER) != scratchDoc)
 				_invisibleEditView.execute(SCI_SETDOCPOINTER, 0, scratchDoc);
 
-			SearchLoadResult loaded = MainFileManager.loadFileContentForSearch({ scratchDoc, filePath, fileNames.at(i)._size, &_invisibleEditView });
+			SearchLoadResult loaded = MainFileManager.loadFileContentForSearch({ scratchDoc, filePath, fileNames.at(i)._size, &_invisibleEditView, _findReplaceDlg.isExcludeBinary() });
 			if (loaded._ok)
 			{
 				// New documents start at code page 0; a reused doc may still have the previous file's code page

@@ -104,6 +104,7 @@ struct SearchFillRequest {
 	const wchar_t* _path = nullptr;
 	int64_t _knownSize = -1;
 	ScintillaEditView* _ingestView = nullptr; // already showing scratchDoc; loadFileContentForSearch does not detach it
+	bool _excludeBinary = false; // skip files whose first bytes look binary (issue #12342)
 };
 
 struct SearchLoadResult {
@@ -197,6 +198,7 @@ private:
 
 	bool loadFileData(Document doc, int64_t fileSize, const wchar_t* filename, char* buffer, Utf8_16_Read* UnicodeConvertor, LoadedFileFormat& fileFormat);
 	bool copyFileContentToScintilla(ScintillaEditView* ingestView, FILE* fp, char* data, int64_t fileSize, Utf8_16_Read* unicodeConvertor, LoadedFileFormat& fileFormat, EolType& format, int& sciStatus, const DocumentFillPolicy& policy);
+	static bool isBinaryFile(FILE* fp, int64_t fileSize);
 	void resolveLoadedEncoding(int& encodingOut, UniMode& unicodeModeOut) const;
 	LangType detectLanguageFromTextBeginning(const unsigned char *data, size_t dataLen);
 

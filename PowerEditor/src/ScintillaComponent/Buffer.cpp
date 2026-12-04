@@ -2341,7 +2341,20 @@ bool FileManager::copyFileContentToScintilla(ScintillaEditView* ingestView, FILE
 			//
 
 			// check if file contain any BOM
-			if (Utf8_16_Read::determineEncodingFromBOM((unsigned char*)data, lenFile) != uni8Bit)
+			const UniMode bomMode = Utf8_16_Read::determineEncodingFromBOM((unsigned char*)data, lenFile);
+			if (bomMode == uni32BE)
+			{
+	// UTF-32 big-endian with BOM: route through the code-page path
+	fileFormat._encoding = 12001;
+	hasBOM = true;
+			}
+			else if (bomMode == uni32LE)
+			{
+	// UTF-32 little-endian with BOM: route through the code-page path
+	fileFormat._encoding = 12000;
+	hasBOM = true;
+			}
+			else if (bomMode != uni8Bit)
 			{
 				// if file contains any BOM, then encoding will be erased,
 				// and the document will be interpreted as UTF

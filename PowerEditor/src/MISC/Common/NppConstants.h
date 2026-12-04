@@ -187,6 +187,8 @@ enum UniMode
 	uni7Bit       = 5,  // 0 - 127 ASCII
 	uni16BE_NoBOM = 6,  // UTF-16 Big Endian without BOM
 	uni16LE_NoBOM = 7,  // UTF-16 Little Endian without BOM
+	uni32BE       = 8,  // UTF-32 Big Endian with BOM
+	uni32LE       = 9,  // UTF-32 Little Endian with BOM
 	uniEnd
 };
 

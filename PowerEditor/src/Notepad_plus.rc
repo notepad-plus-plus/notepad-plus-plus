@@ -876,6 +876,8 @@ BEGIN
         MENUITEM "UTF-8-BOM",               IDM_FORMAT_UTF_8
         MENUITEM "UTF-16 BE BOM",           IDM_FORMAT_UTF_16BE
         MENUITEM "UTF-16 LE BOM",           IDM_FORMAT_UTF_16LE
+		MENUITEM "UTF-32 BE",               IDM_FORMAT_UTF_32BE
+		MENUITEM "UTF-32 LE",               IDM_FORMAT_UTF_32LE
         POPUP "Character sets"
         BEGIN
             POPUP "Arabic"

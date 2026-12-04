@@ -69,7 +69,9 @@ static EncodingUnit encodings[] = {
     {874,   "tis-620"},                                                                         //IDM_FORMAT_TIS_620
     {10007, "x-mac-cyrillic xmaccyrillic"},                                                     //IDM_FORMAT_MAC_CYRILLIC
     {21866, "koi8_u"},                                                                          //IDM_FORMAT_KOI8U_CYRILLIC
-    {20866, "koi8_r csKOI8R"}                                                                   //IDM_FORMAT_KOI8R_CYRILLIC
+	{20866, "koi8_r csKOI8R"},                                                                  //IDM_FORMAT_KOI8R_CYRILLIC
+	{12001, "utf-32be utf-32be-bom utf32be"},                                                  //IDM_FORMAT_UTF_32BE
+	{12000, "utf-32le utf-32le-bom utf32le"}                                                   //IDM_FORMAT_UTF_32LE
 };
 
 bool isInListA(const char *token, const char *list)

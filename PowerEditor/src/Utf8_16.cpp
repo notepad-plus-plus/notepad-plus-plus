@@ -274,6 +274,18 @@ void Utf8_16_Read::determineEncoding()
 
 UniMode Utf8_16_Read::determineEncodingFromBOM(const unsigned char *buf, size_t bufLen)
 {
+	// detect UTF-32 big-endian with BOM (00 00 FF FE)
+	if (bufLen > 3 && buf[0] == 0x00 && buf[1] == 0x00 && buf[2] == 0xFF && buf[3] == 0xFE)
+	{
+		return uni32BE;
+	}
+
+	// detect UTF-32 little-endian with BOM (FF 00 00 00)
+	if (bufLen > 3 && buf[0] == 0xFF && buf[1] == 0x00 && buf[2] == 0x00 && buf[3] == 0x00)
+	{
+		return uni32LE;
+	}
+
     // detect UTF-16 big-endian with BOM
 	if (bufLen > 1 && buf[0] == k_Boms[uni16BE][0] && buf[1] == k_Boms[uni16BE][1])
 	{

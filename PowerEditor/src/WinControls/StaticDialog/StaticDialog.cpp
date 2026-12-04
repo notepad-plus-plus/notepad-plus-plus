@@ -118,6 +118,33 @@ bool StaticDialog::moveForDpiChange()
 	return false;
 }
 
+void StaticDialog::hideWithDwmPreviewWorkaround() const
+{
+	// The WinOS Desktop Window Manager taskbar thumbnail live preview has obviously a problem
+	// with modeless only hidden dlgs which have the WS_DLGFRAME style (the preview initially shows
+	// such dialogs, even if they were already hidden). A simple workaround:
+	// - temporarily set the WS_EX_TOOLWINDOW style on such a problematic dlg, right before its hiding
+	// - then do the hiding as before and immediately remove that style
+	// This does the trick (probably because floating toolbar-wnds are not allowed on the taskbar
+	// (or in the ALT-TAB), so DWM will not consider them at all for such a preview...).
+	bool bRemoveTemporaryWndStyle = false;
+	const LONG_PTR exStyle = ::GetWindowLongPtrW(_hSelf, GWL_EXSTYLE);
+
+	if (exStyle
+		&& (exStyle & WS_EX_TOOLWINDOW) != WS_EX_TOOLWINDOW // ? has not that style already
+		&& ((::GetWindowLongPtrW(_hSelf, GWL_STYLE) & WS_DLGFRAME) == WS_DLGFRAME) // ? has it the WS_DLGFRAME (problematic for the DWM)
+		&& ::IsWindowEnabled(_hParent)) // ? is it modeless dlg (modal ones are ok for the DWM)
+	{
+		if (::SetWindowLongPtrW(_hSelf, GWL_EXSTYLE, exStyle | WS_EX_TOOLWINDOW))
+			bRemoveTemporaryWndStyle = true; // WS_EX_TOOLWINDOW temporary assigned before the hiding
+	}
+
+	Window::display(false);
+
+	if (bRemoveTemporaryWndStyle)
+		::SetWindowLongPtrW(_hSelf, GWL_EXSTYLE, exStyle & ~WS_EX_TOOLWINDOW);
+}
+
 void StaticDialog::display(bool toShow) const
 {
 	if (toShow)
@@ -145,9 +172,11 @@ void StaticDialog::display(bool toShow) const
 			::SetWindowPos(_hSelf, nullptr, newLeft, newTop, 0, 0, SWP_NOSIZE | SWP_NOZORDER);
 		else
 			::SendMessageW(_hSelf, DM_REPOSITION, 0, 0);
-	}
 
-	Window::display(toShow);
+		Window::display(toShow);
+	}
+	else
+		hideWithDwmPreviewWorkaround();
 }
 
 void StaticDialog::displayEnhanced(bool toShow) const
@@ -165,9 +194,11 @@ void StaticDialog::displayEnhanced(bool toShow) const
 			::MoveWindow(_hSelf, candidateRc.left, candidateRc.top,
 				candidateRc.right - candidateRc.left, candidateRc.bottom - candidateRc.top, TRUE);
 		}
-	}
 
-	Window::display(toShow);
+		Window::display(toShow);
+	}
+	else
+		hideWithDwmPreviewWorkaround();
 }
 
 RECT StaticDialog::getViewablePositionRect(RECT testPositionRc) const

@@ -108,6 +108,8 @@ protected:
 	static intptr_t CALLBACK dlgProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam);
 	virtual intptr_t CALLBACK run_dlgProc(UINT message, WPARAM wParam, LPARAM lParam) = 0;
 
+	void hideWithDwmPreviewWorkaround() const;
+
 	HWND myCreateDialogIndirectParam(int dialogID, bool isRTL, WORD fontSize, const std::wstring& fontFace = L"", DLGPROC myDlgProc = StaticDialog::dlgProc);
 	INT_PTR myCreateDialogBoxIndirectParam(int dialogID, bool isRTL, WORD fontSize = 0);
 };

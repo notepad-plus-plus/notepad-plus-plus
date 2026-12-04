@@ -3395,7 +3395,7 @@ int FindReplaceDlg::markAllInc(FindOption *opt)
 }
 
 int FindReplaceDlg::processAll(ProcessOperation op, FindOption* opt,
-	bool isEntire, const FindersInfo* pFindersInfo, int colourStyleID, std::vector<MatchPosition>* pMatches)
+	bool isEntire, const FindersInfo* pFindersInfo, int colourStyleID, std::vector<MatchPosition>* pMatches, Progress* pProgress)
 {
 	NativeLangSpeaker* pNativeSpeaker = (NppParameters::getInstance()).getNativeLangSpeaker();
 	if (op == ProcessReplaceAll && (*_ppEditView)->getCurrentBuffer()->isReadOnly())
@@ -3483,7 +3483,7 @@ int FindReplaceDlg::processAll(ProcessOperation op, FindOption* opt,
 	findReplaceInfo._startRange = startPosition;
 	findReplaceInfo._endRange = endPosition;
 
-	int nbProcessed = processRange(op, findReplaceInfo, pFindersInfo, pOptions, colourStyleID, nullptr, pMatches);
+	int nbProcessed = processRange(op, findReplaceInfo, pFindersInfo, pOptions, colourStyleID, nullptr, pMatches, pProgress);
 
 	// Turn ON the notifications after operations
 	(*_ppEditView)->execute(SCI_SETMODEVENTMASK, notifFlag);
@@ -3518,7 +3518,7 @@ int FindReplaceDlg::processAll(ProcessOperation op, FindOption* opt,
 }
 
 int FindReplaceDlg::processRange(ProcessOperation op, FindReplaceInfo& findReplaceInfo, const FindersInfo* pFindersInfo,
-	FindOption* opt, int colourStyleID, ScintillaEditView* view2Process, std::vector<MatchPosition>* pMatches)
+	FindOption* opt, int colourStyleID, ScintillaEditView* view2Process, std::vector<MatchPosition>* pMatches, Progress* pProgress)
 {
 	int nbProcessed = 0;
 
@@ -3624,6 +3624,11 @@ int FindReplaceDlg::processRange(ProcessOperation op, FindReplaceInfo& findRepla
 
 	while (targetStart >= 0)
 	{
+		// Check for cancellation (e.g. the "Cancel" button of the progress dialog)
+		// so that a long-running search can be aborted by the user.
+		if (pProgress && pProgress->isCancelled())
+			break;
+
 		targetStart = pEditView->searchInTarget(pTextFind, stringSizeFind, findReplaceInfo._startRange, findReplaceInfo._endRange);
 
 		// If we've not found anything, just break out of the loop

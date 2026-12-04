@@ -2331,7 +2331,7 @@ bool Notepad_plus::findInFilelist(std::vector<SearchCandidate> & fileNames)
 			FindersInfo findersInfo;
 			findersInfo._pFileName = filePath;
 
-			int nb = _findReplaceDlg.processAll(ProcessFindAll, FindReplaceDlg::_env, isEntireDoc, &findersInfo);
+			int nb = _findReplaceDlg.processAll(ProcessFindAll, FindReplaceDlg::_env, isEntireDoc, &findersInfo, -1, nullptr, &progress);
 
 			if (nb == FIND_INVALID_REGULAR_EXPRESSION)
 			{
@@ -2356,7 +2356,7 @@ bool Notepad_plus::findInFilelist(std::vector<SearchCandidate> & fileNames)
 				FindersInfo findersInfo;
 				findersInfo._pFileName = filePath;
 
-				int nb = _findReplaceDlg.processAll(ProcessFindAll, FindReplaceDlg::_env, isEntireDoc, &findersInfo);
+				int nb = _findReplaceDlg.processAll(ProcessFindAll, FindReplaceDlg::_env, isEntireDoc, &findersInfo, -1, nullptr, &progress);
 
 				if (nb == FIND_INVALID_REGULAR_EXPRESSION)
 				{
@@ -2511,6 +2511,12 @@ bool Notepad_plus::findInCurrentFile(bool isEntireDoc)
 
 	_findReplaceDlg.beginNewFilesSearch();
 
+	// Show a progress dialog (with a "Cancel" button) so that a long-running
+	// in-document search can be aborted by the user.
+	Progress progress(_pPublicInterface->getHinst());
+	wstring msg = _nativeLangSpeaker.getLocalizedStrFromID("find-in-files-progress-title", L"Find In Files progress...");
+	progress.open(_findReplaceDlg.getHSelf(), msg.c_str());
+
 	_invisibleEditView.execute(SCI_SETDOCPOINTER, 0, pBuf->getDocument());
 
 	setCodePageForInvisibleView(pBuf);
@@ -2534,7 +2540,7 @@ bool Notepad_plus::findInCurrentFile(bool isEntireDoc)
 	findersInfo._pFileName = pBuf->getFullPathName();
 	bool hasInvalidRegExpr = false;
 
-	int nb = _findReplaceDlg.processAll(ProcessFindAll, FindReplaceDlg::_env, isEntireDoc, &findersInfo);
+	int nb = _findReplaceDlg.processAll(ProcessFindAll, FindReplaceDlg::_env, isEntireDoc, &findersInfo, -1, nullptr, &progress);
 	if (nb == FIND_INVALID_REGULAR_EXPRESSION)
 	{
 		hasInvalidRegExpr = true;
@@ -2543,6 +2549,8 @@ bool Notepad_plus::findInCurrentFile(bool isEntireDoc)
 	{
 		nbTotal += nb;
 	}
+
+	progress.close();
 
 	_findReplaceDlg.finishFilesSearch(nbTotal, 1, isEntireDoc);
 

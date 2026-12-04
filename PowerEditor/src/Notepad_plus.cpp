@@ -1929,10 +1929,10 @@ private:
 	Progress* _pProgress;
 };
 
-void Notepad_plus::getMatchedFileNames(const wchar_t *dir, size_t level, const vector<wstring> & patterns, vector<wstring> & fileNames, bool isRecursive, bool isInHiddenDir, MatchedFileNameProgress* progress)
+void Notepad_plus::getMatchedFileNames(const wchar_t *dir, size_t level, const vector<wstring> & patterns, vector<wstring> & fileNames, bool isRecursive, bool isInHiddenDir, size_t maxDepth, MatchedFileNameProgress* progress)
 {
 	vector<SearchCandidate> files;
-	getMatchedFileNames(dir, level, patterns, files, isRecursive, isInHiddenDir, progress);
+	getMatchedFileNames(dir, level, patterns, files, isRecursive, isInHiddenDir, maxDepth, progress);
 	fileNames.reserve(fileNames.size() + files.size());
 	for (auto&& file : files)
 	{
@@ -1940,7 +1940,7 @@ void Notepad_plus::getMatchedFileNames(const wchar_t *dir, size_t level, const v
 	}
 }
 
-void Notepad_plus::getMatchedFileNames(const wchar_t *dir, size_t level, const vector<wstring> & patterns, vector<SearchCandidate> & fileNames, bool isRecursive, bool isInHiddenDir, MatchedFileNameProgress* progress)
+void Notepad_plus::getMatchedFileNames(const wchar_t *dir, size_t level, const vector<wstring> & patterns, vector<SearchCandidate> & fileNames, bool isRecursive, bool isInHiddenDir, size_t maxDepth, MatchedFileNameProgress* progress)
 {
 	level++;
 
@@ -1959,7 +1959,7 @@ void Notepad_plus::getMatchedFileNames(const wchar_t *dir, size_t level, const v
 				{
 					// do nothing
 				}
-				else if (isRecursive)
+				else if (isRecursive && (maxDepth == 0 || level <= maxDepth))
 				{
 					if ((wcscmp(foundData.cFileName, L".") != 0) && 
 						(wcscmp(foundData.cFileName, L"..") != 0) &&
@@ -1968,7 +1968,7 @@ void Notepad_plus::getMatchedFileNames(const wchar_t *dir, size_t level, const v
 						wstring pathDir(dir);
 						pathDir += foundData.cFileName;
 						pathDir += L"\\";
-						getMatchedFileNames(pathDir.c_str(), level, patterns, fileNames, isRecursive, isInHiddenDir, progress);
+						getMatchedFileNames(pathDir.c_str(), level, patterns, fileNames, isRecursive, isInHiddenDir, maxDepth, progress);
 					}
 				}
 			}
@@ -2007,6 +2007,7 @@ bool Notepad_plus::createFilelistForFiles(vector<SearchCandidate> & fileNames)
 
 	bool isRecursive = _findReplaceDlg.isRecursive();
 	bool isInHiddenDir = _findReplaceDlg.isInHiddenDir();
+	const size_t maxDepth = _findReplaceDlg.getMaxDepth();
 
 	Progress progress(_pPublicInterface->getHinst());
 	wstring msg = _nativeLangSpeaker.getLocalizedStrFromID("discover-file-candidates-title", L"Discovering file candidates...");
@@ -2014,7 +2015,7 @@ bool Notepad_plus::createFilelistForFiles(vector<SearchCandidate> & fileNames)
 	progress.setInfo(L"", 0);
 
 	MatchedFileNameProgress matchedFileNameProgress{ progress };
-	getMatchedFileNames(dir2Search, 0, patterns2Match, fileNames, isRecursive, isInHiddenDir, &matchedFileNameProgress);
+	getMatchedFileNames(dir2Search, 0, patterns2Match, fileNames, isRecursive, isInHiddenDir, maxDepth, &matchedFileNameProgress);
 
 	return !progress.isCancelled();
 }

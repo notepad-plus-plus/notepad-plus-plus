@@ -419,6 +419,7 @@ void FindReplaceDlg::fillFindHistory()
 
 	::SendDlgItemMessage(_hSelf, IDD_FINDINFILES_INHIDDENDIR_CHECK, BM_SETCHECK, findHistory._isFifInHiddenFolder, 0);
 	::SendDlgItemMessage(_hSelf, IDD_FINDINFILES_RECURSIVE_CHECK, BM_SETCHECK, findHistory._isFifRecursive, 0);
+	::SetDlgItemInt(_hSelf, IDD_FINDINFILES_MAXDEPTH_EDIT, static_cast<int>(findHistory._fifMaxDepth), FALSE);
 
 	::SendDlgItemMessage(_hSelf, IDD_FINDINFILES_PROJECT1_CHECK, BM_SETCHECK, findHistory._isFifProjectPanel_1, 0);
 	::SendDlgItemMessage(_hSelf, IDD_FINDINFILES_PROJECT2_CHECK, BM_SETCHECK, findHistory._isFifProjectPanel_2, 0);
@@ -1328,7 +1329,7 @@ void FindReplaceDlg::resizeDialogElements()
 	::SetWindowPos(hSelCheck, nullptr, rcOkBtn.left - posSelCheck, rcSelCheck.top, 0, 0, SWP_NOSIZE | flags);
 	getMappedChildRect(hSelCheck, rcSelCheck);
 
-	static constexpr size_t nCtrls = moveCheckIds.size() + moveBtnIDs.size() + moveOtherCtrlsIDs.size() + moveReplaceBoxesIDs.size();
+	static constexpr size_t nCtrls = moveCheckIds.size() + moveBtnIDs.size() + moveOtherCtrlsIDs.size() + moveReplaceBoxesIDs.size() + 2; // +2: max depth static & edit
 	auto hdwp = ::BeginDeferWindowPos(static_cast<int>(nCtrls));
 
 	RECT rcSelGrpb{};
@@ -1342,6 +1343,16 @@ void FindReplaceDlg::resizeDialogElements()
 		getMappedChildRect(moveHwnd, rcTmp);
 		hdwp = setOrDeferWindowPos(hdwp, moveHwnd, nullptr, rcOkBtn.left + gap / 2, rcTmp.top, 0, 0, SWP_NOSIZE | flags);
 	}
+
+	RECT rcMaxDepthStatic{};
+	HWND hMaxDepthStatic = ::GetDlgItem(_hSelf, IDD_FINDINFILES_MAXDEPTH_STATIC);
+	getMappedChildRect(hMaxDepthStatic, rcMaxDepthStatic);
+	hdwp = setOrDeferWindowPos(hdwp, hMaxDepthStatic, nullptr, rcOkBtn.left + gap / 2, rcMaxDepthStatic.top, 0, 0, SWP_NOSIZE | flags);
+
+	RECT rcMaxDepthEdit{};
+	HWND hMaxDepthEdit = ::GetDlgItem(_hSelf, IDD_FINDINFILES_MAXDEPTH_EDIT);
+	getMappedChildRect(hMaxDepthEdit, rcMaxDepthEdit);
+	hdwp = setOrDeferWindowPos(hdwp, hMaxDepthEdit, nullptr, rcOkBtn.left + gap / 2 + (rcMaxDepthEdit.left - rcMaxDepthStatic.left), rcMaxDepthEdit.top, 0, 0, SWP_NOSIZE | flags);
 
 	for (int moveWndID : moveBtnIDs)
 	{
@@ -2462,6 +2473,8 @@ intptr_t CALLBACK FindReplaceDlg::run_dlgProc(UINT message, WPARAM wParam, LPARA
 							{
 								_options._directory += L"\\";
 							}
+							_options._maxDepth = readMaxDepth();
+							nppParamInst.getFindHistory()._fifMaxDepth = _options._maxDepth;
 							nppParamInst._isFindReplacing = true;
 							if (isMacroRecording) saveInMacro(wParam, FR_OP_FIND + FR_OP_FIF);
 							findAllIn(FILES_IN_DIR);
@@ -2510,6 +2523,8 @@ intptr_t CALLBACK FindReplaceDlg::run_dlgProc(UINT message, WPARAM wParam, LPARA
 							{
 								_options._directory += L"\\";
 							}
+							_options._maxDepth = readMaxDepth();
+							nppParamInst.getFindHistory()._fifMaxDepth = _options._maxDepth;
 
 							HWND hFindCombo = ::GetDlgItem(_hSelf, IDFINDWHAT);
 							_options._str2Search = getTextFromCombo(hFindCombo);
@@ -4439,6 +4454,8 @@ void FindReplaceDlg::enableFindInFilesControls(bool isEnable, bool projectPanels
 	showFindDlgItem(IDD_FINDINFILES_FIND_BUTTON, isEnable);
 	showFindDlgItem(IDD_FINDINFILES_RECURSIVE_CHECK, isEnable && (!projectPanels) && isLessModeOff);
 	showFindDlgItem(IDD_FINDINFILES_INHIDDENDIR_CHECK, isEnable && (!projectPanels) && isLessModeOff);
+	showFindDlgItem(IDD_FINDINFILES_MAXDEPTH_STATIC, isEnable && (!projectPanels) && isLessModeOff);
+	showFindDlgItem(IDD_FINDINFILES_MAXDEPTH_EDIT, isEnable && (!projectPanels) && isLessModeOff);
 	showFindDlgItem(IDD_FINDINFILES_PROJECT1_CHECK, isEnable && projectPanels && isLessModeOff);
 	showFindDlgItem(IDD_FINDINFILES_PROJECT2_CHECK, isEnable && projectPanels && isLessModeOff);
 	showFindDlgItem(IDD_FINDINFILES_PROJECT3_CHECK, isEnable && projectPanels && isLessModeOff);
@@ -5063,6 +5080,25 @@ void FindReplaceDlg::initOptionsFromDlg()
 	_options._isProjectPanel_1 =  isCheckedOrNot(IDD_FINDINFILES_PROJECT1_CHECK);
 	_options._isProjectPanel_2 =  isCheckedOrNot(IDD_FINDINFILES_PROJECT2_CHECK);
 	_options._isProjectPanel_3 =  isCheckedOrNot(IDD_FINDINFILES_PROJECT3_CHECK);
+
+	_options._maxDepth = readMaxDepth();
+}
+
+size_t FindReplaceDlg::readMaxDepth() const
+{
+	constexpr int maxDepthSize = 16;
+	wchar_t maxDepthStr[maxDepthSize]{};
+	::GetDlgItemText(_hSelf, IDD_FINDINFILES_MAXDEPTH_EDIT, maxDepthStr, maxDepthSize);
+
+	wchar_t* end = nullptr;
+	const unsigned long val = std::wcstoul(maxDepthStr, &end, 10);
+	if (end == maxDepthStr || *end != L'\0')
+		return 0; // empty or invalid: unlimited
+
+	if (val > 100)
+		return 100;
+
+	return val;
 }
 
 void FindInFinderDlg::doDialog(Finder *launcher, bool isRTL)

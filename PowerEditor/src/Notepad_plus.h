@@ -59,6 +59,7 @@
 #include "columnEditor.h"
 #include "documentSnapshot.h"
 #include "lastRecentFileList.h"
+#include "recentClosedFileList.h"
 #include "lesDlgs.h"
 #include "localization.h"
 #include "md5Dlgs.h"
@@ -370,6 +371,7 @@ private:
 	std::vector<HWND> _hModelessDlgs;
 
 	LastRecentFileList _lastRecentFileList;
+	RecentClosedFileList _recentClosedFileList;
 
 	WindowsMenu _windowsMenu;
 	HMENU _mainMenuHandle = NULL;

@@ -72,15 +72,20 @@
 //12  Close All
 //13  Close Multiple Documents
 //14  Move to Recycle Bin
-//15  --------
-//16  Load Session...
-//17  Save Session...
-//18  --------
-//19  Print...
-//20  Print Now
-//21  --------
-//22  Exit
-    #define    IDM_FILEMENU_EXISTCMDPOSITION    22
+//15  Recently Closed Files
+//16  --------
+//17  Load Session...
+//18  Save Session...
+//19  --------
+//20  Print...
+//21  Print Now
+//22  --------
+//23  Exit
+	#define    IDM_FILEMENU_EXISTCMDPOSITION    23
+
+// "Recently Closed Files" menu (in-memory, session only)
+#define    IDM_RECENTLYCLOSED_FILES           (IDM + 1500)
+#define    IDM_RECENTLYCLOSED_FILE            (IDM + 1600)
 
 
 #define    IDM_EDIT       (IDM + 2000)

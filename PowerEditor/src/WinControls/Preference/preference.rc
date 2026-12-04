@@ -653,6 +653,8 @@ BEGIN
     COMBOBOX        IDC_COMBO_SC_TECHNOLOGY_CHOICE,37,92,115,100,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
     LTEXT           "rendering mode",IDC_SC_TECHNOLOGY_STATIC,157,93,88,8
 
+	CONTROL         "Confirm before closing a document",IDC_CHECK_CONFIRM_CLOSE_DOCUMENT,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,270,100,185,10
+
     // "Notepad++ auto-updater" should be always the 1st item, because it'll be hidden if GUP.exe is absent
     RTEXT           "Auto-updater:",IDC_AUTOUPDATE_STATIC,15,111,84,10
     COMBOBOX        IDC_COMBO_AUTOUPDATE,104,110,130,10,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP

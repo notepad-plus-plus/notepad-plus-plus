@@ -6245,6 +6245,11 @@ void NppParameters::feedGUIParameters(const NppXml::Element& element)
 		{
 			_nppGUI._saveAllConfirm = getBoolChildTextNode(childNode, _nppGUI._saveAllConfirm);
 		}
+		// <GUIConfig name="ConfirmCloseDocument">no</GUIConfig>
+		else if (std::strcmp(nm, "ConfirmCloseDocument") == 0)
+		{
+			_nppGUI._confirmCloseDocument = getBoolChildTextNode(childNode, _nppGUI._confirmCloseDocument);
+		}
 		// <GUIConfig name="MaintainIndent">1</GUIConfig>
 		else if (std::strcmp(nm, "MaintainIndent") == 0 ||
 			std::strcmp(nm, "MaitainIndent") == 0) // typo - kept for the compatibility reason
@@ -7917,6 +7922,11 @@ void NppParameters::createXmlTreeFromGUIParams()
 	// <GUIConfig name="SaveAllConfirm">yes</GUIConfig>
 	{
 		insertGUIConfigBoolNode(newGUIRoot, "SaveAllConfirm", _nppGUI._saveAllConfirm);
+	}
+
+	// <GUIConfig name="ConfirmCloseDocument">no</GUIConfig>
+	{
+		insertGUIConfigBoolNode(newGUIRoot, "ConfirmCloseDocument", _nppGUI._confirmCloseDocument);
 	}
 
 	// <GUIConfig name="NewDocDefaultSettings" format="0" encoding="4" lang="0" codepage="-1" openAnsiAsUTF8="yes" addNewDocumentOnStartup="no" useContentAsTabName="no" />

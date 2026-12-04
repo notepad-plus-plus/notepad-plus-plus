@@ -763,6 +763,7 @@ struct NppGUI final
 	bool _isFullReadOnlySavingForbidden = false;
 	bool _detectEncoding = true;
 	bool _saveAllConfirm = true;
+	bool _confirmCloseDocument = false; // confirm before closing a document (off by default)
 	bool _setSaveDlgExtFiltToAllTypes = false;
 	bool _doTaskList = true;
 	AutoIndentMode _maintainIndent = autoIndent_advanced;

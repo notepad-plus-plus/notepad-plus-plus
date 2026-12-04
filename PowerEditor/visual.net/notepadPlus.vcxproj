@@ -139,6 +139,7 @@
     <ClCompile Include="..\src\WinControls\DockingWnd\Gripper.cpp" />
     <ClCompile Include="..\src\WinControls\ImageListSet\ImageListSet.cpp" />
     <ClCompile Include="..\src\lastRecentFileList.cpp" />
+	<ClCompile Include="..\src\recentClosedFileList.cpp" />
     <ClCompile Include="..\src\lesDlgs.cpp" />
     <ClCompile Include="..\src\WinControls\AnsiCharPanel\ListView.cpp" />
     <ClCompile Include="..\src\localization.cpp" />
@@ -298,6 +299,7 @@
     <ClInclude Include="..\src\MISC\PluginsManager\IDAllocator.h" />
     <ClInclude Include="..\src\WinControls\ImageListSet\ImageListSet.h" />
     <ClInclude Include="..\src\lastRecentFileList.h" />
+	<ClInclude Include="..\src\recentClosedFileList.h" />
     <ClInclude Include="..\src\lesDlgs.h" />
     <ClInclude Include="..\src\WinControls\AnsiCharPanel\ListView.h" />
     <ClInclude Include="..\src\localization.h" />

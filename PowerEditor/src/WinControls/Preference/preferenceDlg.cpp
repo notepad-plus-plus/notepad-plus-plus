@@ -3422,6 +3422,7 @@ intptr_t CALLBACK MiscSubDlg::run_dlgProc(UINT message, WPARAM wParam, LPARAM)
 
 			::SendDlgItemMessage(_hSelf, IDC_CHECK_DETECTENCODING, BM_SETCHECK, nppGUI._detectEncoding, 0);
 			::SendDlgItemMessage(_hSelf, IDC_CHECK_SAVEALLCONFIRM, BM_SETCHECK, nppGUI._saveAllConfirm, 0);
+			::SendDlgItemMessage(_hSelf, IDC_CHECK_CONFIRM_CLOSE_DOCUMENT, BM_SETCHECK, nppGUI._confirmCloseDocument, 0);
 			::SendDlgItemMessage(_hSelf, IDC_CHECK_ALOOWSIMLINKFAW, BM_SETCHECK, nppGUI._isFawSymlinkAllowed, 0);
 
 			::SendDlgItemMessage(_hSelf, IDC_COMBO_AUTOUPDATE, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"Disable"));
@@ -3581,6 +3582,12 @@ intptr_t CALLBACK MiscSubDlg::run_dlgProc(UINT message, WPARAM wParam, LPARAM)
 					nppGUI._saveAllConfirm = isCheckedOrNot(IDC_CHECK_SAVEALLCONFIRM);
 					return TRUE;
 				}
+
+	case IDC_CHECK_CONFIRM_CLOSE_DOCUMENT:
+	{
+	 nppGUI._confirmCloseDocument = isCheckedOrNot(IDC_CHECK_CONFIRM_CLOSE_DOCUMENT);
+	 return TRUE;
+	}
 
 				case IDC_CHECK_ALOOWSIMLINKFAW:
 				{

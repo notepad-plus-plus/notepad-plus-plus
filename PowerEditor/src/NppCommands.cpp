@@ -4319,6 +4319,18 @@ void Notepad_plus::command(int id)
 					switchToFile(lastOpened);
 				}
 			}
+			else if (id >= IDM_RECENTLYCLOSED_FILE && id < (IDM_RECENTLYCLOSED_FILE + RecentClosedFileList::MAX_NB_FILE))
+			{
+	int index = id - IDM_RECENTLYCLOSED_FILE;
+	if (index < _recentClosedFileList.getSize())
+	{
+	 BufferID reopened = doOpen(_recentClosedFileList.getItem(index));
+	 if (reopened != BUFFER_INVALID)
+	 {
+	  switchToFile(reopened);
+	 }
+	}
+			}
 			else if ((id > IDM_LANG_USER) && (id < IDM_LANG_USER_LIMIT))
 			{
 				wchar_t langName[menuItemStrLenMax];

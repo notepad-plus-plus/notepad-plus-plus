@@ -57,7 +57,8 @@ static constexpr MenuPosition g_menuFolderPositions[]{
 
 	{ 0,   2, -1, "file-openFolder" },
 	{ 0,  13, -1, "file-closeMore" },
-	{ 0,  22, -1, "file-recentFiles" },
+	{ 0,  15, -1, "file-recentlyClosedFiles" },
+	{ 0,  23, -1, "file-recentFiles" },
 
 	{ 1,  11, -1, "edit-insert" },
 	{ 1,  12, -1, "edit-copyToClipboard" },

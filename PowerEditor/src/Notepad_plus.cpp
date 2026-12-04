@@ -673,8 +673,11 @@ LRESULT Notepad_plus::init(HWND hwnd)
 		::InsertMenu(hLangMenu, udlpos + i, MF_BYPOSITION, IDM_LANG_USER + i + 1, userLangContainer->getName());
 	}
 
-	//Add recent files
+	//Add recently closed files (inserted before the "Recent files" position, so it must be initialized first)
 	HMENU hFileMenu = ::GetSubMenu(_mainMenuHandle, MENUINDEX_FILE);
+	_recentClosedFileList.initMenu(hFileMenu, IDM_RECENTLYCLOSED_FILE, 15, &_accelerator);
+
+	//Add recent files
 	int nbLRFile = nppParam.getNbLRFile();
 	//int pos = IDM_FILEMENU_LASTONE - IDM_FILE + 1 /* +1 : because of  IDM_FILE_PRINTNOW */;
 

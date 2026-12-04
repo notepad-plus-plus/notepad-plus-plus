@@ -950,7 +950,10 @@ void Notepad_plus::doClose(BufferID id, int whichOne, bool doDeleteBackup)
 		// Add to recent file only if file is removed and does not exist in any of the views
 		BufferID buffID = MainFileManager.getBufferFromName(fileFullPath.c_str());
 		if (buffID == BUFFER_INVALID && fileFullPath.length() > 0)
+		{
 			_lastRecentFileList.add(fileFullPath.c_str());
+			_recentClosedFileList.add(fileFullPath.c_str());
+		}
 	}
 	::SendMessage(_pPublicInterface->getHSelf(), WM_SIZE, 0, 0);
 
@@ -1173,6 +1176,21 @@ bool Notepad_plus::fileClose(BufferID id, int curView)
 		{
 			// else IDNO we continue
 		}
+	}
+
+	// Confirm before closing a document (optional, off by default)
+	if (!((buf->isUntitled() && buf->docLength() == 0) || isCloned) &&
+		NppParameters::getInstance().getNppGUI()._confirmCloseDocument)
+	{
+		const wchar_t* fileNamePath = buf->getFullPathName();
+		wstring msg;
+		if (fileNamePath[0])
+			msg = L"Do you want to close file \"" + wstring(fileNamePath) + L"\"?";
+		else
+			msg = L"Do you want to close the current document?";
+
+		if (NppDarkMode::darkMessageBoxW(_pPublicInterface->getHSelf(), msg.c_str(), L"Close Document", MB_YESNO | MB_ICONQUESTION | MB_APPLMODAL) != IDYES)
+			return false;
 	}
 
 	bool isSnapshotMode = NppParameters::getInstance().getNppGUI().isSnapshotMode();

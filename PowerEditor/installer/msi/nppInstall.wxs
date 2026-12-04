@@ -83,7 +83,7 @@
 
 			<Component Id="cmp_NppShellRegistry" Guid="{373DA2A0-EC23-41DC-A84D-48584FCC6619}">
 				<RegistryKey Root="HKCR" Key="*\shell\ANotepad++64">
-					<RegistryValue Type="string" Value="Notepad++ Context menu" KeyPath="yes" />
+					<RegistryValue Type="string" Value="&amp;Notepad++ Context menu" KeyPath="yes" />
 					<RegistryValue Name="ExplorerCommandHandler" Type="string" Value="{B298D29A-A6ED-11DE-BA8C-A68E55D89593}" />
 					<RegistryValue Name="NeverDefault" Type="string" Value="" />
 				</RegistryKey>

@@ -364,7 +364,7 @@ ${MementoSection} "Context Menu Entry" explorerContextMenu
 !endif
 
 	; Shell context menu entry
-	WriteRegStr HKCR "*\shell\ANotepad++64" "" "Notepad++ Context menu"
+	WriteRegStr HKCR "*\shell\ANotepad++64" "" "&Notepad++ Context menu"
 	WriteRegStr HKCR "*\shell\ANotepad++64" "ExplorerCommandHandler" "{B298D29A-A6ED-11DE-BA8C-A68E55D89593}"
 	WriteRegStr HKCR "*\shell\ANotepad++64" "NeverDefault" ""
 

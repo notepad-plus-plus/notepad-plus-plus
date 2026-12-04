@@ -504,12 +504,13 @@ LRESULT Notepad_plus::init(HWND hwnd)
 
 	//--Status Bar Section--//
 	bool willBeShown = nppGUI._statusBarShow;
-	_statusBar.init(_pPublicInterface->getHinst(), hwnd, 6);
+	_statusBar.init(_pPublicInterface->getHinst(), hwnd, 7);
 	_statusBar.setPartWidth(STATUSBAR_DOC_SIZE, DPIManagerV2::scale(220, dpi));
 	_statusBar.setPartWidth(STATUSBAR_CUR_POS, DPIManagerV2::scale(260, dpi));
 	_statusBar.setPartWidth(STATUSBAR_EOF_FORMAT, DPIManagerV2::scale(110, dpi));
 	_statusBar.setPartWidth(STATUSBAR_UNICODE_TYPE, DPIManagerV2::scale(120, dpi));
 	_statusBar.setPartWidth(STATUSBAR_TYPING_MODE, DPIManagerV2::scale(45, dpi));
+	_statusBar.setPartWidth(STATUSBAR_CODEPOINT, DPIManagerV2::scale(90, dpi));
 	_statusBar.display(willBeShown);
 
 	_pMainWindow = &_mainDocTab;
@@ -4691,7 +4692,45 @@ void Notepad_plus::updateStatusBar()
 	_statusBar.setText(statusbarLnColSelStr.c_str(), STATUSBAR_CUR_POS);
 
 	_statusBar.setText(_pEditView->execute(SCI_GETOVERTYPE) ? L"OVR" : L"INS", STATUSBAR_TYPING_MODE);
-	
+
+	// codepoint of the character at the caret position
+	wstring codepointStr;
+	const size_t caretPos = _pEditView->execute(SCI_GETCURRENTPOS);
+	if (caretPos < docLen)
+	{
+		char bytes[5]{};  // 4 bytes of data + NUL terminator written by Scintilla
+		Sci_TextRangeFull tr{};
+		tr.chrg.cpMin = static_cast<Sci_Position>(caretPos);
+		tr.chrg.cpMax = static_cast<Sci_Position>(std::min(caretPos + 4, docLen));
+		tr.lpstrText = bytes;
+		_pEditView->execute(SCI_GETTEXTRANGEFULL, 0, reinterpret_cast<LPARAM>(&tr));
+
+		const unsigned char *b = reinterpret_cast<const unsigned char *>(bytes);
+		const size_t nbBytes = tr.chrg.cpMax - tr.chrg.cpMin;
+		uint32_t codepoint = 0;
+		if (nbBytes >= 1 && (b[0] & 0x80) == 0)
+		{
+			codepoint = b[0];
+		}
+		else if (nbBytes >= 2 && (b[0] & 0xE0) == 0xC0)
+		{
+			codepoint = ((b[0] & 0x1F) << 6) | (b[1] & 0x3F);
+		}
+		else if (nbBytes >= 3 && (b[0] & 0xF0) == 0xE0)
+		{
+			codepoint = ((b[0] & 0x0F) << 12) | ((b[1] & 0x3F) << 6) | (b[2] & 0x3F);
+		}
+		else if (nbBytes >= 4 && (b[0] & 0xF8) == 0xF0)
+		{
+			codepoint = ((b[0] & 0x07) << 18) | ((b[1] & 0x3F) << 12) | ((b[2] & 0x3F) << 6) | (b[3] & 0x3F);
+		}
+
+		wchar_t codepointBuf[16]{};
+		swprintf_s(codepointBuf, _countof(codepointBuf), L"U+%04X", codepoint);
+		codepointStr = codepointBuf;
+	}
+	_statusBar.setText(codepointStr.c_str(), STATUSBAR_CODEPOINT);
+
 	if (_goToLineDlg.isCreated() && _goToLineDlg.isVisible())
 	{
 		_goToLineDlg.updateLinesNumbers();

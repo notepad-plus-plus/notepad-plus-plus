@@ -1875,9 +1875,11 @@ intptr_t CALLBACK FindReplaceDlg::run_dlgProc(UINT message, WPARAM wParam, LPARA
 
 				bool inSelEnabled = nbSelected != 0;
 
-				// Searching/replacing in multiple selections or column selection is not allowed
-				if (((*_ppEditView)->execute(SCI_GETSELECTIONMODE) == SC_SEL_RECTANGLE) ||
-					((*_ppEditView)->execute(SCI_GETSELECTIONS) > 1))
+				// Searching/replacing in multiple selections is not allowed.
+				// A column (rectangle) selection is allowed: its selection start/end
+				// positions span the whole column, so "In Selection" applies to it.
+				const bool isColumnSelection = ((*_ppEditView)->execute(SCI_GETSELECTIONMODE) == SC_SEL_RECTANGLE);
+				if ((!isColumnSelection) && ((*_ppEditView)->execute(SCI_GETSELECTIONS) > 1))
 				{
 					inSelEnabled = false;
 				}

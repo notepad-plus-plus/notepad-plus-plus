@@ -2641,6 +2641,13 @@ bool Notepad_plus::loadSession(Session & session, bool isSnapshotMode, const wch
 			_mainEditView.execute(SCI_SETMODEVENTMASK, MODEVENTMASK_OFF);
 			_mainEditView.execute(SCI_SETDOCPOINTER, 0, prevDoc);
 			_mainEditView.execute(SCI_SETMODEVENTMASK, MODEVENTMASK_ON);
+
+			// Re-apply the "Monitoring (tail -f)" state from the session (like IDM_VIEW_MONITORING, skip silently if not possible)
+			if (session._mainViewFiles[i]._isMonitoring && !buf->isMonitoringOn() && !buf->isDirty() && doesFileExist(buf->getFullPathName()))
+			{
+				monitoringStartOrStopAndUpdateUI(buf, true);
+				createMonitoringThread(buf);
+			}
 			++i;
 		}
 		else
@@ -2786,6 +2793,12 @@ bool Notepad_plus::loadSession(Session & session, bool isSnapshotMode, const wch
 			_subEditView.execute(SCI_SETDOCPOINTER, 0, prevDoc);
 			_subEditView.execute(SCI_SETMODEVENTMASK, MODEVENTMASK_ON);
 
+			// Re-apply the "Monitoring (tail -f)" state from the session (like IDM_VIEW_MONITORING, skip silently if not possible)
+			if (session._subViewFiles[k]._isMonitoring && !buf->isMonitoringOn() && !buf->isDirty() && doesFileExist(buf->getFullPathName()))
+			{
+				monitoringStartOrStopAndUpdateUI(buf, true);
+				createMonitoringThread(buf);
+			}
 			++k;
 		}
 		else

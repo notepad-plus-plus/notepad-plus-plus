@@ -711,7 +711,7 @@ notepad++ [--help] [-multiInst] [-noPlugin] [-lLanguage] [-udl=\"My UDL Name\"]\
 [-alwaysOnTop] [-ro] [-fullReadOnly] [-fullReadOnlySavingForbidden] [-openSession] [-r]\r\n\
 [-qn=\"Easter egg name\" | -qt=\"a text to display.\" | -qf=\"D:\\my quote.txt\"]\r\n\
 [-qSpeed1|2|3] [-quickPrint] [-settingsDir=\"d:\\your settings dir\\\"]\r\n\
-[-openFoldersAsWorkspace]  [-titleAdd=\"additional title bar text\"]\r\n\
+[-openFoldersAsWorkspace]  [-titleAdd=\"additional title bar text\"] [-perMonitorDpi]\r\n\
 [filePath]\r\n\
 \r\n\
 --help: This help message\r\n\
@@ -745,6 +745,7 @@ notepad++ [--help] [-multiInst] [-noPlugin] [-lLanguage] [-udl=\"My UDL Name\"]\
 -settingsDir=\"d:\\your settings dir\\\": Override the default settings dir\r\n\
 -openFoldersAsWorkspace: open filePath of folder(s) as workspace\r\n\
 -titleAdd=\"string\": add string to Notepad++ title bar\r\n\
+-perMonitorDpi: Enable per-monitor DPI awareness, Notepad++ re-scales when the window moves to a monitor with a different DPI (Windows 10 1607+)\r\n\
 filePath: file or folder name to open (absolute or relative path name)\r\n\
 ";
 

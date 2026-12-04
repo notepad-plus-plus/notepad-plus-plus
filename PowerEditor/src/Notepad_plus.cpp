@@ -6833,25 +6833,40 @@ void Notepad_plus::notifyBufferChanged(Buffer * buffer, int mask)
 				if (buffer->isMonitoringOn())
 					break;
 
-				bool autoUpdate = (nppGUI._fileAutoDetection & cdAutoUpdate) ? true : false;
-				if (!autoUpdate || buffer->isDirty())
+				// If "Auto-reload modified files" is enabled, skip the prompt (issue #11866)
+				if (nppGUI._autoReloadModifiedFiles)
 				{
-					prepareBufferChangedDialog(buffer);
-
-					// Then we ask user to update
-					if (doReloadOrNot(buffer->getFullPathName(), buffer->isDirty()) == IDYES)
+					if (buffer->isDirty())
 					{
-						buffer->setInaccessibility(false); // it's accessible in any way
-					}
-					else
-					{
-						// Since the file content has changed but the user doesn't want to reload it, set state to dirty
+						// Buffer has unsaved changes: don't reload, just mark as dirty and abort
 						buffer->setDirty(true);
-
-						// buffer in Notepad++ is not synchronized anymore with the file on disk
 						buffer->setUnsync(true);
-
 						break;	//abort
+					}
+					// Buffer is clean: fall through to auto-reload below
+				}
+				else
+				{
+					bool autoUpdate = (nppGUI._fileAutoDetection & cdAutoUpdate) ? true : false;
+					if (!autoUpdate || buffer->isDirty())
+					{
+						prepareBufferChangedDialog(buffer);
+
+						// Then we ask user to update
+						if (doReloadOrNot(buffer->getFullPathName(), buffer->isDirty()) == IDYES)
+						{
+							buffer->setInaccessibility(false); // it's accessible in any way
+						}
+						else
+						{
+							// Since the file content has changed but the user doesn't want to reload it, set state to dirty
+							buffer->setDirty(true);
+
+							// buffer in Notepad++ is not synchronized anymore with the file on disk
+							buffer->setUnsync(true);
+
+							break;	//abort
+						}
 					}
 				}
 				// Set _isLoadedDirty false so when the document clean state is reached the icon will be set to blue

@@ -100,6 +100,7 @@ struct FindOption
 	std::wstring _directory;
 	bool _isRecursive = true;
 	bool _isInHiddenDir = false;
+	bool _isTextFilesOnly = false;
 	bool _isProjectPanel_1 = false;
 	bool _isProjectPanel_2 = false;
 	bool _isProjectPanel_3 = false;
@@ -344,6 +345,7 @@ public :
 	const FindOption& getCurrentOptions() const { return *_env; }
 	bool isRecursive() const { return _env->_isRecursive; }
 	bool isInHiddenDir() const { return _env->_isInHiddenDir; }
+	bool isTextFilesOnly() const { return _env->_isTextFilesOnly; }
 	bool isProjectPanel_1() const { return _env->_isProjectPanel_1; }
 	bool isProjectPanel_2() const { return _env->_isProjectPanel_2; }
 	bool isProjectPanel_3() const { return _env->_isProjectPanel_3; }
@@ -524,7 +526,7 @@ private:
 	static constexpr std::array _reduce2hide_findReplace{ IDC_BACKWARDDIRECTION, IDWRAP, IDC_IN_SELECTION_CHECK, IDC_REPLACEINSELECTION,
 		IDC_REPLACEANDSTOP, IDREPLACEALL, IDC_REPLACE_OPENEDFILES, IDC_CONFIRMREPLACEOPENDOCS, IDCANCEL };
 	static constexpr std::array _reduce2hide_fif{ IDD_FINDINFILES_FILTERS_STATIC, IDD_FINDINFILES_FILTERS_COMBO, IDC_FIF_FILTER_TIP_STATIC,
-		IDD_FINDINFILES_DIR_STATIC, IDD_FINDINFILES_DIR_COMBO, IDD_FINDINFILES_BROWSE_BUTTON, IDD_FINDINFILES_SETDIRFROMDOC_BUTTON, IDD_FINDINFILES_RECURSIVE_CHECK, IDD_FINDINFILES_INHIDDENDIR_CHECK, IDCANCEL };
+		IDD_FINDINFILES_DIR_STATIC, IDD_FINDINFILES_DIR_COMBO, IDD_FINDINFILES_BROWSE_BUTTON, IDD_FINDINFILES_SETDIRFROMDOC_BUTTON, IDD_FINDINFILES_RECURSIVE_CHECK, IDD_FINDINFILES_INHIDDENDIR_CHECK, IDD_FINDINFILES_TEXTONLY_CHECK, IDCANCEL };
 	static constexpr std::array _reduce2hide_fip{ IDD_FINDINFILES_FILTERS_STATIC, IDD_FINDINFILES_FILTERS_COMBO, IDC_FIF_FILTER_TIP_STATIC,
 		IDD_FINDINFILES_PROJECT1_CHECK, IDD_FINDINFILES_PROJECT2_CHECK, IDD_FINDINFILES_PROJECT3_CHECK, IDCANCEL };
 	static constexpr std::array _reduce2hide_mark{ IDC_MARKLINE_CHECK, IDC_PURGE_CHECK, IDC_BACKWARDDIRECTION, IDWRAP, IDC_IN_SELECTION_CHECK, IDC_REPLACEINSELECTION, IDC_COPY_MARKED_TEXT, IDCANCEL };

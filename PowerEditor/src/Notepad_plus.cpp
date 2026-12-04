@@ -1994,6 +1994,44 @@ void Notepad_plus::getMatchedFileNames(const wchar_t *dir, size_t level, const v
 	}
 }
 
+static bool isBinaryFile(const wchar_t * path)
+{
+	// Git-style heuristic: a file is binary if it contains a NUL (0x00) byte in the first chunk.
+	// We read up to 8192 bytes (or the whole file if smaller) and check for NUL bytes.
+	const size_t chunkSize = 8192;
+	std::vector<char> buffer(chunkSize);
+
+	HANDLE hFile = ::CreateFileW(path, GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+	if (hFile == INVALID_HANDLE_VALUE)
+		return false; // can't read, assume text
+
+	LARGE_INTEGER fileSize{};
+	if (!::GetFileSizeEx(hFile, &fileSize))
+	{
+		::CloseHandle(hFile);
+		return false;
+	}
+
+	const size_t bytesToRead = (size_t)std::min<int64_t>(chunkSize, fileSize.QuadPart);
+	DWORD bytesRead = 0;
+	bool isBinary = false;
+
+	if (bytesToRead > 0 && ::ReadFile(hFile, buffer.data(), bytesToRead, &bytesRead, nullptr))
+	{
+		for (DWORD i = 0; i < bytesRead; ++i)
+		{
+			if (buffer[i] == 0)
+			{
+				isBinary = true;
+				break;
+			}
+		}
+	}
+
+	::CloseHandle(hFile);
+	return isBinary;
+}
+
 bool Notepad_plus::createFilelistForFiles(vector<SearchCandidate> & fileNames)
 {
 	const wchar_t *dir2Search = _findReplaceDlg.getDir2Search();
@@ -2007,6 +2045,7 @@ bool Notepad_plus::createFilelistForFiles(vector<SearchCandidate> & fileNames)
 
 	bool isRecursive = _findReplaceDlg.isRecursive();
 	bool isInHiddenDir = _findReplaceDlg.isInHiddenDir();
+	bool isTextFilesOnly = _findReplaceDlg.isTextFilesOnly();
 
 	Progress progress(_pPublicInterface->getHinst());
 	wstring msg = _nativeLangSpeaker.getLocalizedStrFromID("discover-file-candidates-title", L"Discovering file candidates...");
@@ -2015,6 +2054,24 @@ bool Notepad_plus::createFilelistForFiles(vector<SearchCandidate> & fileNames)
 
 	MatchedFileNameProgress matchedFileNameProgress{ progress };
 	getMatchedFileNames(dir2Search, 0, patterns2Match, fileNames, isRecursive, isInHiddenDir, &matchedFileNameProgress);
+
+	// If "text files only" is enabled, filter out binary files
+	if (isTextFilesOnly && !fileNames.empty())
+	{
+		size_t writeIdx = 0;
+		for (size_t i = 0; i < fileNames.size(); ++i)
+		{
+			if (!isBinaryFile(fileNames.at(i)._path.c_str()))
+			{
+				if (writeIdx != i)
+					fileNames[writeIdx] = std::move(fileNames[i]);
+				++writeIdx;
+			}
+			if (progress.isCancelled())
+				break;
+		}
+		fileNames.resize(writeIdx);
+	}
 
 	return !progress.isCancelled();
 }

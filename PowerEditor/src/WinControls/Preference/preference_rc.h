@@ -260,6 +260,7 @@
 //#define IDC_CHECK_AUTOUPDATE                           6323
 #define IDC_DOCUMENTSWITCHER_STATIC                    6324
 #define IDC_CHECK_UPDATEGOTOEOF                        6325
+#define IDC_CHECK_AUTORELOADMODIFIED                 7170
 #define IDC_CHECK_ENABLSMARTHILITE                     6326
 #define IDC_CHECK_ENABLTAGSMATCHHILITE                 6327
 #define IDC_CHECK_ENABLTAGATTRHILITE                   6328

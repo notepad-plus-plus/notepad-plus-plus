@@ -6203,6 +6203,11 @@ void NppParameters::feedGUIParameters(const NppXml::Element& element)
 				}
 			}
 		}
+		// <GUIConfig name="AutoReloadModifiedFiles">no</GUIConfig>
+		else if (std::strcmp(nm, "AutoReloadModifiedFiles") == 0)
+		{
+			_nppGUI._autoReloadModifiedFiles = getBoolChildTextNode(childNode);
+		}
 		// <GUIConfig name="TrayIcon">0</GUIConfig>
 		else if (std::strcmp(nm, "TrayIcon") == 0)
 		{
@@ -7870,6 +7875,11 @@ void NppParameters::createXmlTreeFromGUIParams()
 		NppXml::Element GUIConfigElement = NppXml::createChildElement(newGUIRoot, "GUIConfig");
 		NppXml::setAttribute(GUIConfigElement, "name", "Auto-detection");
 		NppXml::createChildText(GUIConfigElement, pStr);
+	}
+
+	// <GUIConfig name="AutoReloadModifiedFiles">no</GUIConfig>
+	{
+		insertGUIConfigBoolNode(newGUIRoot, "AutoReloadModifiedFiles", _nppGUI._autoReloadModifiedFiles);
 	}
 
 	// <GUIConfig name="CheckHistoryFiles">no</GUIConfig>

@@ -294,8 +294,9 @@ void ClipboardHistoryPanel::onDoubleClick(HWND hList)
 			{
 				const std::string strA = wstring2string(std::wstring(wStr, wLen), codepage);
 
-				(*_ppEditView)->execute(SCI_REPLACESEL, 0, reinterpret_cast<LPARAM>(""));
-				(*_ppEditView)->execute(SCI_ADDTEXT, static_cast<WPARAM>(strA.length()), reinterpret_cast<LPARAM>(strA.c_str()));
+				// SCI_REPLACESEL automatically respects SCI_SETPASTECONVERTENDINGS (defaults to true),
+				// converting the inserted text's line endings to match the current document's EOL mode.
+				(*_ppEditView)->execute(SCI_REPLACESEL, 0, reinterpret_cast<LPARAM>(strA.c_str()));
 				(*_ppEditView)->grabFocus();
 			}
 		}

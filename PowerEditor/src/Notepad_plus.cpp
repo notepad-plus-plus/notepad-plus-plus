@@ -3817,7 +3817,7 @@ bool Notepad_plus::isOnlyWhiteSpaceBeforeTypedChar(intptr_t line)
 	return true;
 }
 
-intptr_t Notepad_plus::findMachedBracePos(size_t startPos, size_t endPos, char targetSymbol, char matchedSymbol)
+intptr_t Notepad_plus::findMachedBracePos(intptr_t startPos, intptr_t endPos, int targetSymbol, int matchedSymbol)
 {
 	if (startPos == endPos)
 		return -1;
@@ -3825,9 +3825,9 @@ intptr_t Notepad_plus::findMachedBracePos(size_t startPos, size_t endPos, char t
 	if (startPos > endPos) // backward
 	{
 		int balance = 0;
-		for (intptr_t i = startPos; i >= static_cast<intptr_t>(endPos); --i)
+		for (intptr_t i = startPos; i >= endPos; --i)
 		{
-			char aChar = static_cast<char>(_pEditView->execute(SCI_GETCHARAT, i));
+			const auto aChar = static_cast<int>(_pEditView->execute(SCI_GETCHARAT, i));
 			if (aChar == targetSymbol)
 			{
 				if (balance == 0)

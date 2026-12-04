@@ -551,7 +551,7 @@ private:
 
 	bool isConditionExprLine(intptr_t lineNumber);
 	bool isOnlyWhiteSpaceBeforeTypedChar(intptr_t line);
-	intptr_t findMachedBracePos(size_t startPos, size_t endPos, char targetSymbol, char matchedSymbol);
+	intptr_t findMachedBracePos(intptr_t startPos, intptr_t endPos, int targetSymbol, int matchedSymbol);
 	void maintainIndentation(wchar_t ch);
 
 	void addHotSpot(ScintillaEditView* view = nullptr);

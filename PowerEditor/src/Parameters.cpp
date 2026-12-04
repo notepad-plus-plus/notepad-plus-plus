@@ -4014,6 +4014,7 @@ void NppParameters::feedFindHistoryParameters(const NppXml::Element& element)
 	_findHistory._isDirectionDown = getBoolAttribute(findHistoryRoot, "directionDown", _findHistory._isDirectionDown);
 	_findHistory._isFifRecursive = getBoolAttribute(findHistoryRoot, "fifRecuisive", _findHistory._isFifRecursive);
 	_findHistory._isFifInHiddenFolder = getBoolAttribute(findHistoryRoot, "fifInHiddenFolder");
+	_findHistory._fifMaxDepth = getRangeClampAttribute(findHistoryRoot, "fifMaxDepth", 0, 100, _findHistory._fifMaxDepth);
 	_findHistory._isFifProjectPanel_1 = getBoolAttribute(findHistoryRoot, "fifProjectPanel1");
 	_findHistory._isFifProjectPanel_2 = getBoolAttribute(findHistoryRoot, "fifProjectPanel2");
 	_findHistory._isFifProjectPanel_3 = getBoolAttribute(findHistoryRoot, "fifProjectPanel3");
@@ -8345,6 +8346,7 @@ bool NppParameters::writeFindHistory()
 
 	setBoolAttribute(findHistoryRoot, "fifRecuisive", _findHistory._isFifRecursive);
 	setBoolAttribute(findHistoryRoot, "fifInHiddenFolder", _findHistory._isFifInHiddenFolder);
+	NppXml::setAttribute(findHistoryRoot, "fifMaxDepth", _findHistory._fifMaxDepth);
 	setBoolAttribute(findHistoryRoot, "fifProjectPanel1", _findHistory._isFifProjectPanel_1);
 	setBoolAttribute(findHistoryRoot, "fifProjectPanel2", _findHistory._isFifProjectPanel_2);
 	setBoolAttribute(findHistoryRoot, "fifProjectPanel3", _findHistory._isFifProjectPanel_3);

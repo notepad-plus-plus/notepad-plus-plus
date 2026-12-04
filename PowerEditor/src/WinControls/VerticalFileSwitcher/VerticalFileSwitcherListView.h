@@ -70,7 +70,8 @@ public:
 	void reload();
 	void redrawItems();
 	void ensureVisibleCurrentItem() const {
-		ListView_EnsureVisible(_hSelf, _currentIndex, false);
+		if (_currentIndex >= 0)
+			ListView_EnsureVisible(_hSelf, _currentIndex, false);
 	}
 
 	void setBackgroundColor(COLORREF bgColour) {
@@ -84,7 +85,10 @@ public:
 		redraw(true);
 	}
 
-	void reSizeToWH(int width, int height);
+	void reSizeToWH(int x, int y, int width, int height);
+
+	void setFilter(const std::wstring& filter);
+	bool matchesFilter(const std::wstring& fullPath) const;
 
 	void setDarkTheme() {
 		NppDarkMode::setDarkListView(_hSelf);
@@ -154,6 +158,7 @@ protected:
 	};
 
 	int _currentIndex = 0;
+	std::wstring _filterText;
 
 	using Window::init;
 	using Window::reSizeToWH;
@@ -163,6 +168,7 @@ protected:
 	void remove(int index, bool removeFromListview = true);
 	void removeAll();
 	void selectCurrentItem() const {
-		ListView_SetItemState(_hSelf, _currentIndex, LVIS_SELECTED | LVIS_FOCUSED, LVIS_SELECTED | LVIS_FOCUSED);
+		if (_currentIndex >= 0)
+			ListView_SetItemState(_hSelf, _currentIndex, LVIS_SELECTED | LVIS_FOCUSED, LVIS_SELECTED | LVIS_FOCUSED);
 	}
 };

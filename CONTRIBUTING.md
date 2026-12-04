@@ -27,6 +27,8 @@ However, they may be rejected for various reasons:
 - If you want to make some GUI enhancement like renaming some graphic items or fixing typos, please create the issue instead of the pull requests.  Do not submit a PR for these kinds of requests: let an administrator review the Issue and implement the typo fix or item rename. PRs for fixing typos or renaming graphic items are likely to be rejected.
 - A project administrator will review every Pull Request.  If the PR meets all the requirements, follows the guidelines, follows the coding style, and the administrator feels it's appropriate to add to the codebase, the PR may be approved and merged (approval can be explicit through the `Accepted` tag on the Issue and/or PR before merging, or implicit by merging it without other tagging first).  The administrator or other project volunteers may request improvements to a PR.  The administrator may choose to reject a PR if the administrator does not believe it meets requirements, follows guidelines or coding style, or otherwise feels it is not appropriate to add to the code base.
 
+- All AI assisted Pull Requests must strictly follow [AI Guidelines](AGENTS.md).
+
 Opening an issue beforehand allows the administrators and the community to discuss bugs and enhancements before work begins, preventing wasted effort.
 
 ### Guidelines for pull requests

@@ -99,4 +99,9 @@ private:
 	BOOL doesContExist(size_t iCont);
 	int	 findEmptyContainerIndex();
 	LRESULT SendNotify(HWND hWnd, UINT message);
+
+	// DPI-scaled splitter bar width (base value SPLITTER_WIDTH at 96 DPI)
+	int getSplitterWidth() const {
+		return DPIManagerV2::scale(SPLITTER_WIDTH, _hSelf);
+	}
 };

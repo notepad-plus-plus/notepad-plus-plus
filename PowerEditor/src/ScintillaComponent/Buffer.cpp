@@ -48,6 +48,7 @@
 #include "FileInterface.h"
 #include "Notepad_plus.h"
 #include "Notepad_plus_msgs.h"
+#include "Notepad_plus_Window.h"
 #include "NppConstants.h"
 #include "Parameters.h"
 #include "ScintillaEditView.h"
@@ -430,6 +431,44 @@ void Buffer::refreshCompactFileName()
 	doNotify(BufferChangeFilename);
 }
 
+// Worker for Buffer::checkFileStateAsync(): performs the (potentially blocking) file
+// system query off the UI thread and posts the result back to the UI thread
+static DWORD WINAPI checkFileStateWorker(void* param)
+{
+	CheckFileStateResult* result = static_cast<CheckFileStateResult*>(param);
+
+	// The 3-second timeout (DEFAULT_MILLISEC) still bounds a hung network lookup
+	result->_succeeded = getFileAttributesExWithTimeout(result->_path.c_str(), &result->_attributes, 0, &result->_timeoutReached, &result->_win32ApiError);
+
+#ifndef	_WIN64
+	bool fileExists = (result->_succeeded && (result->_attributes.dwFileAttributes != INVALID_FILE_ATTRIBUTES) && !(result->_attributes.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY));
+	bool isWow64Off = false;
+	if (!fileExists)
+	{
+		NppParameters::getInstance().safeWow64EnableWow64FsRedirection(FALSE);
+		isWow64Off = true;
+
+		result->_succeeded = getFileAttributesExWithTimeout(result->_path.c_str(), &result->_attributes, 0, &result->_timeoutReached, &result->_win32ApiError);
+		fileExists = (result->_succeeded && (result->_attributes.dwFileAttributes != INVALID_FILE_ATTRIBUTES) && !(result->_attributes.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY));
+	}
+#endif
+
+	// The UI thread owns (and frees) 'result' when it processes the message
+	if (::IsWindow(Notepad_plus_Window::gNppHWND))
+		::PostMessage(Notepad_plus_Window::gNppHWND, NPPM_INTERNAL_CHECKFILESTATE_RESULT, 0, reinterpret_cast<LPARAM>(result));
+	else
+		delete result;	// the window is gone (e.g. NPP is exiting)
+
+#ifndef	_WIN64
+	if (isWow64Off)
+	{
+		NppParameters::getInstance().safeWow64EnableWow64FsRedirection(TRUE);
+	}
+#endif
+
+	return ERROR_SUCCESS;
+}
+
 bool Buffer::checkFileState() // returns true if the status has been changed (it can change into DOC_REGULAR too). false otherwise
 {
 	// 1. Unsaved document cannot change by environment
@@ -438,16 +477,14 @@ bool Buffer::checkFileState() // returns true if the status has been changed (it
 	if (_currentStatus == DOC_UNNAMED || isMonitoringOn())
 		return false;
 
-	NppParameters& nppParam = NppParameters::getInstance();
-
 	WIN32_FILE_ATTRIBUTE_DATA attributes{};
 	attributes.dwFileAttributes = INVALID_FILE_ATTRIBUTES;
 	bool bWorkerThreadTerminated = true;
 	DWORD dwWin32ApiError = NO_ERROR;
 	BOOL bGetFileAttributesExSucceeded = getFileAttributesExWithTimeout(_fullPathName.c_str(), &attributes, 0, &bWorkerThreadTerminated, &dwWin32ApiError);
-	bool fileExists = (bGetFileAttributesExSucceeded && (attributes.dwFileAttributes != INVALID_FILE_ATTRIBUTES) && !(attributes.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY));
 
 #ifndef	_WIN64
+	bool fileExists = (bGetFileAttributesExSucceeded && (attributes.dwFileAttributes != INVALID_FILE_ATTRIBUTES) && !(attributes.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY));
 	bool isWow64Off = false;
 	if (!fileExists)
 	{
@@ -455,9 +492,32 @@ bool Buffer::checkFileState() // returns true if the status has been changed (it
 		isWow64Off = true;
 
 		bGetFileAttributesExSucceeded = getFileAttributesExWithTimeout(_fullPathName.c_str(), &attributes, 0, &bWorkerThreadTerminated, &dwWin32ApiError);
-		fileExists = (bGetFileAttributesExSucceeded && (attributes.dwFileAttributes != INVALID_FILE_ATTRIBUTES) && !(attributes.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY));
 	}
 #endif
+
+	const bool isOK = applyFileStateCheckResult(_fullPathName, bGetFileAttributesExSucceeded, attributes, bWorkerThreadTerminated, dwWin32ApiError);
+
+#ifndef	_WIN64
+	if (isWow64Off)
+	{
+		NppParameters::getInstance().safeWow64EnableWow64FsRedirection(TRUE);
+	}
+#endif
+
+	return isOK;
+}
+
+bool Buffer::applyFileStateCheckResult(const std::wstring& pathQueried, BOOL bGetFileAttributesExSucceeded, const WIN32_FILE_ATTRIBUTE_DATA& attributes, bool bWorkerThreadTerminated, DWORD dwWin32ApiError)
+{
+	// Clear the coalescing gate (UI thread only) and discard a stale result
+	// (the file was renamed while the check was in flight)
+	_isFileStateCheckInProgress = false;
+	if (_wcsicmp(pathQueried.c_str(), _fullPathName.c_str()) != 0)
+		return false;
+
+	const bool fileExists = (bGetFileAttributesExSucceeded && (attributes.dwFileAttributes != INVALID_FILE_ATTRIBUTES) && !(attributes.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY));
+
+	NppParameters& nppParam = NppParameters::getInstance();
 
 	if (!fileExists && nppParam.doNppLogNetworkDriveIssue())
 	{
@@ -490,6 +550,11 @@ bool Buffer::checkFileState() // returns true if the status has been changed (it
 		}
 		writeLog(nppIssueLog.c_str(), msg.c_str());
 	}
+
+	// A timed-out lookup (the worker thread had to be terminated) means the file state is unknown:
+	// keep the current status instead of treating the file as deleted (issue #4307)
+	if (bWorkerThreadTerminated)
+		return false;
 
 	bool isOK = false;
 	if (_currentStatus == DOC_INACCESSIBLE && !fileExists)	//document is absent on its first load - we set readonly and not dirty, and make it be as document which has been deleted
@@ -581,27 +646,39 @@ bool Buffer::checkFileState() // returns true if the status has been changed (it
 		}
 		// else res == 0 => nothing to change
 
-		if (mask != 0)
+		if (mask != 0 && _reloadFromDiskRequestGuard.try_lock())
 		{
-			if (_reloadFromDiskRequestGuard.try_lock())
-			{
-				doNotify(mask);
-				_reloadFromDiskRequestGuard.unlock();
-				return true;
-			}
+			doNotify(mask);
+			_reloadFromDiskRequestGuard.unlock();
+			isOK = true;
 		}
-
-		return false;
 	}
-
-#ifndef	_WIN64
-	if (isWow64Off)
-	{
-		nppParam.safeWow64EnableWow64FsRedirection(TRUE);
-	}
-#endif
 
 	return isOK;
+}
+
+bool Buffer::checkFileStateAsync()
+{
+	// Same early-outs as checkFileState(); plus: coalesce if a check is already in flight
+	if (_currentStatus == DOC_UNNAMED || isMonitoringOn() || _isFileStateCheckInProgress)
+		return false;
+
+	_isFileStateCheckInProgress = true;
+
+	// Capture the path on the UI thread: the worker must not read _fullPathName concurrently
+	CheckFileStateResult* result = new CheckFileStateResult;
+	result->_bufferID = _id;
+	result->_path = _fullPathName;
+
+	HANDLE hThread = ::CreateThread(nullptr, 0, checkFileStateWorker, result, 0, nullptr);
+	if (!hThread)
+	{
+		delete result;
+		_isFileStateCheckInProgress = false;
+		return false;
+	}
+	::CloseHandle(hThread);
+	return true;
 }
 
 void Buffer::reload()
@@ -855,7 +932,7 @@ void FileManager::checkFilesystemChanges(bool bCheckOnlyCurrentBuffer)
 	if (bCheckOnlyCurrentBuffer)
 	{
 		Buffer* buffer = _pNotepadPlus->getCurrentBuffer();
-		buffer->checkFileState();
+		buffer->checkFileStateAsync();
 
 		// If the 2nd view is visible, check for current file modification in the 2nd view as well
 		if (_pNotepadPlus->viewVisible(_pNotepadPlus->otherView()))
@@ -865,7 +942,7 @@ void FileManager::checkFilesystemChanges(bool bCheckOnlyCurrentBuffer)
 			Buffer* bufOnOtherView = pOtherView->getCurrentBuffer();
 			bool reload = bufOnOtherView->getNeedReload();
 			if (!reload)
-				bufOnOtherView->checkFileState();
+	bufOnOtherView->checkFileStateAsync();
 		}
 	}
 	else
@@ -879,7 +956,7 @@ void FileManager::checkFilesystemChanges(bool bCheckOnlyCurrentBuffer)
 
 				i = int(_nbBufs) - 1;
 			}
-			_buffers[i]->checkFileState();	//something has changed. Triggers update automatically
+			_buffers[i]->checkFileStateAsync();	//something has changed. Triggers update automatically
 		}
 	}
 }

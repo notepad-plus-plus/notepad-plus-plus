@@ -112,6 +112,18 @@ struct SearchLoadResult {
 	int _encoding = -1;
 };
 
+// The result of an asynchronous file state check (see Buffer::checkFileStateAsync()).
+// Allocated on the UI thread; owned and freed by the UI thread when
+// NPPM_INTERNAL_CHECKFILESTATE_RESULT is processed.
+struct CheckFileStateResult {
+	BufferID _bufferID = BUFFER_INVALID;
+	std::wstring _path;	// the path that was checked; a stale result (path changed meanwhile) is discarded
+	WIN32_FILE_ATTRIBUTE_DATA _attributes{};
+	BOOL _succeeded = FALSE;
+	bool _timeoutReached = true;
+	DWORD _win32ApiError = NO_ERROR;
+};
+
 //File manager class maintains all buffers
 class FileManager final {
 public:
@@ -247,6 +259,18 @@ public:
 	long getRecentTag() const { return _recentTag; }
 
 	bool checkFileState();
+
+	// Asynchronous variant of checkFileState() used by the file status auto-detection
+	// (FileManager::checkFilesystemChanges): the potentially blocking filesystem query
+	// runs on a worker thread so the UI thread is never frozen by a slow or unreachable
+	// network share (issue #4307). The result is applied on the UI thread via
+	// NPPM_INTERNAL_CHECKFILESTATE_RESULT. Returns false if no check is needed or one
+	// is already in flight (coalesced). UI thread only.
+	bool checkFileStateAsync();
+
+	// Applies the result of a file state check (synchronous or asynchronous). UI thread only.
+	// Returns true if the status has been changed, false otherwise.
+	bool applyFileStateCheckResult(const std::wstring& pathQueried, BOOL bGetFileAttributesExSucceeded, const WIN32_FILE_ATTRIBUTE_DATA& attributes, bool bWorkerThreadTerminated, DWORD dwWin32ApiError);
 
 	bool isDirty() const { return _isDirty; }
 
@@ -550,6 +574,8 @@ private:
 	std::mutex _reloadFromDiskRequestGuard;
 
 	bool _isInaccessible = false;
+
+	bool _isFileStateCheckInProgress = false;	// UI thread only: coalescing gate for in-flight async file state checks
 
 	bool _isRTL = false;
 	bool _isWordWrap = false;

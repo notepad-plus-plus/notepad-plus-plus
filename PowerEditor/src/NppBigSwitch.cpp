@@ -2545,6 +2545,23 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 			return FALSE;
 		}
 
+		case NPPM_INTERNAL_CHECKFILESTATE_RESULT:
+		{
+			CheckFileStateResult *result = reinterpret_cast<CheckFileStateResult *>(lParam);
+			if (result)
+			{
+	// The buffer may have been closed while the check was in flight
+	const int idx = MainFileManager.getBufferIndexByID(result->_bufferID);
+	if (idx != -1)
+	{
+	 Buffer *buf = MainFileManager.getBufferByIndex(static_cast<size_t>(idx));
+	 buf->applyFileStateCheckResult(result->_path, result->_succeeded, result->_attributes, result->_timeoutReached, result->_win32ApiError);
+	}
+	delete result;
+			}
+			return TRUE;
+		}
+
 		case NPPM_INTERNAL_RELOADSCROLLTOEND:
 		{
 			Buffer *buf = reinterpret_cast<Buffer *>(wParam);

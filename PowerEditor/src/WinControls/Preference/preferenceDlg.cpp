@@ -516,6 +516,14 @@ intptr_t CALLBACK PreferenceDlg::run_dlgProc(UINT message, WPARAM wParam, LPARAM
 			return TRUE;
 		}
 
+		case WM_CLOSE:
+		{
+			// Issue #18366: auto-save settings when the Preferences dialog is closed
+			// via the X button. Let the default close behavior proceed unchanged.
+			::SendMessage(_hParent, NPPM_INTERNAL_SAVESETTINGSONCLOSE, 0, 0);
+			return FALSE;
+		}
+
 		case WM_COMMAND:
 		{
 			if (LOWORD(wParam) == IDC_LIST_DLGTITLE)
@@ -535,6 +543,8 @@ intptr_t CALLBACK PreferenceDlg::run_dlgProc(UINT message, WPARAM wParam, LPARAM
 				{
 					case IDC_BUTTON_CLOSE :
 					case IDCANCEL :
+						// Issue #18366: auto-save settings when the Preferences dialog is closed
+						::SendMessage(_hParent, NPPM_INTERNAL_SAVESETTINGSONCLOSE, 0, 0);
 						display(false);
 						return TRUE;
 						

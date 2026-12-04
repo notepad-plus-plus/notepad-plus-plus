@@ -3762,6 +3762,16 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 			return TRUE;
 		}
 
+		case NPPM_INTERNAL_SAVESETTINGSONCLOSE:
+		{
+			// Issue #18366: auto-save settings when the Preferences dialog is closed.
+			// Reuses the same save functions as the exit-time save; they already
+			// handle a read-only config.xml gracefully.
+			saveGUIParams();
+			nppParam.saveConfig_xml();
+			return TRUE;
+		}
+
 		case NPPM_INTERNAL_DISABLEAUTOUPDATE:
 		{
 			//printStr(L"you've got me"));

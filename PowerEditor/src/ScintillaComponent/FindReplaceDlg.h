@@ -277,6 +277,8 @@ private:
 	void writeOptions();
 };
 
+class Progress;
+
 class FindReplaceDlg : public StaticDialog
 {
 friend class FindIncrementDlg;
@@ -311,9 +313,9 @@ public :
 	int markAllInc(FindOption* opt);
 
 	int processAll(ProcessOperation op, FindOption* opt,
-		bool isEntire = false, const FindersInfo *pFindersInfo = nullptr, int colourStyleID = -1, std::vector<MatchPosition>* pMatches = nullptr);
+		bool isEntire = false, const FindersInfo *pFindersInfo = nullptr, int colourStyleID = -1, std::vector<MatchPosition>* pMatches = nullptr, Progress* pProgress = nullptr);
 	int processRange(ProcessOperation op, FindReplaceInfo& findReplaceInfo, const FindersInfo* pFindersInfo,
-		FindOption* opt = nullptr, int colourStyleID = -1, ScintillaEditView* view2Process = nullptr, std::vector<MatchPosition>* pMatches = nullptr);
+		FindOption* opt = nullptr, int colourStyleID = -1, ScintillaEditView* view2Process = nullptr, std::vector<MatchPosition>* pMatches = nullptr, Progress* pProgress = nullptr);
 
 	void replaceAllInOpenedDocs();
 	void findAllIn(InWhat op);

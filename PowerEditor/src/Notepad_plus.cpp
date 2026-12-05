@@ -3875,7 +3875,18 @@ void Notepad_plus::maintainIndentation(wchar_t ch)
 
 			if (indentAmountPrevLine > 0)
 			{
-				_pEditView->setLineIndent(curLine, indentAmountPrevLine);
+	// Dumb copy of the previous line's indentation: copy the raw indent
+	// characters (tabs/spaces as they appear in the file) instead of letting
+	// Scintilla recompute them from the tab/space settings (issue #15843)
+	Sci_TextRangeFull indentText;
+	indentText.chrg.cpMin = _pEditView->execute(SCI_POSITIONFROMLINE, prevLine);
+	indentText.chrg.cpMax = _pEditView->execute(SCI_GETLINEINDENTPOSITION, prevLine);
+	const Sci_Position indentLen = indentText.chrg.cpMax - indentText.chrg.cpMin;
+	std::string indentString(indentLen + 1, 0);
+	indentText.lpstrText = indentString.data();
+	_pEditView->execute(SCI_GETTEXTRANGEFULL, 0, reinterpret_cast<LPARAM>(&indentText));
+	_pEditView->execute(SCI_ADDTEXT, indentLen, reinterpret_cast<LPARAM>(indentString.data()));
+	_pEditView->execute(SCI_SCROLLCARET);
 			}
 		}
 

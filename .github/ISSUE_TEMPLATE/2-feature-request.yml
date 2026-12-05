@@ -11,7 +11,7 @@ body:
       Please search both opened and closed issues to see if an issue already exists 
       for the feature you request. (Remove `is:open` from search bar.)
     options:
-    - label: I have searched the existing issues
+    - label: I have searched the existing issues (opened and closed)
       required: true
 - type: textarea
   attributes:

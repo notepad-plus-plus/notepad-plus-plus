@@ -13,7 +13,7 @@ body:
       If the issue is for a plugin (except for mimeTools, NppConverter, and NppExport),
       report it to the plugin author rather than here.
     options:
-    - label: I have searched the existing issues
+    - label: I have searched the existing issues (opened and closed)
       required: true
 - type: checkboxes
   attributes:

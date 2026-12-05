@@ -3636,6 +3636,7 @@ bool NppParameters::getSessionFromXmlTree(const NppXml::Document& pSessionDoc, S
 					sfi._individualTabColour = NppXml::intAttribute(childNode, "tabColourId", -1);
 					sfi._isRTL = getBoolAttribute(childNode, "RTL");
 					sfi._isWordWrap = getBoolAttribute(childNode, "wordWrap", _svp._doWrapByDefault);
+					sfi._isMonitoring = getBoolAttribute(childNode, "monitoring"); // default false, so old session files without the attribute load fine
 
 					for (NppXml::Element markNode = NppXml::firstChildElement(childNode, "Mark");
 						markNode;
@@ -4914,6 +4915,7 @@ void NppParameters::writeSession(const Session& session, const wchar_t* fileName
 				setBoolAttribute(fileNameNode, "RTL", vsFile._isRTL);
 				setBoolAttribute(fileNameNode, "wordWrap", vsFile._isWordWrap);
 				setBoolAttribute(fileNameNode, "tabPinned", vsFile._isPinned);
+				setBoolAttribute(fileNameNode, "monitoring", vsFile._isMonitoring);
 
 				// Save this info only when it's an untitled entry
 				if (vsFile._isUntitledTabRenamed)

@@ -165,6 +165,9 @@ private:
 	intptr_t CALLBACK run_dlgProc(UINT message, WPARAM wParam, LPARAM lParam) override;
 	void enableCustomizedColorCtrls(bool doEnable);
 	void move2CtrlLeft(int ctrlID, HWND handle2Move, int handle2MoveWidth, int handle2MoveHeight);
+	// automatic schedule switch between dark and light mode (issue #12204)
+	void initScheduleCtrls();
+	void updateScheduleTimeFromEdit(int editID);
 };
 
 class MarginsBorderEdgeSubDlg : public StaticDialog

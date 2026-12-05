@@ -529,6 +529,56 @@ namespace NppDarkMode
 		::SendMessage(hwndRoot, NPPM_INTERNAL_REFRESHDARKMODE, static_cast<WPARAM>(!forceRefresh), 0);
 	}
 
+		// automatic schedule switch between dark and light mode (issue #12204)
+		void startScheduleTimer(HWND hwnd)
+		{
+			if (!hwnd)
+			{
+				return;
+			}
+
+			::SetTimer(hwnd, IDT_DARKMODE_SCHEDULE_TIMER, SCHEDULE_TIMER_INTERVAL_MS, nullptr);
+
+			// apply the schedule right away, don't wait for the first timer tick
+			if (checkScheduledTheme())
+			{
+				refreshDarkMode(hwnd, true);
+			}
+		}
+
+		bool checkScheduledTheme()
+		{
+			NppParameters& nppParam = NppParameters::getInstance();
+			NppGUI& nppGUI = nppParam.getNppGUI();
+
+			if (!nppGUI._darkmode._scheduleEnabled)
+			{
+				return false;
+			}
+
+			SYSTEMTIME st{};
+			::GetLocalTime(&st);
+			const int nowMin = st.wHour * 60 + st.wMinute;
+
+			const int startMin = nppGUI._darkmode._scheduleStartMin;
+			const int endMin = nppGUI._darkmode._scheduleEndMin;
+
+			// the dark window is [startMin, endMin), it may wrap around midnight
+			const bool inDarkWindow = (startMin <= endMin)
+				? (nowMin >= startMin && nowMin < endMin)
+				: (nowMin >= startMin || nowMin < endMin);
+
+			if (inDarkWindow == _options.enable)
+			{
+				return false; // no change needed
+			}
+
+			// set the option so that refreshDarkMode() (which re-reads it via configuredOptions())
+			// applies the new mode and notifies the plugins
+			nppGUI._darkmode._isEnabled = inDarkWindow;
+			return true;
+		}
+
 	void initAdvancedOptions()
 	{
 		const NppGUI& nppGui = NppParameters::getInstance().getNppGUI();

@@ -2575,6 +2575,8 @@ intptr_t CALLBACK DarkModeSubDlg::run_dlgProc(UINT message, WPARAM wParam, LPARA
 
 			enableCustomizedColorCtrls(nppGUI._darkmode._isEnabled && id == IDC_RADIO_DARKMODE_CUSTOMIZED);
 
+			initScheduleCtrls();
+
 			return TRUE;
 		}
 
@@ -2709,8 +2711,33 @@ intptr_t CALLBACK DarkModeSubDlg::run_dlgProc(UINT message, WPARAM wParam, LPARA
 			bool changed = false;
 			bool forceRefresh = false;
 			bool doEnableCustomizedColorCtrls = false;
+
+			// automatic schedule switch (issue #12204): the time edits are committed on focus loss
+			if (HIWORD(wParam) == EN_KILLFOCUS
+				&& (LOWORD(wParam) == IDC_EDIT_DARKMODE_SCHEDULE_START
+					|| LOWORD(wParam) == IDC_EDIT_DARKMODE_SCHEDULE_END))
+			{
+				updateScheduleTimeFromEdit(LOWORD(wParam));
+				return TRUE;
+			}
+
 			switch (wParam)
 			{
+				case IDC_CHECK_DARKMODE_SCHEDULE:
+				{
+					nppGUI._darkmode._scheduleEnabled = isCheckedOrNot(IDC_CHECK_DARKMODE_SCHEDULE);
+					::EnableWindow(::GetDlgItem(_hSelf, IDC_EDIT_DARKMODE_SCHEDULE_START), nppGUI._darkmode._scheduleEnabled);
+					::EnableWindow(::GetDlgItem(_hSelf, IDC_EDIT_DARKMODE_SCHEDULE_END), nppGUI._darkmode._scheduleEnabled);
+
+					// apply the schedule right away, don't wait for the next timer tick
+					if (nppGUI._darkmode._scheduleEnabled && NppDarkMode::checkScheduledTheme())
+					{
+						changed = true;
+						forceRefresh = true;
+					}
+					break; // fall through to the shared `if (changed)` refresh below
+				}
+
 				case IDC_RADIO_DARKMODE_FOLLOWWINDOWS:
 				{
 					NppDarkMode::handleSettingChange(nullptr, 0, true);
@@ -3008,6 +3035,60 @@ intptr_t CALLBACK DarkModeSubDlg::run_dlgProc(UINT message, WPARAM wParam, LPARA
 		}
 	}
 	return FALSE;
+}
+
+// automatic schedule switch between dark and light mode (issue #12204)
+void DarkModeSubDlg::initScheduleCtrls()
+{
+	NppParameters& nppParam = NppParameters::getInstance();
+	const NppGUI& nppGUI = nppParam.getNppGUI();
+
+	::SendDlgItemMessage(_hSelf, IDC_CHECK_DARKMODE_SCHEDULE, BM_SETCHECK, nppGUI._darkmode._scheduleEnabled ? BST_CHECKED : BST_UNCHECKED, 0);
+
+	wchar_t timeStr[8]{};
+	swprintf(timeStr, 8, L"%02d:%02d", nppGUI._darkmode._scheduleStartMin / 60, nppGUI._darkmode._scheduleStartMin % 60);
+	::SetDlgItemText(_hSelf, IDC_EDIT_DARKMODE_SCHEDULE_START, timeStr);
+	swprintf(timeStr, 8, L"%02d:%02d", nppGUI._darkmode._scheduleEndMin / 60, nppGUI._darkmode._scheduleEndMin % 60);
+	::SetDlgItemText(_hSelf, IDC_EDIT_DARKMODE_SCHEDULE_END, timeStr);
+
+	::EnableWindow(::GetDlgItem(_hSelf, IDC_EDIT_DARKMODE_SCHEDULE_START), nppGUI._darkmode._scheduleEnabled);
+	::EnableWindow(::GetDlgItem(_hSelf, IDC_EDIT_DARKMODE_SCHEDULE_END), nppGUI._darkmode._scheduleEnabled);
+}
+
+void DarkModeSubDlg::updateScheduleTimeFromEdit(int editID)
+{
+	NppParameters& nppParam = NppParameters::getInstance();
+	NppGUI& nppGUI = nppParam.getNppGUI();
+
+	const bool isStart = (editID == IDC_EDIT_DARKMODE_SCHEDULE_START);
+	const int savedMinutes = isStart ? nppGUI._darkmode._scheduleStartMin : nppGUI._darkmode._scheduleEndMin;
+
+	// restore the saved value if the input is invalid
+	auto restoreSavedValue = [&]()
+	{
+		wchar_t timeStr[8]{};
+		swprintf(timeStr, 8, L"%02d:%02d", savedMinutes / 60, savedMinutes % 60);
+		::SetDlgItemText(_hSelf, editID, timeStr);
+	};
+
+	// accepts "HH:MM" or "HH"
+	wchar_t text[16]{};
+	::GetDlgItemText(_hSelf, editID, text, 16);
+
+	int hour = 0;
+	int minute = 0;
+	if (swscanf(text, L"%d:%d", &hour, &minute) < 1
+		|| hour < 0 || hour > 23 || minute < 0 || minute > 59)
+	{
+		restoreSavedValue();
+		return;
+	}
+
+	const int minutes = hour * 60 + minute;
+	if (isStart)
+		nppGUI._darkmode._scheduleStartMin = minutes;
+	else
+		nppGUI._darkmode._scheduleEndMin = minutes;
 }
 
 void MarginsBorderEdgeSubDlg::initScintParam()

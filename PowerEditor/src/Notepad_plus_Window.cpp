@@ -488,6 +488,9 @@ void Notepad_plus_Window::init(HINSTANCE hInst, HWND parent, const wchar_t *cmdL
 
 	if (nppParams.doPrintAndExit())
 		::SendMessage(_hSelf, NPPM_INTERNAL_PRNTANDQUIT, 0, 0);
+
+	// start the periodic check of the scheduled dark/light switch (issue #12204)
+	NppDarkMode::startScheduleTimer(_hSelf);
 }
 
 

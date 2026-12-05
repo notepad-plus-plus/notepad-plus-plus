@@ -27,9 +27,26 @@ However, they may be rejected for various reasons:
 - If you want to make some GUI enhancement like renaming some graphic items or fixing typos, please create the issue instead of the pull requests.  Do not submit a PR for these kinds of requests: let an administrator review the Issue and implement the typo fix or item rename. PRs for fixing typos or renaming graphic items are likely to be rejected.
 - A project administrator will review every Pull Request.  If the PR meets all the requirements, follows the guidelines, follows the coding style, and the administrator feels it's appropriate to add to the codebase, the PR may be approved and merged (approval can be explicit through the `Accepted` tag on the Issue and/or PR before merging, or implicit by merging it without other tagging first).  The administrator or other project volunteers may request improvements to a PR.  The administrator may choose to reject a PR if the administrator does not believe it meets requirements, follows guidelines or coding style, or otherwise feels it is not appropriate to add to the code base.
 
-- All AI assisted Pull Requests must strictly follow [AI Guidelines](AGENTS.md).
-
 Opening an issue beforehand allows the administrators and the community to discuss bugs and enhancements before work begins, preventing wasted effort.
+
+### AI assisted Pull Requests
+
+> [!IMPORTANT]  
+> All pull requests that use an LLM must strictly follow the [AI Guidelines](AGENTS.md).
+
+- You must read and understand the [requirements](AGENTS.md) and follow the requirements for the "contributor" mentioned there.
+- You must disclose your use of an LLM in the commit message and include the model used in a `Co-Authored-By` trailer.
+- You should write the commit message yourself.
+- You should write code comments yourself.
+- You must be able to explain, in your own words, every line of code in a patch you created with the help of an LLM.
+- You must not use an LLM when communicating with others; write pull request description, comments, and replies yourself.
+- You must enable GitHub Actions on your fork. All required build workflows must pass successfully, with no new compiler warnings.
+- You must test the executable locally. You can download the artifacts created by GitHub Actions on your fork.
+- You must read and understand the comments on and reasons for closed pull requests, and incorporate that feedback into the updated code before submitting a new PR similar to a previously closed one.
+- You are limited to seven concurrently open pull requests.
+
+> [!WARNING]  
+> Any pull request that uses an LLM and does not adhere to these requirements will be rejected and closed.
 
 ### Guidelines for pull requests
 

@@ -3556,6 +3556,18 @@ void Notepad_plus::command(int id)
 			::SendMessage(_pPublicInterface->getHSelf(), WM_SIZE, 0, 0);
             break;
 
+        case IDM_VIEW_MOVE_ALL_TO_OTHER_VIEW:
+        {
+            if (bothActive())
+            {
+                for (int nbDocs = static_cast<int32_t>(_pDocTab->nbItem()); nbDocs > 1; nbDocs--)
+                    docGotoAnotherEditView(TransferMove, true);	// Move all tabs except last.
+
+                docGotoAnotherEditView(TransferMove);	// Move last tab.
+            }
+            break;
+        }
+
         case IDM_VIEW_CLONE_TO_ANOTHER_VIEW:
             docGotoAnotherEditView(TransferClone);
 			checkSyncState();

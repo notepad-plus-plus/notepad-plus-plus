@@ -386,6 +386,13 @@ intptr_t CALLBACK VerticalFileSwitcher::run_dlgProc(UINT message, WPARAM wParam,
 		{
 			VerticalFileSwitcher::initPopupMenus();
 
+			_hSearchEdit = ::GetDlgItem(_hSelf, IDC_EDIT_DOCLIST_SEARCH);
+			if (_hSearchEdit != nullptr)
+			{
+	setFontForChild(_hSearchEdit);
+	::SendMessage(_hSearchEdit, EM_SETCUEBANNER, TRUE, (LPARAM)L"Type to filter...");
+			}
+
 			_fileListView.init(_hInst, _hSelf, IDC_LIST_DOCLIST, _hImaLst);
 			setFontForChild(_fileListView.getHSelf());
 			_fileListView.initList();
@@ -394,12 +401,19 @@ intptr_t CALLBACK VerticalFileSwitcher::run_dlgProc(UINT message, WPARAM wParam,
 			::SetWindowSubclass(_hSelf, VerticalFileSwitcher::FileSwitcherNotifySubclass, static_cast<UINT_PTR>(SubclassID::first), reinterpret_cast<DWORD_PTR>(this));
 			::SetWindowSubclass(_fileListView.getHSelf(), VerticalFileSwitcher::ListViewParentNotifyProc, static_cast<UINT_PTR>(SubclassID::first), 0);
 
+			NppDarkMode::autoSubclassAndThemeChildControls(_hSelf);
+
+			RECT rc{};
+			::GetClientRect(_hSelf, &rc);
+			layoutControls(rc.right - rc.left, rc.bottom - rc.top);
+
 			return TRUE;
 		}
 
 		case NPPM_INTERNAL_REFRESHDARKMODE:
 		{
 			_fileListView.setDarkTheme();
+			NppDarkMode::autoThemeChildControls(_hSelf);
 			return TRUE;
 		}
 
@@ -589,7 +603,7 @@ intptr_t CALLBACK VerticalFileSwitcher::run_dlgProc(UINT message, WPARAM wParam,
 		{
 			const int width = LOWORD(lParam);
 			const int height = HIWORD(lParam);
-			_fileListView.reSizeToWH(width, height);
+			layoutControls(width, height);
 			break;
 		}
 
@@ -607,6 +621,18 @@ intptr_t CALLBACK VerticalFileSwitcher::run_dlgProc(UINT message, WPARAM wParam,
 
 		case WM_COMMAND:
 		{
+			if (_hSearchEdit != nullptr && (HWND)lParam == _hSearchEdit && HIWORD(wParam) == EN_CHANGE)
+			{
+	const int len = ::GetWindowTextLengthW(_hSearchEdit);
+	std::wstring searchText;
+	if (len > 0)
+	{
+	 searchText.resize(static_cast<size_t>(len), L'\0');
+	 ::GetWindowTextW(_hSearchEdit, searchText.data(), static_cast<int>(searchText.size() + 1));
+	}
+	_fileListView.setFilter(searchText);
+	return TRUE;
+			}
 			popupMenuCmd(LOWORD(wParam));
 			break;
 		}
@@ -627,6 +653,33 @@ intptr_t CALLBACK VerticalFileSwitcher::run_dlgProc(UINT message, WPARAM wParam,
 			break;
 	}
 	return DockingDlgInterface::run_dlgProc(message, wParam, lParam);
+}
+
+void VerticalFileSwitcher::layoutControls(int width, int height)
+{
+	int listLeft = 0;
+	int listTop = 0;
+	int listWidth = width;
+	int listHeight = height;
+
+	if (_hSearchEdit != nullptr)
+	{
+		const int margin = DPIManagerV2::scale(4, _hSelf);
+		const int editHeight = DPIManagerV2::scale(20, _hSelf);
+		::SetWindowPos(_hSearchEdit, nullptr, margin, margin, width - 2 * margin, editHeight, SWP_NOZORDER | SWP_NOACTIVATE);
+
+		listLeft = margin;
+		listTop = margin + editHeight + margin;
+		listWidth = width - 2 * margin;
+		listHeight = height - listTop - margin;
+	}
+
+	if (listWidth < 0)
+		listWidth = 0;
+	if (listHeight < 0)
+		listHeight = 0;
+
+	_fileListView.reSizeToWH(listLeft, listTop, listWidth, listHeight);
 }
 
 void VerticalFileSwitcher::initPopupMenus()

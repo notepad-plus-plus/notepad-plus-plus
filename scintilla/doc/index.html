@@ -9,7 +9,7 @@
     <meta name="keywords" content="Scintilla, SciTE, Editing Component, Text Editor" />
     <meta name="Description"
     content="www.scintilla.org is the home of the Scintilla editing component and SciTE text editor application." />
-    <meta name="Date.Modified" content="20261102" />
+    <meta name="Date.Modified" content="20261204" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style type="text/css">
         .logo {
@@ -61,8 +61,8 @@
           GTK, and macOS</font>
         </td>
         <td width="40%" align="right">
-          <font color="#FFCC99" size="3"> Release version 5.6.9<br />
-           Site last modified November 2 2026</font>
+          <font color="#FFCC99" size="3"> Release version 5.7.0<br />
+           Site last modified December 4 2026</font>
         </td>
         <td width="20%">
           &nbsp;
@@ -77,11 +77,11 @@
       </tr>
     </table>
     <ul id="versionlist">
+      <li>Version 5.7.0 requires C++20. Minimum macOS supported is 12.</li>
       <li>Version 5.6.9 fixes a regression in the colour of XPM icons.</li>
       <li>Version 5.6.8 improves speed, particularly for some huge files.</li>
       <li>Version 5.6.7 decreases memory used for layout.</li>
       <li>Version 5.6.6 fixes a bug with multi-threaded word wrap.</li>
-      <li>Version 5.6.5 adds SC_UPDATE_TEXT and SC_UPDATE_LINE_COUNT flags to SCN_UPDATEUI notifications.</li>
     </ul>
     <ul id="menu">
       <li id="remote1"><a href="https://www.scintilla.org/SciTEImage.html">Screenshot</a></li>
@@ -119,7 +119,7 @@ if (!IsRemote()) { //if NOT remote...
     </p>
     <p>
        Current development occurs on the default branch as 5.* which requires a recent
-       C++ compiler that supports C++17.
+       C++ compiler that supports C++20.
     </p>
     <p>
        <a href="https://www.scintilla.org/Lexilla.html">Lexilla</a> is a library of lexers that can
@@ -141,7 +141,7 @@ if (!IsRemote()) { //if NOT remote...
     </p>
     <p>
        Scintilla and SciTE are currently available for Intel Win32, macOS, and Linux compatible operating
-      systems with GTK. They have been run on Windows XP, Windows 7, macOS 10.9+, and on Ubuntu 18.04
+      systems with GTK. They have been run on Windows XP, Windows 10, macOS 10.9+, and on Ubuntu 18.04
       with GTK 2.24. <a href="https://www.scintilla.org/SciTEImage.html">Here is a screenshot of
       SciTE.</a><br />
     </p>

@@ -598,9 +598,50 @@
 	<td>p4p3r of CYBERONE</td>
       </tr><tr>
 	<td>Allen Yen</td>
+	<td>Marco Johannes Maier</td>
+	<td>GeorgeTR1</td>
     </tr>
     </table>
     <h2 id="Releases">Releases</h2>
+    <h3>
+       <a href="https://www.scintilla.org/lexilla556.zip">Release 5.5.6</a>
+    </h3>
+    <ul>
+	<li>
+	Released 4 December 2026.
+	</li>
+	<li>
+	Lexilla requires a C++20 compiler. GCC 14 and MSVC 2022 are supported.
+	</li>
+	<li>
+	Replace all calls to ctype.h functions to avoid undefined behaviour and bugs.
+	Add IsPunctuation and IsControl functions in CharacterSet.h.
+	Prefer IsASCII to less-safe code.
+	<a href="https://github.com/ScintillaOrg/lexilla/issues/396">Issue #396</a>,
+	<a href="https://github.com/ScintillaOrg/lexilla/issues/388">Issue #388</a>.
+	</li>
+	<li>
+	Go: Option lexer.cpp.digit.separator to choose a digit separator in numeric literals.
+	Defaults to ' (quote) which is correct for C++.
+	_ (underscore) is correct for Go and some other languages.
+	<a href="https://github.com/ScintillaOrg/lexilla/issues/401/">Issue #401</a>.
+	</li>
+	<li>
+	R: Support more forms of hexadecimal floating point literals,
+	identifiers that start with '.',
+	and non-ASCII identifiers.
+	Treat '_' and '@' as operators.
+	<a href="https://github.com/ScintillaOrg/lexilla/issues/397">Issue #397</a>,
+	<a href="https://github.com/ScintillaOrg/lexilla/pull/398">Pull request #398</a>.
+	</li>
+	<li>
+	R: Implement substyles for identifiers SCE_R_IDENTIFIER to highlight multiple lists of
+	names such as constants and packages.
+	Treat ..., ..1, and similar as keywords.
+	<a href="https://github.com/ScintillaOrg/lexilla/issues/397">Issue #397</a>,
+	<a href="https://github.com/ScintillaOrg/lexilla/pull/399">Pull request #399</a>.
+	</li>
+    </ul>
     <h3>
        <a href="https://www.scintilla.org/lexilla555.zip">Release 5.5.5</a>
     </h3>

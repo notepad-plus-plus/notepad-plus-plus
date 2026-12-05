@@ -41,7 +41,7 @@ endif
 LEXILLA=$(DIR_BIN)/$(SHARED_NAME).$(SHAREDEXTENSION)
 LIBLEXILLA=$(DIR_BIN)/liblexilla.a
 
-BASE_FLAGS += --std=c++17
+BASE_FLAGS += --std=c++20
 
 ifdef CLANG
 CXX = clang++
@@ -121,6 +121,7 @@ LEXLIB_OBJS=\
 	LexerBase.o \
 	LexerModule.o \
 	LexerSimple.o \
+	OptionSet.o \
 	PropSetSimple.o \
 	StyleContext.o \
 	WordList.o

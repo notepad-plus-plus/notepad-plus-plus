@@ -17,7 +17,6 @@
 #include <stdio.h>
 #include <stdarg.h>
 #include <assert.h>
-#include <ctype.h>
 
 #include <string>
 #include <string_view>
@@ -40,7 +39,7 @@ static void ColouriseStataDoc(Sci_PositionU startPos, Sci_Position length, int i
 
     WordList &keywords = *keywordlists[0];
     WordList &types = *keywordlists[1];
-    
+
     CharacterSet setCouldBePostOp(CharacterSet::setNone, "+-");
     CharacterSet setWordStart(CharacterSet::setAlpha, "_", 0x80, true);
     CharacterSet setWord(CharacterSet::setAlphaNum, "._", 0x80, true);

@@ -8,7 +8,6 @@
 #include <stdio.h>
 #include <stdarg.h>
 #include <assert.h>
-#include <ctype.h>
 
 #include <string>
 #include <string_view>
@@ -29,7 +28,7 @@ using namespace Lexilla;
 static void ClassifyWordSol(Sci_PositionU start, Sci_PositionU end, WordList &keywords, Accessor &styler, char *prevWord)
 {
     char s[100] = "";
-    bool wordIsNumber = isdigit(styler[start]) != 0;
+    bool wordIsNumber = IsADigit(styler[start]) != 0;
     for (Sci_PositionU i = 0; i < end - start + 1 && i < 30; i++)
      {
            s[i] = styler[start + i];
@@ -93,20 +92,17 @@ static int GetSolStringState(Accessor &styler, Sci_Position i, Sci_Position *nex
             return SCE_SCRIPTOL_DEFAULT;
 	}
         // ch is either single or double quotes in string
-        // code below seem non-sense but is here for future extensions
 	if (ch == chNext && ch == styler.SafeGetCharAt(i + 2))
         {
           *nextIndex = i + 3;
           if(ch == '\"') return SCE_SCRIPTOL_TRIPLE;
           if(ch == '\'') return SCE_SCRIPTOL_TRIPLE;
-          return SCE_SCRIPTOL_STRING;
 	}
         else
         {
           *nextIndex = i + 1;
-          if (ch == '"') return SCE_SCRIPTOL_STRING;
-          else           return SCE_SCRIPTOL_STRING;
 	}
+        return SCE_SCRIPTOL_STRING;
 }
 
 

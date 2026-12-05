@@ -6,7 +6,7 @@
  ** For more information on Hollywood, see http://www.hollywood-mal.com/
  ** Mail me (andreas <at> airsoftsoftwair <dot> de) for any bugs.
  ** This code is subject to the same license terms as the rest of the Scintilla project:
- ** The License.txt file describes the conditions under which this software may be distributed. 
+ ** The License.txt file describes the conditions under which this software may be distributed.
  **/
 
 #include <stdlib.h>
@@ -14,7 +14,6 @@
 #include <stdio.h>
 #include <stdarg.h>
 #include <assert.h>
-#include <ctype.h>
 
 #include <string>
 #include <string_view>
@@ -99,7 +98,7 @@ static int character_classification[128] =
 	// we handle the decimal digit case manually below so that 3.1415 and .123 is styled correctly
 	// the collateral damage of treating "." as an identifier is that "." is never styled
 	// SCE_HOLLYWOOD_OPERATOR
-	4, // . ($2E) 
+	4, // . ($2E)
 	2, // / ($2F)
 	28, // 0 ($30)
 	28, // 1 ($31)
@@ -184,23 +183,23 @@ static int character_classification[128] =
 };
 
 static bool IsSpace(int c) {
-	return c < 128 && (character_classification[c] & 1);
+	return IsASCII(c) && (character_classification[c] & 1);
 }
 
 static bool IsOperator(int c) {
-	return c < 128 && (character_classification[c] & 2);
+	return IsASCII(c) && (character_classification[c] & 2);
 }
 
 static bool IsIdentifier(int c) {
-	return c < 128 && (character_classification[c] & 4);
+	return IsASCII(c) && (character_classification[c] & 4);
 }
 
 static bool IsDigit(int c) {
-	return c < 128 && (character_classification[c] & 8);
+	return IsASCII(c) && (character_classification[c] & 8);
 }
 
 static bool IsHexDigit(int c) {
-	return c < 128 && (character_classification[c] & 16);
+	return IsASCII(c) && (character_classification[c] & 16);
 }
 
 static int LowerCase(int c)
@@ -250,7 +249,7 @@ struct OptionSetHollywood : public OptionSet<OptionsHollywood> {
 
 class LexerHollywood : public DefaultLexer {
 	int (*CheckFoldPoint)(char const *);
-	WordList keywordlists[4];	
+	WordList keywordlists[4];
 	OptionsHollywood options;
 	OptionSetHollywood osHollywood;
 public:
@@ -327,7 +326,7 @@ Sci_Position SCI_METHOD LexerHollywood::WordListSet(int n, const char *wl) {
 			firstModification = 0;
 		}
 	}
-	return firstModification;	
+	return firstModification;
 }
 
 void SCI_METHOD LexerHollywood::Lex(Sci_PositionU startPos, Sci_Position length, int initStyle, IDocument *pAccess) {
@@ -335,18 +334,18 @@ void SCI_METHOD LexerHollywood::Lex(Sci_PositionU startPos, Sci_Position length,
 
 	styler.StartAt(startPos);
 	bool inString = false;
-	
+
 	StyleContext sc(startPos, length, initStyle, styler);
 
 	// Can't use sc.More() here else we miss the last character
 	for (; ; sc.Forward())
 	 {
 	 	if (sc.atLineStart) inString = false;
-	 		
+
 	 	if (sc.ch == '\"' && sc.chPrev != '\\') inString = !inString;
-	 		
+
 		if (sc.state == SCE_HOLLYWOOD_IDENTIFIER) {
-			if (!IsIdentifier(sc.ch)) {				
+			if (!IsIdentifier(sc.ch)) {
 				char s[100];
 				int kstates[4] = {
 					SCE_HOLLYWOOD_KEYWORD,
@@ -360,17 +359,17 @@ void SCI_METHOD LexerHollywood::Lex(Sci_PositionU startPos, Sci_Position length,
 						sc.ChangeState(kstates[i]);
 					}
 				}
-				sc.SetState(SCE_HOLLYWOOD_DEFAULT);				
+				sc.SetState(SCE_HOLLYWOOD_DEFAULT);
 			}
 		} else if (sc.state == SCE_HOLLYWOOD_OPERATOR) {
-			
+
 			// always reset to default on operators because otherwise
 			// comments won't be recognized in sequences like "+/* Hello*/"
 			// --> "+/*" would be recognized as a sequence of operators
-			
+
 			// if (!IsOperator(sc.ch)) sc.SetState(SCE_HOLLYWOOD_DEFAULT);
 			sc.SetState(SCE_HOLLYWOOD_DEFAULT);
-			
+
 		} else if (sc.state == SCE_HOLLYWOOD_PREPROCESSOR) {
 			if (!IsIdentifier(sc.ch))
 				sc.SetState(SCE_HOLLYWOOD_DEFAULT);
@@ -403,7 +402,7 @@ void SCI_METHOD LexerHollywood::Lex(Sci_PositionU startPos, Sci_Position length,
 			if (sc.Match("]]") && !inString) {
 				sc.Forward();
 				sc.ForwardSetState(SCE_HOLLYWOOD_DEFAULT);
-			}			
+			}
 		}
 
 		if (sc.state == SCE_HOLLYWOOD_DEFAULT) {
@@ -414,23 +413,23 @@ void SCI_METHOD LexerHollywood::Lex(Sci_PositionU startPos, Sci_Position length,
 				sc.Forward();
 			} else if (sc.Match("[[")) {
 				sc.SetState(SCE_HOLLYWOOD_STRINGBLOCK);
-				sc.Forward();				
+				sc.Forward();
 			} else if (sc.Match('"')) {
 				sc.SetState(SCE_HOLLYWOOD_STRING);
-			} else if (sc.Match('$')) { 
+			} else if (sc.Match('$')) {
 				sc.SetState(SCE_HOLLYWOOD_HEXNUMBER);
 			} else if (sc.Match("0x") || sc.Match("0X")) {  // must be before IsDigit() because of 0x
 				sc.SetState(SCE_HOLLYWOOD_HEXNUMBER);
 				sc.Forward();
 			} else if (sc.ch == '.' && (sc.chNext >= '0' && sc.chNext <= '9')) {  // ".1234" style numbers
 				sc.SetState(SCE_HOLLYWOOD_NUMBER);
-				sc.Forward();	
+				sc.Forward();
 			} else if (IsDigit(sc.ch)) {
 				sc.SetState(SCE_HOLLYWOOD_NUMBER);
 			} else if (sc.Match('#')) {
 				sc.SetState(SCE_HOLLYWOOD_CONSTANT);
 			} else if (sc.Match('@')) {
-				sc.SetState(SCE_HOLLYWOOD_PREPROCESSOR);	
+				sc.SetState(SCE_HOLLYWOOD_PREPROCESSOR);
 			} else if (IsOperator(sc.ch)) {
 				sc.SetState(SCE_HOLLYWOOD_OPERATOR);
 			} else if (IsIdentifier(sc.ch)) {
@@ -450,7 +449,7 @@ void SCI_METHOD LexerHollywood::Fold(Sci_PositionU startPos, Sci_Position length
 		return;
 
 	LexAccessor styler(pAccess);
-	
+
 	Sci_PositionU lengthDoc = startPos + length;
 	int visibleChars = 0;
 	Sci_Position lineCurrent = styler.GetLine(startPos);
@@ -461,7 +460,7 @@ void SCI_METHOD LexerHollywood::Fold(Sci_PositionU startPos, Sci_Position length
 	int done = 0;
 	char word[256];
 	int wordlen = 0;
-		
+
 	for (Sci_PositionU i = startPos; i < lengthDoc; i++) {
 		char ch = chNext;
 		chNext = styler.SafeGetCharAt(i + 1);
@@ -487,7 +486,7 @@ void SCI_METHOD LexerHollywood::Fold(Sci_PositionU startPos, Sci_Position length
 						done = 1;
 				}
 			}
-		}		
+		}
 
 		if (atEOL) {
 			int lev = levelPrev;
@@ -504,7 +503,7 @@ void SCI_METHOD LexerHollywood::Fold(Sci_PositionU startPos, Sci_Position length
 			levelPrev = levelCurrent;
 			visibleChars = 0;
 			done = 0;
-			wordlen = 0;			
+			wordlen = 0;
 		}
 		if (!IsSpace(ch)) {
 			visibleChars++;
@@ -513,7 +512,7 @@ void SCI_METHOD LexerHollywood::Fold(Sci_PositionU startPos, Sci_Position length
 	// Fill in the real level of the next line, keeping the current flags as they will be filled in later
 
 	int flagsNext = styler.LevelAt(lineCurrent) & ~SC_FOLDLEVELNUMBERMASK;
-	styler.SetLevel(lineCurrent, levelPrev | flagsNext);	
+	styler.SetLevel(lineCurrent, levelPrev | flagsNext);
 }
 
 extern const LexerModule lmHollywood(SCLEX_HOLLYWOOD, LexerHollywood::LexerFactoryHollywood, "hollywood", hollywoodWordListDesc);

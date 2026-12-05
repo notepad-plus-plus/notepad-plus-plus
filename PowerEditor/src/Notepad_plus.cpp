@@ -3801,7 +3801,24 @@ bool Notepad_plus::isConditionExprLine(intptr_t lineNumber)
 	return false;
 }
 
-intptr_t Notepad_plus::findMachedBracePos(size_t startPos, size_t endPos, char targetSymbol, char matchedSymbol)
+// Check if the just typed character (right before the caret) is preceded only by spaces or tabs on its line
+bool Notepad_plus::isOnlyWhiteSpaceBeforeTypedChar(intptr_t line)
+{
+	const intptr_t startPos = _pEditView->execute(SCI_POSITIONFROMLINE, line);
+	const intptr_t endPos = _pEditView->execute(SCI_GETCURRENTPOS);
+
+	for (intptr_t i = endPos - 2; i >= startPos; --i)
+	{
+		const auto ch = static_cast<int>(_pEditView->execute(SCI_GETCHARAT, i));
+		if (ch != ' ' && ch != '\t')
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+intptr_t Notepad_plus::findMachedBracePos(intptr_t startPos, intptr_t endPos, int targetSymbol, int matchedSymbol)
 {
 	if (startPos == endPos)
 		return -1;
@@ -3809,9 +3826,9 @@ intptr_t Notepad_plus::findMachedBracePos(size_t startPos, size_t endPos, char t
 	if (startPos > endPos) // backward
 	{
 		int balance = 0;
-		for (intptr_t i = startPos; i >= static_cast<intptr_t>(endPos); --i)
+		for (intptr_t i = startPos; i >= endPos; --i)
 		{
-			char aChar = static_cast<char>(_pEditView->execute(SCI_GETCHARAT, i));
+			const auto aChar = static_cast<int>(_pEditView->execute(SCI_GETCHARAT, i));
 			if (aChar == targetSymbol)
 			{
 				if (balance == 0)
@@ -3952,15 +3969,8 @@ void Notepad_plus::maintainIndentation(wchar_t ch)
 		else if (ch == '{')
 		{
 			// if no character in front of {, aligned with prev line's indentation
-			auto startPos = _pEditView->execute(SCI_POSITIONFROMLINE, curLine);
-			LRESULT endPos = _pEditView->execute(SCI_GETCURRENTPOS);
-
-			for (LRESULT i = endPos - 2; i > 0 && i >= startPos; --i)
-			{
-				UCHAR aChar = (UCHAR)_pEditView->execute(SCI_GETCHARAT, i);
-				if (aChar != ' ' && aChar != '\t')
-					return;
-			}
+			if (!isOnlyWhiteSpaceBeforeTypedChar(curLine))
+				return;
 
 			// Search the non-empty previous line
 			while (prevLine >= 0 && _pEditView->getLineLength(prevLine) == 0)
@@ -3993,6 +4003,9 @@ void Notepad_plus::maintainIndentation(wchar_t ch)
 		else if (ch == '}')
 		{
 			// Look backward for the pair {
+			if (!isOnlyWhiteSpaceBeforeTypedChar(curLine))
+				return;
+
 			intptr_t startPos = _pEditView->execute(SCI_GETCURRENTPOS);
 			if (startPos != 0)
 				startPos -= 1;

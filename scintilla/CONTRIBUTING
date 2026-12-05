@@ -1,20 +1,30 @@
+Scintilla is on SourceForge. https://sourceforge.net/projects/scintilla/
+
 Fixes should be posted to the Bug Tracker
-http://sourceforge.net/p/scintilla/bugs/
+https://sourceforge.net/p/scintilla/bugs/
 
 Features should be posted to the Feature Request Tracker
-http://sourceforge.net/p/scintilla/feature-requests/
+https://sourceforge.net/p/scintilla/feature-requests/
 
-Either send unified diffs (or patch files) or zip archives with whole files.
+Fixes may be sent as diff or patch files or as a zip archive containing all the
+changed files.
+
 Mercurial patch files are best as they include author information and commit
 messages.
 
-Questions should go to the scintilla-interest mailing list
-https://groups.google.com/forum/#!forum/scintilla-interest
+Code should follow the style guidelines on the Code Style page.
+https://www.scintilla.org/SciCoding.html
 
-Code should follow the guidelines at
-http://www.scintilla.org/SciCoding.html
+Open source communities and society as a whole are working through the legal,
+ethical, and practical effects of LLM technology.
+
+For now, LLM generated or assisted contributions are not accepted to Scintilla.
+
+Questions should go to the scintilla-interest mailing list
+https://groups.google.com/g/scintilla-interest
 
 Do not use SourceForge's Merge Request mechanism or message sending
 feature as no one is monitoring these.
+
 The neilh @ scintilla.org account receives much spam and is only checked
 occasionally. Almost all Scintilla mail should go to the mailing list.

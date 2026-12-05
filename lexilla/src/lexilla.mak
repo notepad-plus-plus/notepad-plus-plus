@@ -11,7 +11,6 @@
 # Command line options
 #     DEBUG Debug build.
 #     QUIET Avoid most compiler invocation output and copyright info.
-#     SUPPORT_XP Build for Windows XP.
 
 .SUFFIXES: .cxx
 
@@ -27,26 +26,15 @@ LD=link
 ARM64=1
 !ENDIF
 
-!IFDEF SUPPORT_XP
-ADD_DEFINE=-D_USING_V110_SDK71_
-# Different subsystems for 32-bit and 64-bit Windows XP so detect based on Platform
-# environment variable set by vcvars*.bat to be either x86 or x64
-!IF "$(PLATFORM)" == "x64"
-SUBSYSTEM=-SUBSYSTEM:WINDOWS,5.02
-!ELSE
-SUBSYSTEM=-SUBSYSTEM:WINDOWS,5.01
-!ENDIF
-!ELSE
 !IFDEF ARM64
 ADD_DEFINE=-D_ARM64_WINAPI_PARTITION_DESKTOP_SDK_AVAILABLE=1
 SUBSYSTEM=-SUBSYSTEM:WINDOWS,10.00
 !ELSE
 CETCOMPAT=-CETCOMPAT
 !ENDIF
-!ENDIF
 
 CRTFLAGS=-D_CRT_SECURE_NO_DEPRECATE=1 $(ADD_DEFINE)
-CXXFLAGS=-Zi -Fd$(DIR_O)\ -TP -MP -W4 -EHsc -std:c++17 -utf-8 $(CRTFLAGS)
+CXXFLAGS=-Zi -Fd$(DIR_O)\ -TP -MP -W4 -EHsc -std:c++20 -utf-8 $(CRTFLAGS)
 CXXDEBUG=-Od -MTd -DDEBUG
 CXXNDEBUG=-O2 -MT -DNDEBUG -GL
 NAME=-Fo
@@ -234,6 +222,7 @@ LEXLIB_OBJS=\
 	$(DIR_O)\LexerBase.obj \
 	$(DIR_O)\LexerModule.obj \
 	$(DIR_O)\LexerSimple.obj \
+	$(DIR_O)\OptionSet.obj \
 	$(DIR_O)\PropSetSimple.obj \
 	$(DIR_O)\StyleContext.obj \
 	$(DIR_O)\WordList.obj

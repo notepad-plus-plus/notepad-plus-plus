@@ -19,6 +19,7 @@ ifdef CLANG
 CXX = clang++
 CC = clang
 WARNINGS += -Wno-deprecated-register
+WARNINGS += -Wno-c2y-extensions
 ifdef windir
 # Turn off some warnings that occur when Clang is being used on Windows where it
 # is including Microsoft headers.
@@ -85,7 +86,7 @@ endif
 DEFINES += -D$(if $(DEBUG),DEBUG,NDEBUG)
 BASE_FLAGS += $(if $(DEBUG),-g,-O3)
 
-CXX_BASE_FLAGS =--std=c++17 $(BASE_FLAGS)
+CXX_BASE_FLAGS =--std=c++20 $(BASE_FLAGS)
 CXX_ALL_FLAGS =$(DEFINES) $(INCLUDES) $(CXX_BASE_FLAGS) $(CONFIG_FLAGS)
 
 CONFIG_FLAGS:=$(shell $(PKG_CONFIG) --cflags $(GTK_VERSION))

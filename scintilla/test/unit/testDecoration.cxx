@@ -95,4 +95,46 @@ TEST_CASE("DecorationList") {
 		REQUIRE(decol->End(indicatorB, 5) == 6);
 	}
 
+	SECTION("DeleteRange") {
+		decol->SetCurrentIndicator(indicator);
+		decol->InsertSpace(0, 9);
+		constexpr int value = 59;
+		constexpr Sci::Position position = 4;
+		constexpr Sci::Position fillLength = 3;
+		decol->FillRange(position, value, fillLength);
+		decol->DeleteRange(position, fillLength);
+		// Only decorator became empty so removed -> both start and end are 0
+		REQUIRE(decol->Start(indicator, 5) == 0);
+		REQUIRE(decol->End(indicator, 5) == 0);
+	}
+
+	SECTION("DeleteLexerDecorations") {
+		// indicator 4 is a lexer decoration so will be removed
+		decol->SetCurrentIndicator(indicator);
+		decol->InsertSpace(0, 9);
+		constexpr int value = 59;
+		constexpr Sci::Position position = 4;
+		constexpr Sci::Position fillLength = 3;
+		decol->FillRange(position, value, fillLength);
+		decol->DeleteLexerDecorations();
+		// Only decorator became empty so removed -> both start and end are 0
+		REQUIRE(decol->Start(indicator, 5) == 0);
+		REQUIRE(decol->End(indicator, 5) == 0);
+	}
+
+	SECTION("DeleteFillRangeReverse") {
+		// indicator 4 is a lexer decoration so will be removed
+		decol->SetCurrentIndicator(indicator);
+		decol->InsertSpace(0, 9);
+		constexpr int value = 59;
+		constexpr Sci::Position position = 4;
+		constexpr Sci::Position fillLength = 3;
+		// Fill range with one value then reverse by filling with 0 which should invert the initial fill
+		decol->FillRange(position, value, fillLength);
+		decol->FillRange(position, 0, fillLength);
+		// Only decorator became empty so removed -> both start and end are 0
+		REQUIRE(decol->Start(indicator, 5) == 0);
+		REQUIRE(decol->End(indicator, 5) == 0);
+	}
+
 }

@@ -105,7 +105,6 @@
 #include <stdio.h>
 #include <stdarg.h>
 #include <assert.h>
-#include <ctype.h>
 
 #include <string>
 #include <string_view>
@@ -733,7 +732,7 @@ static void ColouriseSrecDoc(Sci_PositionU startPos, Sci_Position length, int in
 							break;
 						}
 					}
-				} else {
+				} else if (dataFieldSize >= 0) {
 					ForwardWithinLine(sc, dataFieldSize * 2);
 				}
 				break;

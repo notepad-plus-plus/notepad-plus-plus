@@ -8,7 +8,6 @@
 
 #include <stdlib.h>
 #include <string.h>
-#include <ctype.h>
 #include <stdio.h>
 #include <stdarg.h>
 #include <assert.h>
@@ -36,11 +35,11 @@ static bool IsOKBeforeRE(const int ch) {
 }
 
 static inline bool IsAWordChar(const int ch) {
-	return (ch < 0x80) && (isalnum(ch) || ch == '.' || ch == '_');
+	return (ch < 0x80) && (IsAlphaNumeric(ch) || ch == '.' || ch == '_');
 }
 
 static inline bool IsAWordStart(const int ch) {
-	return (ch < 0x80) && (isalnum(ch) || ch == '_');
+	return (ch < 0x80) && (IsAlphaNumeric(ch) || ch == '_');
 }
 
 inline bool IsASpace(unsigned int ch) {
@@ -48,7 +47,7 @@ inline bool IsASpace(unsigned int ch) {
 }
 
 static inline bool IsADoxygenChar(const int ch) {
-	return (islower(ch) || ch == '$' || ch == '@' ||
+	return (IsLowerCase(ch) || ch == '$' || ch == '@' ||
 	        ch == '\\' || ch == '&' || ch == '<' ||
 	        ch == '>' || ch == '#' || ch == '{' ||
 	        ch == '}' || ch == '[' || ch == ']');
@@ -205,7 +204,7 @@ static void ColouriseObjCDoc(size_t startPos, int length, int initStyle, WordLis
 					else 
 						sc.GetCurrentLowered(s, sizeof(s));
 
-					if (!isspace(sc.ch) || !DoxygenList.InList(s + 1)) 
+					if (!IsASpace(sc.ch) || !DoxygenList.InList(s + 1))
 						sc.ChangeState(SCE_C_COMMENTDOCKEYWORDERROR);
 
 					sc.SetState(SCE_C_COMMENTDOC);

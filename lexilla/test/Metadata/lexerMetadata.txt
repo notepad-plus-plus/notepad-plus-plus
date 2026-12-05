@@ -518,6 +518,8 @@ Lexer cpp
                Set to 1 to enable highlighting of escape sequences in strings
         bool   lexer.cpp.continuation.only.in.strings
                Set to 1 to only handle line continuation inside string literals
+        string lexer.cpp.digit.separator
+               Set which character may separate digits in numeric literals. "'" (the default) allows separation with single quotes. "_" allows separation with underscores. "" disallows separating by any character.
         bool   fold
         bool   fold.cpp.syntax.based
                Set this property to 0 to disable syntax based folding.
@@ -635,6 +637,8 @@ Lexer cppnocase
                Set to 1 to enable highlighting of escape sequences in strings
         bool   lexer.cpp.continuation.only.in.strings
                Set to 1 to only handle line continuation inside string literals
+        string lexer.cpp.digit.separator
+               Set which character may separate digits in numeric literals. "'" (the default) allows separation with single quotes. "_" allows separation with underscores. "" disallows separating by any character.
         bool   fold
         bool   fold.cpp.syntax.based
                Set this property to 0 to disable syntax based folding.
@@ -817,6 +821,21 @@ Lexer dataflex
         Operators
 
 Lexer diff
+    Properties:
+        bool   fold
+    Styles:
+          0 SCE_DIFF_DEFAULT [default] Default
+          1 SCE_DIFF_COMMENT [comment] Comment
+          2 SCE_DIFF_COMMAND [literal string] Command
+          3 SCE_DIFF_HEADER [literal string] Source and destination file
+          4 SCE_DIFF_POSITION [literal string] Position
+          5 SCE_DIFF_DELETED [default] Line removal
+          6 SCE_DIFF_ADDED [default] Line addition
+          7 SCE_DIFF_CHANGED [default] Line changed
+          8 SCE_DIFF_PATCH_ADD [default] Patch add
+          9 SCE_DIFF_PATCH_DELETE [default] Patch delete
+         10 SCE_DIFF_REMOVED_PATCH_ADD [default] Removed patch add
+         11 SCE_DIFF_REMOVED_PATCH_DELETE [default] Removed patch delete
 
 Lexer DMAP
     Word Lists:
@@ -2138,6 +2157,18 @@ Lexer abl
         Task Marker
 
 Lexer props
+    Properties:
+        bool   lexer.props.allow.initial.spaces
+               For properties files, set to 0 to style all lines that start with whitespace in the default style. This is not suitable for SciTE .properties files which use indentation for flow control but can be used for RFC2822 text where indentation is used for continuation lines.
+        bool   fold
+        bool   fold.compact
+    Styles:
+          0 SCE_PROPS_DEFAULT [default] Default
+          1 SCE_PROPS_COMMENT [comment] Comment
+          2 SCE_PROPS_SECTION [keyword] Section
+          3 SCE_PROPS_ASSIGNMENT [operator] Assignment operator
+          4 SCE_PROPS_DEFVAL [literal string] Default value (@)
+          5 SCE_PROPS_KEY [identifier] Key
 
 Lexer ps
     Word Lists:
@@ -2227,12 +2258,38 @@ Lexer python
          20 SCE_P_ATTRIBUTE [identifier] Attribute of identifier
 
 Lexer r
+    Properties:
+        bool   fold
+        bool   fold.compact
+        bool   fold.at.else
+               This option enables R folding on a "} else {" line of an if statement.
+        bool   lexer.r.unicode.identifiers
+               Set to 0 to not recognise R Unicode identifiers.
+        bool   lexer.r.escape.sequence
+               Set to 1 to enable highlighting of escape sequences in strings.
     Word Lists:
         Language Keywords
-        Base / Default package function
-        Other Package Functions
-        Unused
-        Unused
+        Functions from Base-Priority R Packages
+        Functions from Recommended-Priority R Packages
+    Sub-Style Bases:
+          9
+    Styles:
+          0 SCE_R_DEFAULT [default] White space
+          1 SCE_R_COMMENT [comment line] Comment
+          2 SCE_R_KWORD [keyword] Keywords
+          3 SCE_R_BASEKWORD [identifier] Keywords 2
+          4 SCE_R_OTHERKWORD [identifier] Keywords 3
+          5 SCE_R_NUMBER [literal numeric] Number
+          6 SCE_R_STRING [literal string] Double quoted String
+          7 SCE_R_STRING2 [literal string] Single quoted String
+          8 SCE_R_OPERATOR [operator] Operator
+          9 SCE_R_IDENTIFIER [identifier] Identifier
+         10 SCE_R_INFIX [operator] Infix operator
+         11 SCE_R_INFIXEOL [error operator] End of line where infix operator is not closed
+         12 SCE_R_BACKTICKS [backtick] Backticks
+         13 SCE_R_RAWSTRING [literal string raw] Double quoted raw string
+         14 SCE_R_RAWSTRING2 [literal string raw] Single quoted raw string
+         15 SCE_R_ESCAPESEQUENCE [literal string escapesequence] Escape sequence
 
 Lexer raku
     Properties:
@@ -2725,8 +2782,23 @@ Lexer xml
          31 SCE_H_SGML_BLOCK_DEFAULT [default] SGML block
 
 Lexer yaml
+    Properties:
+        bool   fold
+        bool   fold.comment.yaml
+               Set to 1 to allow folding of comment blocks in YAML.
     Word Lists:
         Keywords
+    Styles:
+          0 SCE_YAML_DEFAULT [default] Default
+          1 SCE_YAML_COMMENT [comment] Comment
+          2 SCE_YAML_IDENTIFIER [identifier] Identifier
+          3 SCE_YAML_KEYWORD [keyword] Keyword
+          4 SCE_YAML_NUMBER [number] Number
+          5 SCE_YAML_REFERENCE [identifier] Reference/repeating value
+          6 SCE_YAML_DOCUMENT [operator] Document delimiting line
+          7 SCE_YAML_TEXT [literal string] Text
+          8 SCE_YAML_ERROR [error] Text
+          9 SCE_YAML_OPERATOR [operator] Operator
 
 Lexer zig
     Properties:

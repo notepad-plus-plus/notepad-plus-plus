@@ -22,7 +22,6 @@
 #include <stdio.h>
 #include <stdarg.h>
 #include <assert.h>
-#include <ctype.h>
 
 #include <string>
 #include <string_view>
@@ -66,31 +65,31 @@ static int character_classification[128] =
 };
 
 static bool IsSpace(int c) {
-	return c < 128 && (character_classification[c] & 1);
+	return IsASCII(c) && (character_classification[c] & 1);
 }
 
 static bool IsOperator(int c) {
-	return c < 128 && (character_classification[c] & 2);
+	return IsASCII(c) && (character_classification[c] & 2);
 }
 
 static bool IsIdentifier(int c) {
-	return c < 128 && (character_classification[c] & 4);
+	return IsASCII(c) && (character_classification[c] & 4);
 }
 
 static bool IsDigit(int c) {
-	return c < 128 && (character_classification[c] & 8);
+	return IsASCII(c) && (character_classification[c] & 8);
 }
 
 static bool IsHexDigit(int c) {
-	return c < 128 && (character_classification[c] & 16);
+	return IsASCII(c) && (character_classification[c] & 16);
 }
 
 static bool IsBinDigit(int c) {
-	return c < 128 && (character_classification[c] & 32);
+	return IsASCII(c) && (character_classification[c] & 32);
 }
 
 static bool IsLetter(int c) {
-	return c < 128 && (character_classification[c] & 64);
+	return IsASCII(c) && (character_classification[c] & 64);
 }
 
 static int LowerCase(int c)

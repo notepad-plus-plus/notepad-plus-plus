@@ -343,6 +343,7 @@ struct Style final
 
 	bool _isFontEnabled = false;
 	std::wstring _fontName;
+	std::wstring _fallbackFontName;
 	int _fontStyle = STYLE_NOT_USED;
 	int _fontSize = STYLE_NOT_USED;
 

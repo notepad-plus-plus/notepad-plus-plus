@@ -82,6 +82,7 @@ intptr_t CALLBACK WordStyleDlg::run_dlgProc(UINT Message, WPARAM wParam, LPARAM 
 			_hCheckItalic = ::GetDlgItem(_hSelf, IDC_ITALIC_CHECK);
 			_hCheckUnderline = ::GetDlgItem(_hSelf, IDC_UNDERLINE_CHECK);
 			_hFontNameCombo = ::GetDlgItem(_hSelf, IDC_FONT_COMBO);
+			_hFallbackFontCombo = ::GetDlgItem(_hSelf, IDC_FALLBACK_FONT_COMBO);
 			_hFontSizeCombo = ::GetDlgItem(_hSelf, IDC_FONTSIZE_COMBO);
 			_hSwitch2ThemeCombo = ::GetDlgItem(_hSelf, IDC_SWITCH2THEME_COMBO);
 			_hFgColourStaticText = ::GetDlgItem(_hSelf, IDC_FG_STATIC);
@@ -121,6 +122,9 @@ intptr_t CALLBACK WordStyleDlg::run_dlgProc(UINT Message, WPARAM wParam, LPARAM 
 			{
 				auto j = ::SendMessage(_hFontNameCombo, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(fontlist[i].c_str()));
 				::SendMessage(_hFontNameCombo, CB_SETITEMDATA, j, reinterpret_cast<LPARAM>(fontlist[i].c_str()));
+
+	auto j2 = ::SendMessage(_hFallbackFontCombo, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(fontlist[i].c_str()));
+	::SendMessage(_hFallbackFontCombo, CB_SETITEMDATA, j2, reinterpret_cast<LPARAM>(fontlist[i].c_str()));
 			}
 
 			_pFgColour = std::make_unique<ColourPicker>();
@@ -222,6 +226,10 @@ intptr_t CALLBACK WordStyleDlg::run_dlgProc(UINT Message, WPARAM wParam, LPARAM 
 				{
 					isTextEnabled = !style._fontName.empty();
 				}
+	else if (dlgCtrlID == IDC_FALLBACK_FONTNAME_STATIC)
+	{
+	 isTextEnabled = !style._fallbackFontName.empty();
+	}
 				else if (dlgCtrlID == IDC_FONTSIZE_STATIC)
 				{
 					isTextEnabled = style._fontSize != STYLE_NOT_USED && style._fontSize < 100; // style._fontSize has only 2 digits
@@ -501,6 +509,11 @@ intptr_t CALLBACK WordStyleDlg::run_dlgProc(UINT Message, WPARAM wParam, LPARAM 
 										notifyDataModified();
 										apply(GENERAL_CHANGE);
 										break;
+		 case IDC_FALLBACK_FONT_COMBO :
+		  updateFallbackFontName();
+		  notifyDataModified();
+		  apply(GENERAL_CHANGE);
+		  break;
 									case IDC_FONTSIZE_COMBO :
 										updateFontSize();
 										notifyDataModified();
@@ -879,6 +892,19 @@ void WordStyleDlg::updateFontName()
 	auto iFontSel = ::SendMessage(_hFontNameCombo, CB_GETCURSEL, 0, 0);
 	auto* fnStr = reinterpret_cast<wchar_t*>(::SendMessage(_hFontNameCombo, CB_GETITEMDATA, iFontSel, 0));
 	style._fontName = fnStr;
+}
+
+void WordStyleDlg::updateFallbackFontName()
+{
+	Style & style = getCurrentStyler();
+	auto iFontSel = ::SendMessage(_hFallbackFontCombo, CB_GETCURSEL, 0, 0);
+	if (iFontSel == CB_ERR)
+	{
+		style._fallbackFontName.clear();
+		return;
+	}
+	auto* fnStr = reinterpret_cast<wchar_t*>(::SendMessage(_hFallbackFontCombo, CB_GETITEMDATA, iFontSel, 0));
+	style._fallbackFontName = fnStr;
 }
 
 void WordStyleDlg::updateFontStyleStatus(fontStyleType whitchStyle)
@@ -1284,6 +1310,19 @@ void WordStyleDlg::setVisualFromStyleList()
 	::EnableWindow(_hFontNameCombo, style._isFontEnabled);
 	::RedrawWindow(_hFontNameCombo, nullptr, nullptr, RDW_INVALIDATE | RDW_UPDATENOW);
 	InvalidateRect(_hFontNameStaticText, NULL, FALSE);
+
+	//-- fallback font name
+	LRESULT iFallbackFontName = 0;
+	if (!style._fallbackFontName.empty())
+	{
+		iFallbackFontName = ::SendMessage(_hFallbackFontCombo, CB_FINDSTRING, 1, reinterpret_cast<LPARAM>(style._fallbackFontName.c_str()));
+		if (iFallbackFontName == CB_ERR)
+			iFallbackFontName = 0;
+	}
+
+	::SendMessage(_hFallbackFontCombo, CB_SETCURSEL, iFallbackFontName, 0);
+	::EnableWindow(_hFallbackFontCombo, style._isFontEnabled);
+	::RedrawWindow(_hFallbackFontCombo, nullptr, nullptr, RDW_INVALIDATE | RDW_UPDATENOW);
 
 	//-- font size
 	static constexpr size_t intStrLen = 3;

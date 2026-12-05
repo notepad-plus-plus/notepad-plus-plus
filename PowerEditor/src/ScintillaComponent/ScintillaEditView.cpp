@@ -880,8 +880,18 @@ void ScintillaEditView::setSpecialStyle(const Style& styleToSet) const
 		}
 		else
 		{
-			std::string fontNameA = wstring2string(styleToSet._fontName, CP_UTF8);
-			execute(SCI_STYLESETFONT, styleID, reinterpret_cast<LPARAM>(fontNameA.c_str()));
+			// Build the face name, appending the fallback font as a GDI composite
+			// font (CFF:primary|fallback) so that glyphs missing from the primary
+			// font fall back to the next font in the list. See issue #5465.
+			std::wstring faceName = styleToSet._fontName;
+			if (!styleToSet._fallbackFontName.empty()
+	&& (styleToSet._fallbackFontName != styleToSet._fontName)
+	&& NppParameters::getInstance().isInFontList(styleToSet._fallbackFontName))
+			{
+	faceName = L"CFF:" + faceName + L"|" + styleToSet._fallbackFontName;
+			}
+			std::string faceNameA = wstring2string(faceName, CP_UTF8);
+			execute(SCI_STYLESETFONT, styleID, reinterpret_cast<LPARAM>(faceNameA.c_str()));
 		}
 	}
 	int fontStyle = styleToSet._fontStyle;
@@ -937,7 +947,10 @@ void ScintillaEditView::setStyle(Style styleToSet) const
 				}
 			}
 			if (go.enableFont && !pStyle->_fontName.empty())
+			{
 				styleToSet._fontName = pStyle->_fontName;
+	styleToSet._fallbackFontName = pStyle->_fallbackFontName;
+			}
 			if (go.enableFontSize && (pStyle->_fontSize > 0))
 				styleToSet._fontSize = pStyle->_fontSize;
 

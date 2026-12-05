@@ -5516,6 +5516,10 @@ void StyleArray::addStyler(int styleID, const NppXml::Element& styleNode)
 			s._isFontEnabled = true;
 		}
 
+		str = NppXml::attribute(styleNode, "fallbackFontName");
+		if (str)
+			s._fallbackFontName = string2wstring(str);
+
 		s._fontStyle = NppXml::intAttribute(styleNode, "fontStyle", STYLE_NOT_USED);
 		s._fontSize = NppXml::intAttribute(styleNode, "fontSize", STYLE_NOT_USED);
 
@@ -9031,6 +9035,17 @@ void NppParameters::writeStyle2Element(const Style& style2Write, Style& style2Sy
 		}
 	}
 
+	if (!style2Write._fallbackFontName.empty())
+	{
+		const char* oldFallbackFontName = NppXml::attribute(element, "fallbackFontName");
+		const std::string fallbackFontName = wstring2string(style2Write._fallbackFontName);
+		if (oldFallbackFontName && oldFallbackFontName != fallbackFontName)
+		{
+			NppXml::setAttribute(element, "fallbackFontName", fallbackFontName);
+			style2Sync._fallbackFontName = style2Write._fallbackFontName;
+		}
+	}
+
 	if (style2Write._fontSize != STYLE_NOT_USED)
 	{
 		if (style2Write._fontSize == 0)
@@ -9130,6 +9145,12 @@ void NppParameters::insertUserLang2Tree(NppXml::Element& node, const UserLangCon
 		{
 			const std::string fontName = wstring2string(style2Write._fontName);
 			NppXml::setAttribute(styleElement, "fontName", fontName);
+		}
+
+		if (!style2Write._fallbackFontName.empty())
+		{
+			const std::string fallbackFontName = wstring2string(style2Write._fallbackFontName);
+			NppXml::setAttribute(styleElement, "fallbackFontName", fallbackFontName);
 		}
 
 		if (style2Write._fontStyle == STYLE_NOT_USED)

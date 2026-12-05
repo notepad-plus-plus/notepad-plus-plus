@@ -292,6 +292,7 @@ LRESULT DockingManager::runProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM l
 		case DMM_MOVE_SPLITTER:
 		{
 			int offset = static_cast<int32_t>(wParam);
+			const int splitterWidth = getSplitterWidth();
 
 			NppGUI& nppGUI = (NppParameters::getInstance()).getNppGUI();
 
@@ -321,7 +322,7 @@ LRESULT DockingManager::runProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM l
 							{
 								_dockData.rcRegion[iCont].bottom = nppGUI._dockingData._minDockedPanelVisibility;
 							}
-							if ((_rcWork.bottom < (-SPLITTER_WIDTH)) && (offset < 0))
+							if ((_rcWork.bottom < (-splitterWidth)) && (offset < 0))
 							{
 								_dockData.rcRegion[iCont].bottom += offset;
 							}
@@ -332,7 +333,7 @@ LRESULT DockingManager::runProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM l
 							{
 								_dockData.rcRegion[iCont].bottom   = nppGUI._dockingData._minDockedPanelVisibility;
 							}
-							if ((_rcWork.bottom < (-SPLITTER_WIDTH)) && (offset > 0))
+							if ((_rcWork.bottom < (-splitterWidth)) && (offset > 0))
 							{
 								_dockData.rcRegion[iCont].bottom -= offset;
 							}
@@ -343,7 +344,7 @@ LRESULT DockingManager::runProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM l
 							{
 								_dockData.rcRegion[iCont].right = nppGUI._dockingData._minDockedPanelVisibility;
 							}
-							if ((_rcWork.right < SPLITTER_WIDTH) && (offset < 0))
+							if ((_rcWork.right < splitterWidth) && (offset < 0))
 							{
 								_dockData.rcRegion[iCont].right += offset;
 							}
@@ -354,7 +355,7 @@ LRESULT DockingManager::runProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM l
 							{
 								_dockData.rcRegion[iCont].right = nppGUI._dockingData._minDockedPanelVisibility;
 							}
-							if ((_rcWork.right < SPLITTER_WIDTH) && (offset > 0))
+							if ((_rcWork.right < splitterWidth) && (offset > 0))
 							{
 								_dockData.rcRegion[iCont].right -= offset;
 							}
@@ -412,6 +413,8 @@ void DockingManager::reSizeTo(RECT & rc)
 	if (_isInitialized == FALSE)
 		return;
 
+	const int splitterWidth = getSplitterWidth();
+
 	// set top container
 	_dockData.rcRegion[CONT_TOP].left      = rc.left;
 	_dockData.rcRegion[CONT_TOP].top       = rc.top;
@@ -421,14 +424,14 @@ void DockingManager::reSizeTo(RECT & rc)
 
 	if (_vContainer[CONT_TOP]->isVisible())
 	{
-		_rcWork.top		+= _dockData.rcRegion[CONT_TOP].bottom + SPLITTER_WIDTH;
-		_rcWork.bottom	-= _dockData.rcRegion[CONT_TOP].bottom + SPLITTER_WIDTH;
+		_rcWork.top		+= _dockData.rcRegion[CONT_TOP].bottom + splitterWidth;
+		_rcWork.bottom	-= _dockData.rcRegion[CONT_TOP].bottom + splitterWidth;
 
 		// set size of splitter
 		RECT rcSplitter = {_dockData.rcRegion[CONT_TOP].left  ,
 					  _dockData.rcRegion[CONT_TOP].top + _dockData.rcRegion[CONT_TOP].bottom,
 					  _dockData.rcRegion[CONT_TOP].right ,
-					  SPLITTER_WIDTH};
+					  splitterWidth};
 		_vSplitter[CONT_TOP]->reSizeTo(rcSplitter);
 	}
 
@@ -444,25 +447,25 @@ void DockingManager::reSizeTo(RECT & rc)
 
 	if (_vContainer[CONT_BOTTOM]->isVisible())
 	{
-		_rcWork.bottom	-= _dockData.rcRegion[CONT_BOTTOM].bottom + SPLITTER_WIDTH;
+		_rcWork.bottom	-= _dockData.rcRegion[CONT_BOTTOM].bottom + splitterWidth;
 
 		// correct the visibility of bottom container when height is NULL
 		if (_rcWork.bottom < rc.top)
 		{
-			rcBottom.top     = _rcWork.top + rc.top + SPLITTER_WIDTH;
+			rcBottom.top     = _rcWork.top + rc.top + splitterWidth;
 			rcBottom.bottom += _rcWork.bottom - rc.top;
 			_rcWork.bottom = rc.top;
 		}
-		if ((rcBottom.bottom + SPLITTER_WIDTH) < 0)
+		if ((rcBottom.bottom + splitterWidth) < 0)
 		{
 			_rcWork.bottom = rc.bottom - _dockData.rcRegion[CONT_TOP].bottom;
 		}
 
 		// set size of splitter
 		RECT rcSplitter = {rcBottom.left,
-					  rcBottom.top - SPLITTER_WIDTH,
+					  rcBottom.top - splitterWidth,
 					  rcBottom.right,
-					  SPLITTER_WIDTH};
+					  splitterWidth};
 		_vSplitter[CONT_BOTTOM]->reSizeTo(rcSplitter);
 	}
 
@@ -475,13 +478,13 @@ void DockingManager::reSizeTo(RECT & rc)
 
 	if (_vContainer[CONT_LEFT]->isVisible())
 	{
-		_rcWork.left		+= _dockData.rcRegion[CONT_LEFT].right + SPLITTER_WIDTH;
-		_rcWork.right	-= _dockData.rcRegion[CONT_LEFT].right + SPLITTER_WIDTH;
+		_rcWork.left		+= _dockData.rcRegion[CONT_LEFT].right + splitterWidth;
+		_rcWork.right	-= _dockData.rcRegion[CONT_LEFT].right + splitterWidth;
 
 		// set size of splitter
 		RECT rcSplitter = {_dockData.rcRegion[CONT_LEFT].right,
 					  _dockData.rcRegion[CONT_LEFT].top,
-					  SPLITTER_WIDTH,
+					  splitterWidth,
 					  _dockData.rcRegion[CONT_LEFT].bottom};
 		_vSplitter[CONT_LEFT]->reSizeTo(rcSplitter);
 	}
@@ -497,20 +500,20 @@ void DockingManager::reSizeTo(RECT & rc)
 	_vSplitter[CONT_RIGHT]->display(false);
 	if (_vContainer[CONT_RIGHT]->isVisible())
 	{
-		_rcWork.right	-= _dockData.rcRegion[CONT_RIGHT].right + SPLITTER_WIDTH;
+		_rcWork.right	-= _dockData.rcRegion[CONT_RIGHT].right + splitterWidth;
 
 		// correct the visibility of right container when width is NULL
 		if (_rcWork.right < 15)
 		{
-			rcRight.left    = _rcWork.left + 15 + SPLITTER_WIDTH;
+			rcRight.left    = _rcWork.left + 15 + splitterWidth;
 			rcRight.right  += _rcWork.right - 15;
 			_rcWork.right	= 15;
 		}
 
 		// set size of splitter
-		RECT rcSplitter = {rcRight.left - SPLITTER_WIDTH,
+		RECT rcSplitter = {rcRight.left - splitterWidth,
 					  rcRight.top,
-					  SPLITTER_WIDTH,
+					  splitterWidth,
 					  rcRight.bottom};
 		_vSplitter[CONT_RIGHT]->reSizeTo(rcSplitter);
 	}

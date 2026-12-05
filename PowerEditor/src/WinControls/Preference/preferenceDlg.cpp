@@ -3385,6 +3385,8 @@ intptr_t CALLBACK MiscSubDlg::run_dlgProc(UINT message, WPARAM wParam, LPARAM)
 			bCheck = (nppGUI._fileAutoDetection & cdGo2end) ? true : false;
 			::SendDlgItemMessage(_hSelf, IDC_CHECK_UPDATEGOTOEOF, BM_SETCHECK, bCheck ? BST_CHECKED : BST_UNCHECKED, 0);
 
+			::SendDlgItemMessage(_hSelf, IDC_CHECK_AUTORELOADMODIFIED, BM_SETCHECK, nppGUI._autoReloadModifiedFiles ? BST_CHECKED : BST_UNCHECKED, 0);
+
 			::SendDlgItemMessage(_hSelf, IDC_COMBO_SYSTRAY_ACTION_CHOICE, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"No action on"));
 			::SendDlgItemMessage(_hSelf, IDC_COMBO_SYSTRAY_ACTION_CHOICE, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"Minimize to"));
 			::SendDlgItemMessage(_hSelf, IDC_COMBO_SYSTRAY_ACTION_CHOICE, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"Close to"));
@@ -3523,6 +3525,10 @@ intptr_t CALLBACK MiscSubDlg::run_dlgProc(UINT message, WPARAM wParam, LPARAM)
 					nppGUI._fileAutoDetection = cd;
 				}
 				return TRUE;
+
+				case IDC_CHECK_AUTORELOADMODIFIED:
+					nppGUI._autoReloadModifiedFiles = isCheckedOrNot(static_cast<int>(wParam));
+					return TRUE;
 
 				case IDC_CHECK_DETECTENCODING:
 					nppGUI._detectEncoding = isCheckedOrNot(static_cast<int>(wParam));

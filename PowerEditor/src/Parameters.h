@@ -747,6 +747,11 @@ struct NppGUI final
 
 	int _fileAutoDetection = cdEnabled4CurrentFile;
 
+	// When enabled, a file that changed on disk is reloaded without the
+	// "Do you want to reload it?" prompt (issue #11866). If the buffer has
+	// unsaved changes it is left as-is (marked dirty) instead of prompting.
+	bool _autoReloadModifiedFiles = false;
+
 	bool _checkHistoryFiles = false;
 
 	RECT _appPos {0, 0, 1024, 700};

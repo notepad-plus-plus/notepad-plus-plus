@@ -82,6 +82,7 @@ SET(src_files
 			./WinControls/AnsiCharPanel/asciiListView.cpp
 			./WinControls/FileBrowser/fileBrowser.cpp
 			./WinControls/Grid/BabyGrid.cpp
+			./WinControls/Grid/BabyGridAccessible.cpp
 			./WinControls/Grid/BabyGridWrapper.cpp
 			./ScintillaComponent/Buffer.cpp
 			./uchardet/CharDistribution.cpp
@@ -228,6 +229,7 @@ SET(include_files
 			./WinControls/DocumentMap/documentSnapshot_rc.h
 			./WinControls/FindCharsInRange/findCharsInRange_rc.h
 			./WinControls/Grid/BabyGrid.h
+			./WinControls/Grid/BabyGridAccessible.h
 			./WinControls/Grid/BabyGridWrapper.h
 			./ScintillaComponent/Buffer.h
 			./uchardet/CharDistribution.h

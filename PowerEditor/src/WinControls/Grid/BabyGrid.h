@@ -100,6 +100,11 @@
 #define BGM_SETTITLETEXTCOLOR                  BABYGRID_USER + 53
 #define BGM_SETTITLECOLOR                      BABYGRID_USER + 54
 #define BGM_SETTITLEGRIDLINECOLOR              BABYGRID_USER + 55
+#define BGM_GETTITLEHEIGHT                     BABYGRID_USER + 56
+#define BGM_RAISEUIAEVENTS                     BABYGRID_USER + 57
+
+// size (in wchar_t) of the buffer receiving the cell text of BGM_GETCELLDATA
+#define BGCELLDATA_BUFFERLEN 1000
 
 struct BGCELL {
     int row = 0;

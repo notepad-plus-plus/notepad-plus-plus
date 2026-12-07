@@ -264,7 +264,7 @@ bool ShortcutMapper::isFilterValid(PluginCmdShortcut sc)
 
 	wstring shortcut_name = stringToLower(string2wstring(sc.getName(), CP_UTF8));
 	wstring shortcut_value = stringToLower(string2wstring(sc.toString(), CP_UTF8));
-	wstring module_name = stringToLower(string2wstring(sc.getModuleName(), CP_UTF8));
+	std::wstring module_name = stringToLower(sc.getModuleName());
 	
 	for (size_t i = 0; i < filterSize; ++i)
 	{
@@ -481,7 +481,7 @@ void ShortcutMapper::fillOutBabyGrid()
 					_babygrid.setText(cs_index, 1, string2wstring(cshortcuts[i].getName(), CP_UTF8).c_str());
 					if (cshortcuts[i].isEnabled()) //avoid empty strings for better performance
 						_babygrid.setText(cs_index, 2, string2wstring(cshortcuts[i].toString(), CP_UTF8).c_str());
-					_babygrid.setText(cs_index, 3, string2wstring(cshortcuts[i].getModuleName(), CP_UTF8).c_str());
+					_babygrid.setText(cs_index, 3, cshortcuts[i].getModuleName());
 	
 					if (isMarker)
 						isMarker = _babygrid.setMarker(false);

@@ -15,15 +15,30 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-#include <memory>
+#include "shortcut.h"
+
+#include <windows.h>
+
 #include <algorithm>
 #include <array>
-#include "shortcut.h"
+#include <cstdio>
+#include <map>
+#include <string>
+#include <vector>
+
+#include <Scintilla.h>
+
+#include "FindReplaceDlg_rc.h"
+#include "Notepad_plus_Window.h"
+#include "NppDarkMode.h"
 #include "Parameters.h"
 #include "ScintillaEditView.h"
-#include "resource.h"
-#include "Notepad_plus_Window.h"
+#include "Window.h"
 #include "keys.h"
+#include "localization.h"
+#include "menuCmdID.h"
+#include "resource.h"
+#include "shortcutRc.h"
 
 using namespace std;
 
@@ -225,7 +240,7 @@ KeyIDNAME namedKeyArray[] = {
 #define MAX_MAPSTR_CHARS 16
 map<UCHAR, char[MAX_MAPSTR_CHARS+1]> oemVirtualKeyMap;
 std::vector<UCHAR> oemVkUsedIDs;
-void mapOemVirtualKeys()
+static void mapOemVirtualKeys()
 {
 	const LANGID EN_US = 0x0409;
 	
@@ -870,7 +885,7 @@ void Accelerator::updateFullMenu()
 void Accelerator::updateMenuItemByCommand(const CommandShortcut& csc)
 {
 	int cmdID = csc.getID();
-	
+
 	// Ensure that the menu item checks set prior to this update remain in affect.
 	// Ensure that the menu item state is also maintained
 	UINT cmdFlags = GetMenuState(_hAccelMenu, cmdID, MF_BYCOMMAND );

@@ -4214,8 +4214,8 @@ void NppParameters::feedPluginCustomizedCmds(const NppXml::Element& element)
 		childNode;
 		childNode = NppXml::nextSiblingElement(childNode, "PluginCommand"))
 	{
-		const char *moduleName = NppXml::attribute(childNode, "moduleName");
-		if (!moduleName)
+		const std::wstring moduleName = NppXml::attributeW(childNode, "moduleName");
+		if (moduleName.empty())
 			continue;
 
 		const int internalID = NppXml::intAttribute(childNode, "internalID", -1);
@@ -4227,7 +4227,7 @@ void NppParameters::feedPluginCustomizedCmds(const NppXml::Element& element)
 		for (size_t i = 0; i < len; ++i)
 		{
 			PluginCmdShortcut& pscOrig = _pluginCommands[i];
-			if (!::_strnicmp(pscOrig.getModuleName(), moduleName, std::strlen(moduleName)) && pscOrig.getInternalID() == internalID)
+			if ((::_wcsnicmp(pscOrig.getModuleName(), moduleName.c_str(), moduleName.length()) == 0) && pscOrig.getInternalID() == internalID)
 			{
 				//Found matching command
 				getShortcuts(childNode, _pluginCommands[i]);

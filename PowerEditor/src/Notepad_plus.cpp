@@ -6655,32 +6655,40 @@ void Notepad_plus::getCurrentOpenedFiles(Session & session, bool includeUntitled
 	_invisibleEditView.execute(SCI_SETDOCPOINTER, 0, oldDoc);
 }
 
-//ONLY CALL IN CASE OF EMERGENCY: EXCEPTION
-//This function is destructive
-bool Notepad_plus::emergency(const wstring& emergencySavedDir)
+// ONLY CALL IN CASE OF EMERGENCY: EXCEPTION
+// This function is destructive
+bool Notepad_plus::emergency(const wchar_t* emergencySavedDir)
 {
-    ::CreateDirectory(emergencySavedDir.c_str(), NULL);
-	return dumpFiles(emergencySavedDir.c_str(), L"File");
+	::SetLastError(NO_ERROR);
+	if (::CreateDirectoryW(emergencySavedDir, NULL) || (::GetLastError() == ERROR_ALREADY_EXISTS))
+		return dumpFiles(emergencySavedDir, L"File");
+	else
+		return false;
 }
 
-bool Notepad_plus::dumpFiles(const wchar_t * outdir, const wchar_t * fileprefix)
+bool Notepad_plus::dumpFiles(const wchar_t* outdir, const wchar_t* fileprefix)
 {
-	//start dumping unsaved files to recovery directory
+	// start dumping unsaved files to recovery directory
 	bool somethingsaved = false;
 	bool somedirty = false;
-	wchar_t savePath[MAX_PATH] = { '\0' };
+	wchar_t savePath[MAX_PATH + 32]{};
 
-	//rescue primary
+	// rescue primary
 	for (size_t i = 0; i < MainFileManager.getNbBuffers(); ++i)
 	{
-		Buffer * docbuf = MainFileManager.getBufferByIndex(i);
-		if (!docbuf->isDirty())	//skip saved documents
+		Buffer* docbuf = MainFileManager.getBufferByIndex(i);
+		if (!docbuf->isDirty()) // skip saved documents
 			continue;
 		else
 			somedirty = true;
 
-		const wchar_t * unitext = (docbuf->getUnicodeMode() != uni8Bit)?L"_utf8":L"";
-		wsprintf(savePath, L"%s\\%s%03d%s.dump", outdir, fileprefix, static_cast<int>(i), unitext);
+		ULARGE_INTEGER minBytesRequested;
+		minBytesRequested.QuadPart = docbuf->docLength();
+		if (!isEnoughFreeDiskSpace(outdir, minBytesRequested, false))
+			break; // cannot proceed, not enough free space on the outdir disk!
+
+		const wchar_t* unitext = (docbuf->getUnicodeMode() != uni8Bit) ? L"_utf8" : L"";
+		wsprintfW(savePath, L"%s\\%s%04d%s.dump", outdir, fileprefix, static_cast<int>(i), unitext);
 
 		SavingStatus res = MainFileManager.saveBuffer(docbuf->getID(), savePath);
 

@@ -7368,21 +7368,24 @@ int Notepad_plus::getLangFromMenuName(const wchar_t * langName)
 	int	id	= 0;
 	wchar_t menuLangName[menuItemStrLenMax];
 
-	for ( int i = IDM_LANG_C; i <= IDM_LANG_USER; ++i )
-		if ( ::GetMenuString( _mainMenuHandle, i, menuLangName, menuItemStrLenMax, MF_BYCOMMAND ) )
-			if ( !lstrcmp( langName, menuLangName ) )
+	// Issue #18755: UserDefinedLanguage name-match should take priority over a built-in language (like UDL-extension gets priority over builtin-extension)
+	//	(that way, a user can have a UDL named,for example, `PowerShell`, and when a file is loaded from the session, it will pick the UDL, not the built-in)
+	//	Thus, the UDL loop should be before builtin language loop.
+	for (int i = IDM_LANG_USER + 1; i <= IDM_LANG_USER_LIMIT; ++i)
+		if (::GetMenuString(_mainMenuHandle, i, menuLangName, menuItemStrLenMax, MF_BYCOMMAND))
+			if (!lstrcmp(langName, menuLangName))
 			{
-				id	= i;
+				id = i;
 				break;
 			}
 
 	if ( id == 0 )
 	{
-		for ( int i = IDM_LANG_USER + 1; i <= IDM_LANG_USER_LIMIT; ++i )
-			if ( ::GetMenuString( _mainMenuHandle, i, menuLangName, menuItemStrLenMax, MF_BYCOMMAND ) )
-				if ( !lstrcmp( langName, menuLangName ) )
+		for (int i = IDM_LANG_C; i <= IDM_LANG_USER; ++i)
+			if (::GetMenuString(_mainMenuHandle, i, menuLangName, menuItemStrLenMax, MF_BYCOMMAND))
+				if (!lstrcmp(langName, menuLangName))
 				{
-					id	= i;
+					id = i;
 					break;
 				}
 	}

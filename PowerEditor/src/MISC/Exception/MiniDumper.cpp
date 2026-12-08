@@ -18,84 +18,110 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+#include <windows.h>
+#include <dbghelp.h>
 #include <shlwapi.h>
 #include "MiniDumper.h"
 
-LPCTSTR msgTitle = L"Notepad++ crash analysis";
+typedef BOOL(WINAPI* MINIDUMPWRITEDUMP)(HANDLE hProcess, DWORD dwPid, HANDLE hFile, MINIDUMP_TYPE DumpType,
+	const PMINIDUMP_EXCEPTION_INFORMATION ExceptionParam,
+	const PMINIDUMP_USER_STREAM_INFORMATION UserStreamParam,
+	const PMINIDUMP_CALLBACK_INFORMATION CallbackParam
+	);
+
+static const wchar_t msgTitle[] = L"Notepad++ crash analysis";
+static const wchar_t nppDumpName[] = L"NppDump";
+static const wchar_t nppDumpDateId[] = L"_yyyymmdd_hhmmss";
+static const wchar_t nppDumpExt[] = L".dmp";
+static constexpr size_t nppDumpPathEndingLen = _countof(nppDumpName) - 1 + _countof(nppDumpDateId) - 1 + _countof(nppDumpExt) - 1;
+
+
+// important note:
+// - as this is used at the crash-time, just stick to base WINAPI calls if possible
+// - also try to minimize bigger memory allocations (important for low memory condition crashes or heap/stack damages)
+
 
 MiniDumper::MiniDumper()
 {
+	// to avoid memory (re)allocations at the crash-time
+	_dumppath.resize(MAX_PATH + 1 + nppDumpPathEndingLen);
+	_msg.resize(_dumppath.size() + 128);
 }
 
-bool MiniDumper::writeDump(EXCEPTION_POINTERS * pExceptionInfo)
+bool MiniDumper::writeDump(EXCEPTION_POINTERS* pExceptionInfo, SYSTEMTIME stExc)
 {
-	wchar_t szScratch[MAX_PATH];
-	LPCTSTR szResult = NULL;
 	bool retval = false;
 
-	HMODULE hDll = ::LoadLibraryEx(L"DBGHELP.DLL", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);	//that won't work on older windows version than XP, #care :)
-
-	if (hDll)
+	HMODULE hDll = ::LoadLibraryEx(L"DBGHELP.DLL", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
+	if (!hDll)
 	{
-		MINIDUMPWRITEDUMP pDump = (MINIDUMPWRITEDUMP)::GetProcAddress( hDll, "MiniDumpWriteDump" );
-		if (pDump)
-		{
-			wchar_t szDumpPath[MAX_PATH];
-			::GetModuleFileName(NULL, szDumpPath, MAX_PATH);
-			::PathRemoveFileSpec(szDumpPath);
-			wcscat_s(szDumpPath, L"\\NppDump.dmp");
-
-			// ask the user if they want to save a dump file
-			int msgret = ::MessageBox(NULL, L"Do you want to save a dump file?\r\nDoing so can aid in developing Notepad++.", msgTitle, MB_YESNO);
-			if (msgret == IDYES)
-			{
-				// create the file
-				HANDLE hFile = ::CreateFile( szDumpPath, GENERIC_WRITE, FILE_SHARE_WRITE, NULL, CREATE_ALWAYS,
-											FILE_ATTRIBUTE_NORMAL, NULL );
-
-				if (hFile!=INVALID_HANDLE_VALUE)
-				{
-					_MINIDUMP_EXCEPTION_INFORMATION ExInfo{};
-
-					ExInfo.ThreadId = ::GetCurrentThreadId();
-					ExInfo.ExceptionPointers = pExceptionInfo;
-					ExInfo.ClientPointers = FALSE;
-
-					// write the dump
-					BOOL bOK = pDump( GetCurrentProcess(), GetCurrentProcessId(), hFile, MiniDumpNormal, &ExInfo, NULL, NULL );
-					if (bOK)
-					{
-						wsprintf( szScratch, L"Saved dump file to '%s'", szDumpPath );
-						szResult = szScratch;
-						retval = true;
-					}
-					else
-					{
-						wsprintf( szScratch, L"Failed to save dump file to '%s' (error %d)", szDumpPath, GetLastError() );
-						szResult = szScratch;
-					}
-					::CloseHandle(hFile);
-				}
-				else
-				{
-					wsprintf( szScratch, L"Failed to create dump file '%s' (error %d)", szDumpPath, GetLastError() );
-					szResult = szScratch;
-				}
-			}
-		}
-		else
-		{
-			szResult = L"The debugging DLL is outdated,\r\nfind a recent copy of dbghelp.dll and install it.";
-		}
-		::FreeLibrary(hDll);
+		_msg = L"Unable to load the debugging DLL,\r\nfind a recent copy of dbghelp.dll and install it.";
 	}
 	else
 	{
-		szResult = L"Unable to load the debugging DLL,\r\nfind a recent copy of dbghelp.dll and install it.";
+		MINIDUMPWRITEDUMP pfnDump = reinterpret_cast<MINIDUMPWRITEDUMP>(::GetProcAddress(hDll, "MiniDumpWriteDump"));
+		if (!pfnDump)
+		{
+			_msg = L"The debugging DLL seems to be outdated,\r\nfind a recent copy of dbghelp.dll and install it.";
+		}
+		else
+		{
+			int msgret = ::MessageBoxW(NULL, L"Do you want to save a minidump file?\r\n(doing so can aid in developing Notepad++)",
+				msgTitle, MB_YESNO | MB_ICONQUESTION);
+			if (msgret == IDYES)
+			{
+				const DWORD dwTempPathLen = ::GetTempPathW(MAX_PATH + 1, _dumppath.data()); // always normalized with backslash at the end
+				if (dwTempPathLen == 0) // GetTempPath never returns more than MAX_PATH+1
+				{
+					_msg = L"Failed to get TEMP location for the dump file output! (error " + std::to_wstring(::GetLastError()) + L")";
+				}
+				else
+				{
+					int nWCharsWritten = wsprintfW(_dumppath.data() + dwTempPathLen, L"%s_%04u%02u%02u_%02u%02u%02u%s",
+						nppDumpName,
+						stExc.wYear, stExc.wMonth, stExc.wDay, stExc.wHour, stExc.wMinute, stExc.wSecond,
+						nppDumpExt);
+
+					if (nWCharsWritten == nppDumpPathEndingLen)
+						_dumppath.resize(dwTempPathLen + nWCharsWritten);
+					else
+						_dumppath.resize(dwTempPathLen);
+
+					HANDLE hFile = ::CreateFileW(_dumppath.c_str(), GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE,
+						NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+					if (hFile == INVALID_HANDLE_VALUE)
+					{
+						_msg = L"Failed to create dump file (error " + std::to_wstring(::GetLastError()) + L"):\r\n'" + _dumppath + L"'";
+					}
+					else
+					{
+						_MINIDUMP_EXCEPTION_INFORMATION ExInfo{};
+						ExInfo.ThreadId = ::GetCurrentThreadId();
+						ExInfo.ExceptionPointers = pExceptionInfo;
+						ExInfo.ClientPointers = FALSE;
+
+						// write the dump
+						if (pfnDump(::GetCurrentProcess(), ::GetCurrentProcessId(), hFile, MiniDumpNormal, &ExInfo, NULL, NULL))
+						{
+							_msg = L"Successfully saved the dump to file:\r\n'" + _dumppath + L"'";
+							retval = true;
+						}
+						else
+						{
+							_msg = L"Failed to write dump into file (error " + std::to_wstring(::GetLastError()) + L"):\r\n'" + _dumppath + L"'";
+						}
+
+						::CloseHandle(hFile);
+					}
+				}
+			}
+		}
+
+		::FreeLibrary(hDll);
 	}
 
-	if (szResult)
-		::MessageBox(NULL, szResult, msgTitle, MB_OK);
+	if (lstrlenW(_msg.c_str()) > 0) // do not use _msg.empty() here
+		::MessageBoxW(NULL, _msg.c_str(), msgTitle, retval ? (MB_OK | MB_ICONINFORMATION) : (MB_OK | MB_ICONWARNING));
 
 	return retval;
 }

@@ -40,7 +40,7 @@ public:
 		return _notepad_plus_plus_core.getAccTable();
 	}
 
-	bool emergency(const std::wstring& emergencySavedDir) {
+	bool emergency(const wchar_t* emergencySavedDir) {
 		return _notepad_plus_plus_core.emergency(emergencySavedDir);
 	}
 

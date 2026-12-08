@@ -275,7 +275,7 @@ public:
 		return _accelerator.getAccTable();
 	}
 
-	bool emergency(const std::wstring& emergencySavedDir);
+	bool emergency(const wchar_t* emergencySavedDir);
 
 	Buffer* getCurrentBuffer() {
 		return _pEditView->getCurrentBuffer();

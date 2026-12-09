@@ -4554,13 +4554,13 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 			if (!lParam && lParam > (SAVESETTINGS_PREFERENCES | SAVESETTINGS_UDL))
 				return FALSE;
 
-			if (lParam & SAVESETTINGS_PREFERENCES) // Preferences saving
+			if ((lParam & SAVESETTINGS_PREFERENCES) != 0) // Preferences saving
 			{
 				saveGUIParams();
 				nppParam.saveConfig_xml();
 			}
 
-			if (lParam & SAVESETTINGS_UDL) // UDL saving
+			if ((lParam & SAVESETTINGS_UDL) != 0) // UDL saving
 			{
 				saveUserDefineLangs();
 			}

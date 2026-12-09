@@ -476,7 +476,7 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 		{
 			checkMenuItem(IDM_LANG_USER_DLG, false);
 			_toolBar.setCheck(IDM_LANG_USER_DLG, false);
-			::SendMessage(hwnd, NPPM_INTERNAL_SAVESETTINGS, 0, SAVESETTINGS_UDL);
+			::SendMessage(hwnd, NPPM_INTERNAL_SAVESETTINGS, SAVESETTINGS_UDL, 0);
 			return TRUE;
 		}
 
@@ -4551,7 +4551,7 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 
 		case NPPM_INTERNAL_SAVESETTINGS:
 		{
-			if (lParam > (SAVESETTINGS_PREFERENCES | SAVESETTINGS_UDL))
+			if (!lParam && lParam > (SAVESETTINGS_PREFERENCES | SAVESETTINGS_UDL))
 				return FALSE;
 
 			if (lParam & SAVESETTINGS_PREFERENCES) // Preferences saving

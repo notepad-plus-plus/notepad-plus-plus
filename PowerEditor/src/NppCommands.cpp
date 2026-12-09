@@ -2056,6 +2056,11 @@ void Notepad_plus::command(int id)
 			}
 			checkMenuItem(IDM_LANG_USER_DLG, !isUDDlgVisible);
 			_toolBar.setCheck(IDM_LANG_USER_DLG, !isUDDlgVisible);
+
+			if (!udd->isVisible())
+			{
+				::SendMessage(_pPublicInterface->getHSelf(), NPPM_INTERNAL_SAVESETTINGS, SAVESETTINGS_UDL, 0);
+			}
         }
 		break;
 

@@ -764,6 +764,9 @@
 	#define NPPM_INTERNAL_INVISIBLECHARSINFINDWHAT      (NOTEPADPLUS_USER_INTERNAL + 112)
 	#define NPPM_INTERNAL_DISABLESELECTEDTEXTDRAGDROP   (NOTEPADPLUS_USER_INTERNAL + 113)
 	#define NPPM_INTERNAL_INCSEARCHBARPOSITION          (NOTEPADPLUS_USER_INTERNAL + 114)
+	#define NPPM_INTERNAL_SAVESETTINGS                  (NOTEPADPLUS_USER_INTERNAL + 115) // This message is used to save settings, and the lParam is used to specify which settings to save. The wParam is not used.
+		#define SAVESETTINGS_PREFERENCES                1
+		#define SAVESETTINGS_UDL                        2
 
 
 // See Notepad_plus_msgs.h

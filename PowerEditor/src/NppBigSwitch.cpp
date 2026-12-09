@@ -476,6 +476,7 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 		{
 			checkMenuItem(IDM_LANG_USER_DLG, false);
 			_toolBar.setCheck(IDM_LANG_USER_DLG, false);
+			::SendMessage(hwnd, NPPM_INTERNAL_SAVESETTINGS, 0, SAVESETTINGS_UDL);
 			return TRUE;
 		}
 
@@ -4545,6 +4546,25 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 			}
 			_invisibleEditView.execute(SCI_SETDOCPOINTER, 0, oldDoc);
 			_invisibleEditView.setCurrentBuffer(oldBuf);
+			return TRUE;
+		}
+
+		case NPPM_INTERNAL_SAVESETTINGS:
+		{
+			if (lParam > (SAVESETTINGS_PREFERENCES | SAVESETTINGS_UDL))
+				return FALSE;
+
+			if (lParam & SAVESETTINGS_PREFERENCES) // Preferences saving
+			{
+				saveGUIParams();
+				nppParam.saveConfig_xml();
+			}
+
+			if (lParam & SAVESETTINGS_UDL) // UDL saving
+			{
+				saveUserDefineLangs();
+			}
+
 			return TRUE;
 		}
 

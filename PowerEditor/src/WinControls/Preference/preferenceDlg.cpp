@@ -536,6 +536,7 @@ intptr_t CALLBACK PreferenceDlg::run_dlgProc(UINT message, WPARAM wParam, LPARAM
 					case IDC_BUTTON_CLOSE :
 					case IDCANCEL :
 						display(false);
+						::SendMessage(_hParent, NPPM_INTERNAL_SAVESETTINGS, 0, SAVESETTINGS_PREFERENCES);
 						return TRUE;
 						
 					default :

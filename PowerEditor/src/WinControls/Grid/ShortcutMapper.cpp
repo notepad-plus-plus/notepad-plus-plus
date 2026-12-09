@@ -238,15 +238,15 @@ bool ShortcutMapper::isFilterValid(Shortcut sc)
 	if (filterSize == 0)
 		return true;
 
-	wstring shortcut_name = stringToLower(string2wstring(sc.getName(), CP_UTF8));
-	wstring shortcut_value = stringToLower(string2wstring(sc.toString(), CP_UTF8));
+	std::wstring shortcut_name = stringToLower(string2wstring(sc.getName(), CP_UTF8));
+	std::wstring shortcut_value = stringToLower(sc.toString());
 
 	for (size_t i = 0; i < filterSize; ++i)
 	{
-		wstring filterWord = _shortcutFilter.at(i);
+		std::wstring filterWord = _shortcutFilter.at(i);
 		// every word must be matched by keycombo or name
-		if (shortcut_name.find(filterWord) == std::string::npos &&
-			shortcut_value.find(filterWord) == std::string::npos)
+		if (shortcut_name.find(filterWord) == std::wstring::npos &&
+			shortcut_value.find(filterWord) == std::wstring::npos)
 			return false;
 	}
 	return true;
@@ -262,17 +262,17 @@ bool ShortcutMapper::isFilterValid(PluginCmdShortcut sc)
 	if (filterSize == 0)
 		return true;
 
-	wstring shortcut_name = stringToLower(string2wstring(sc.getName(), CP_UTF8));
-	wstring shortcut_value = stringToLower(string2wstring(sc.toString(), CP_UTF8));
+	std::wstring shortcut_name = stringToLower(string2wstring(sc.getName(), CP_UTF8));
+	std::wstring shortcut_value = stringToLower(sc.toString());
 	std::wstring module_name = stringToLower(sc.getModuleName());
 	
 	for (size_t i = 0; i < filterSize; ++i)
 	{
-		wstring filterWord = _shortcutFilter.at(i);
+		std::wstring filterWord = _shortcutFilter.at(i);
 		// every word must be matched by keycombo or name or plugin name
-		if (shortcut_name.find(filterWord) == std::string::npos &&
-			shortcut_value.find(filterWord) == std::string::npos &&
-			module_name.find(filterWord) == std::string::npos)
+		if (shortcut_name.find(filterWord) == std::wstring::npos &&
+			shortcut_value.find(filterWord) == std::wstring::npos &&
+			module_name.find(filterWord) == std::wstring::npos)
 			return false;
 	}
 	return true;
@@ -288,15 +288,15 @@ bool ShortcutMapper::isFilterValid(ScintillaKeyMap sc)
 	if (filterSize == 0)
 		return true;
 
-	wstring shortcut_name = stringToLower(string2wstring(sc.getName(), CP_UTF8));
-	wstring shortcut_value = stringToLower(string2wstring(sc.toString(), CP_UTF8));
+	std::wstring shortcut_name = stringToLower(string2wstring(sc.getName(), CP_UTF8));
+	std::wstring shortcut_value = stringToLower(sc.toString());
 
 	for (size_t i = 0; i < filterSize; ++i)
 	{
-		wstring filterWord = _shortcutFilter.at(i);
+		std::wstring filterWord = _shortcutFilter.at(i);
 		// every word must be matched by keycombo or name
-		if (shortcut_name.find(filterWord) == std::string::npos &&
-			shortcut_value.find(filterWord) == std::string::npos)
+		if (shortcut_name.find(filterWord) == std::wstring::npos &&
+			shortcut_value.find(filterWord) == std::wstring::npos)
 			return false;
 	}
 	return true;
@@ -391,7 +391,7 @@ void ShortcutMapper::fillOutBabyGrid()
 
 					_babygrid.setText(cs_index, 1, string2wstring(cshortcuts[i].getName(), CP_UTF8).c_str());
 					if (cshortcuts[i].isEnabled()) //avoid empty strings for better performance
-						_babygrid.setText(cs_index, 2, string2wstring(cshortcuts[i].toString(), CP_UTF8).c_str());
+						_babygrid.setText(cs_index, 2, cshortcuts[i].toString().c_str());
 
 					_babygrid.setText(cs_index, 3, cshortcuts[i].getCategory());
 
@@ -421,7 +421,7 @@ void ShortcutMapper::fillOutBabyGrid()
 
 					_babygrid.setText(cs_index, 1, string2wstring(cshortcuts[i].getName(), CP_UTF8).c_str());
 					if (cshortcuts[i].isEnabled()) //avoid empty strings for better performance
-						_babygrid.setText(cs_index, 2, string2wstring(cshortcuts[i].toString(), CP_UTF8).c_str());
+						_babygrid.setText(cs_index, 2, cshortcuts[i].toString().c_str());
 	
 					if (isMarker)
 						isMarker = _babygrid.setMarker(false);
@@ -450,7 +450,7 @@ void ShortcutMapper::fillOutBabyGrid()
 
 					_babygrid.setText(cs_index, 1, string2wstring(cshortcuts[i].getName(), CP_UTF8).c_str());
 					if (cshortcuts[i].isEnabled()) //avoid empty strings for better performance
-						_babygrid.setText(cs_index, 2, string2wstring(cshortcuts[i].toString(), CP_UTF8).c_str());
+						_babygrid.setText(cs_index, 2, cshortcuts[i].toString().c_str());
 	
 					if (isMarker)
 						isMarker = _babygrid.setMarker(false);
@@ -480,7 +480,7 @@ void ShortcutMapper::fillOutBabyGrid()
 
 					_babygrid.setText(cs_index, 1, string2wstring(cshortcuts[i].getName(), CP_UTF8).c_str());
 					if (cshortcuts[i].isEnabled()) //avoid empty strings for better performance
-						_babygrid.setText(cs_index, 2, string2wstring(cshortcuts[i].toString(), CP_UTF8).c_str());
+						_babygrid.setText(cs_index, 2, cshortcuts[i].toString().c_str());
 					_babygrid.setText(cs_index, 3, cshortcuts[i].getModuleName());
 	
 					if (isMarker)
@@ -520,7 +520,7 @@ void ShortcutMapper::fillOutBabyGrid()
 
 					_babygrid.setText(cs_index, 1, string2wstring(cshortcuts[i].getName(), CP_UTF8).c_str());
 					if (cshortcuts[i].isEnabled()) //avoid empty strings for better performance
-						_babygrid.setText(cs_index, 2, string2wstring(cshortcuts[i].toString(), CP_UTF8).c_str());
+						_babygrid.setText(cs_index, 2, cshortcuts[i].toString().c_str());
 	
 					if (isMarker)
 						isMarker = _babygrid.setMarker(false);
@@ -1459,7 +1459,7 @@ bool ShortcutMapper::findKeyConflicts(__inout_opt wstring * const keyConflictLoc
 							*keyConflictLocation += L"   ";
 							*keyConflictLocation += string2wstring(vShortcuts[itemIndex].getName(), CP_UTF8);
 							*keyConflictLocation += L"  ( ";
-							*keyConflictLocation += string2wstring(vShortcuts[itemIndex].toString(), CP_UTF8);
+							*keyConflictLocation += vShortcuts[itemIndex].toString();
 							*keyConflictLocation += L" )";
 						}
 					}
@@ -1493,7 +1493,7 @@ bool ShortcutMapper::findKeyConflicts(__inout_opt wstring * const keyConflictLoc
 							*keyConflictLocation += L"   ";
 							*keyConflictLocation += string2wstring(vShortcuts[itemIndex].getName(), CP_UTF8);
 							*keyConflictLocation += L"  ( ";
-							*keyConflictLocation += string2wstring(vShortcuts[itemIndex].toString(), CP_UTF8);
+							*keyConflictLocation += vShortcuts[itemIndex].toString();
 							*keyConflictLocation += L" )";
 						}
 					}
@@ -1527,7 +1527,7 @@ bool ShortcutMapper::findKeyConflicts(__inout_opt wstring * const keyConflictLoc
 							*keyConflictLocation += L"   ";
 							*keyConflictLocation += string2wstring(vShortcuts[itemIndex].getName(), CP_UTF8);
 							*keyConflictLocation += L"  ( ";
-							*keyConflictLocation += string2wstring(vShortcuts[itemIndex].toString(), CP_UTF8);
+							*keyConflictLocation += vShortcuts[itemIndex].toString();
 							*keyConflictLocation += L" )";
 						}
 					}
@@ -1561,7 +1561,7 @@ bool ShortcutMapper::findKeyConflicts(__inout_opt wstring * const keyConflictLoc
 							*keyConflictLocation += L"   ";
 							*keyConflictLocation += string2wstring(vShortcuts[itemIndex].getName(), CP_UTF8);
 							*keyConflictLocation += L"  ( ";
-							*keyConflictLocation += string2wstring(vShortcuts[itemIndex].toString(), CP_UTF8);
+							*keyConflictLocation += vShortcuts[itemIndex].toString();
 							*keyConflictLocation += L" )";
 						}
 					}
@@ -1601,7 +1601,7 @@ bool ShortcutMapper::findKeyConflicts(__inout_opt wstring * const keyConflictLoc
 									*keyConflictLocation += L"   ";
 								*keyConflictLocation += string2wstring(vShortcuts[itemIndex].getName(), CP_UTF8);
 								*keyConflictLocation += L"  ( ";
-								*keyConflictLocation += string2wstring(vShortcuts[itemIndex].toString(sciIndex), CP_UTF8);
+								*keyConflictLocation += vShortcuts[itemIndex].toString(sciIndex);
 								*keyConflictLocation += L" )";
 							}
 						}

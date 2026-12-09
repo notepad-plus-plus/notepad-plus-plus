@@ -146,12 +146,12 @@ public:
 		return (_keyCombo._key != 0);
 	}
 
-	virtual std::string toString() const;					//the hotkey part
-	std::string toMenuItemString() const {					//std::wstring suitable for menu
-		std::string str = _menuName;
+	virtual std::wstring toString() const; // the hotkey part
+	std::wstring toMenuItemString() const { // std::wstring suitable for menu
+		std::wstring str = string2wstring(_menuName);
 		if (isEnabled())
 		{
-			str += "\t";
+			str += L"\t";
 			str += toString();
 		}
 		return str;
@@ -240,8 +240,8 @@ public:
 	bool isEnabled() const override;
 	size_t getSize() const;
 
-	std::string toString() const override;
-	std::string toString(size_t index) const;
+	std::wstring toString() const override;
+	std::wstring toString(size_t index) const;
 
 	int doDialog() override {
 		return static_cast<int>(StaticDialog::myCreateDialogBoxIndirectParam(IDD_SHORTCUTSCINT_DLG, false));
@@ -390,7 +390,7 @@ private:
 	ACCEL *_pAccelArray = nullptr;
 	int _nbAccelItems = 0;
 
-	void updateMenuItemByCommand(const CommandShortcut& csc);
+	void updateMenuItemByCommand(const CommandShortcut& csc) const;
 };
 
 class ScintillaAccelerator {	//Handles accelerator keys for scintilla
@@ -404,5 +404,5 @@ private:
 	HWND _hMenuParent = nullptr;
 	std::vector<HWND> _vScintillas;
 
-	void updateMenuItemByID(const ScintillaKeyMap& skm, int id);
+	void updateMenuItemByID(const ScintillaKeyMap& skm, int id) const;
 };

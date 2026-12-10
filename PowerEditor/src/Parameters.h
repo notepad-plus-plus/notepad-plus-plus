@@ -1378,7 +1378,7 @@ public:
 	void push_back(const MenuItemUnit& m) {
 		_menuItems.push_back(m);
 	}
-	void emplace_back(unsigned long cmdID, const std::wstring& itemName, const std::wstring& parentFolderName) {
+	void emplace_back(unsigned long cmdID, const std::wstring& itemName, const std::wstring& parentFolderName = L"") {
 		_menuItems.emplace_back(cmdID, itemName, parentFolderName);
 	}
 
@@ -2055,7 +2055,7 @@ private:
 	void feedScintKeys(const NppXml::Element& element);
 
 	static void getActions(const NppXml::Element& element, Macro& macro);
-	static bool getShortcuts(const NppXml::Element& element, Shortcut& sc, std::string* folderName = nullptr);
+	static bool getShortcuts(const NppXml::Element& element, Shortcut& sc, std::wstring* folderName = nullptr);
 	static bool getInternalCommandShortcuts(const NppXml::Element& element, CommandShortcut& cs, std::string* folderName = nullptr);
 
 	static void writeStyle2Element(const Style& style2Write, Style& style2Sync, NppXml::Element& element);

@@ -5945,7 +5945,7 @@ bool Notepad_plus::addCurrentMacro()
 	NppParameters& nppParams = NppParameters::getInstance();
 	vector<MacroShortcut> & theMacros = nppParams.getMacroList();
 
-	int nbMacro = static_cast<int32_t>(theMacros.size());
+	const int nbMacro = static_cast<int>(theMacros.size());
 	
 	DynamicMenu& macroMenu = nppParams.getMacroMenuItems();
 	int nbTopLevelItem = macroMenu.getTopLevelItemNumber();
@@ -5972,7 +5972,7 @@ bool Notepad_plus::addCurrentMacro()
 			::InsertMenu(hMacroMenu, posBase + nbTopLevelItem + 2, MF_BYCOMMAND, IDM_SETTING_SHORTCUT_MAPPER_MACRO, nativeLangShortcutMapperMacro.c_str());
 		}
 		theMacros.push_back(ms);
-		macroMenu.push_back(MenuItemUnit(cmdID, string2wstring(ms.getName(), CP_UTF8)));
+		macroMenu.emplace_back(cmdID, ms.getName());
 		::InsertMenu(hMacroMenu, static_cast<UINT>(posBase + nbTopLevelItem), MF_BYPOSITION, cmdID, ms.toMenuItemString().c_str());
 		_accelerator.updateShortcuts();
 		nppParams.setShortcutDirty();
@@ -9279,7 +9279,7 @@ void Notepad_plus::updateCommandShortcuts()
 				shortcutName = menuName;
 		}
 
-		csc.setName(wstring2string(menuName, CP_UTF8).c_str(), wstring2string(shortcutName, CP_UTF8).c_str());
+		csc.setName(menuName.c_str(), shortcutName.c_str());
 
 		csc.setCategoryFromMenu(_mainMenuHandle);
 	}

@@ -596,14 +596,14 @@ void PluginsManager::addInMenuFromPMIndex(int i)
 		if (_pluginInfos[i]->_funcItems[j]._pShKey)
 		{
 			ShortcutKey & sKey = *(_pluginInfos[i]->_funcItems[j]._pShKey);
-			PluginCmdShortcut pcs(Shortcut(wstring2string(itemName).c_str(), sKey._isCtrl, sKey._isAlt, sKey._isShift, sKey._key), cmdID, _pluginInfos[i]->_moduleName, j);
+			PluginCmdShortcut pcs(Shortcut(itemName.c_str(), sKey._isCtrl, sKey._isAlt, sKey._isShift, sKey._key), cmdID, _pluginInfos[i]->_moduleName, j);
 			pluginCmdSCList.push_back(pcs);
 			itemName += L"\t";
 			itemName += pcs.toString();
 		}
 		else
 		{	//no ShortcutKey is provided, add an disabled shortcut (so it can still be mapped, Paramaters class can still index any changes and the toolbar won't funk out
-			Shortcut sc(wstring2string(itemName).c_str(), false, false, false, 0x00);
+			Shortcut sc(itemName.c_str(), false, false, false, 0x00);
 			PluginCmdShortcut pcs(sc, cmdID, _pluginInfos[i]->_moduleName, j); // VK_NULL and everything disabled, the menu name is left alone
 			pluginCmdSCList.push_back(pcs);
 		}

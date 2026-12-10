@@ -2059,7 +2059,7 @@ void Notepad_plus::command(int id)
 
 			if (!udd->isVisible())
 			{
-				::SendMessage(_pPublicInterface->getHSelf(), NPPM_INTERNAL_SAVESETTINGS, 0, SAVESETTINGS_UDL);
+				::SendMessage(_pPublicInterface->getHSelf(), NPPM_INTERNAL_SAVESETTINGS, SAVESETTINGS_UDL, 0);
 			}
         }
 		break;

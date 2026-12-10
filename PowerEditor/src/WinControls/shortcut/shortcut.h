@@ -19,12 +19,12 @@
 
 #include <windows.h>
 
+#include <cwchar>
 #include <string>
 #include <vector>
 
 #include <Scintilla.h>
 
-#include "Common.h"
 #include "StaticDialog.h"
 #include "shortcutRc.h"
 
@@ -74,19 +74,19 @@ struct KeyCombo {
 class Shortcut : public StaticDialog {
 public:
 	Shortcut(): _canModifyName(false) {
-		setName("");
+		setName(L"");
 		_keyCombo._isCtrl = false;
 		_keyCombo._isAlt = false;
 		_keyCombo._isShift = false;
 		_keyCombo._key = 0;
 	}
 
-	Shortcut(const char* name, bool isCtrl, bool isAlt, bool isShift, UCHAR key) : _canModifyName(false) {
+	Shortcut(const wchar_t* name, bool isCtrl, bool isAlt, bool isShift, UCHAR key) : _canModifyName(false) {
 		_name[0] = '\0';
 		if (name) {
 			setName(name);
 		} else {
-			setName("");
+			setName(L"");
 		}
 		_keyCombo._isCtrl = isCtrl;
 		_keyCombo._isAlt = isAlt;
@@ -115,7 +115,7 @@ public:
 		return *this;
 	}
 	friend inline bool operator==(const Shortcut & a, const Shortcut & b) {
-		return ((strcmp(a.getMenuName(), b.getMenuName()) == 0) && 
+		return ((std::wcscmp(a.getMenuName(), b.getMenuName()) == 0) &&
 			(a._keyCombo._isCtrl == b._keyCombo._isCtrl) && 
 			(a._keyCombo._isAlt == b._keyCombo._isAlt) && 
 			(a._keyCombo._isShift == b._keyCombo._isShift) && 
@@ -148,7 +148,7 @@ public:
 
 	virtual std::wstring toString() const; // the hotkey part
 	std::wstring toMenuItemString() const { // std::wstring suitable for menu
-		std::wstring str = string2wstring(_menuName);
+		std::wstring str = _menuName;
 		if (isEnabled())
 		{
 			str += L"\t";
@@ -160,15 +160,15 @@ public:
 		return _keyCombo;
 	}
 
-	const char* getName() const {
+	const wchar_t* getName() const {
 		return _name;
 	}
 
-	const char* getMenuName() const {
+	const wchar_t* getMenuName() const {
 		return _menuName;
 	}
 
-	void setName(const char* menuName, const char* shortcutName = NULL);
+	void setName(const wchar_t* menuName, const wchar_t* shortcutName = nullptr);
 
 	void clear(){
 		_keyCombo._isCtrl = false;
@@ -182,19 +182,19 @@ protected :
 	KeyCombo _keyCombo;
 	intptr_t CALLBACK run_dlgProc(UINT Message, WPARAM wParam, LPARAM lParam) override;
 	bool _canModifyName = false;
-	char _name[menuItemStrLenMax] {};		//normal name is plain text (for display purposes)
-	char _menuName[menuItemStrLenMax] {};	//menu name has ampersands for quick keys
+	wchar_t _name[menuItemStrLenMax]{}; // normal name is plain text (for display purposes)
+	wchar_t _menuName[menuItemStrLenMax]{}; // menu name has ampersands for quick keys
 	void updateConflictState(const bool endSession = false) const;
 };
 		 
 class CommandShortcut : public Shortcut {
 public:
 	CommandShortcut(const Shortcut& sc, long id, bool isDuplicated = false) : Shortcut(sc), _id(id) {
-		_shortcutName = string2wstring(getName(), CP_UTF8);
+		_shortcutName = getName();
 		if (isDuplicated) _nth = 1;
 	}
 
-	CommandShortcut& operator = (const Shortcut& sct);
+	bool assign(const Shortcut& sct);
 	void setCategoryFromMenu(HMENU hMenu);
 	unsigned long getID() const { return _id; }
 	void setID(unsigned long id) { _id = id;}

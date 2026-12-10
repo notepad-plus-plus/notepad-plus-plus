@@ -2983,7 +2983,7 @@ void NppParameters::initMenuKeys()
 	int previousFuncID = 0;
 	for (const auto& wkd : winKeyDefs)
 	{
-		Shortcut sc((wkd.specialName ? wstring2string(wkd.specialName).c_str() : ""), wkd.isCtrl, wkd.isAlt, wkd.isShift, static_cast<unsigned char>(wkd.vKey));
+		Shortcut sc((wkd.specialName ? wkd.specialName : L""), wkd.isCtrl, wkd.isAlt, wkd.isShift, static_cast<unsigned char>(wkd.vKey));
 		_shortcuts.emplace_back(sc, wkd.functionId, previousFuncID == wkd.functionId);
 		previousFuncID = wkd.functionId;
 	}
@@ -3007,7 +3007,7 @@ void NppParameters::initScintillaKeys()
 		}
 		else
 		{
-			Shortcut s = Shortcut(wstring2string(skd.name).c_str(), skd.isCtrl, skd.isAlt, skd.isShift, static_cast<unsigned char>(skd.vKey));
+			Shortcut s = Shortcut(skd.name, skd.isCtrl, skd.isAlt, skd.isShift, static_cast<unsigned char>(skd.vKey));
 			_scintillaKeyCommands.emplace_back(s, skd.functionId, skd.redirFunctionId);
 			++prevIndex;
 		}
@@ -4083,14 +4083,14 @@ void NppParameters::feedMacros(const NppXml::Element& element)
 		childNode = NppXml::nextSiblingElement(childNode, "Macro"))
 	{
 		Shortcut sc;
-		std::string fdnm;
+		std::wstring fdnm;
 		if (getShortcuts(childNode, sc, &fdnm))
 		{
 			Macro macro;
 			getActions(childNode, macro);
 			const auto cmdID = ID_MACRO + static_cast<int>(_macros.size());
 			_macros.emplace_back(sc, macro, cmdID);
-			_macroMenuItems.emplace_back(cmdID, string2wstring(sc.getName()), string2wstring(fdnm));
+			_macroMenuItems.emplace_back(cmdID, sc.getName(), fdnm);
 		}
 	}
 }
@@ -4187,7 +4187,7 @@ void NppParameters::feedUserCmds(const NppXml::Element& element)
 		childNode = NppXml::nextSiblingElement(childNode, "Command"))
 	{
 		Shortcut sc;
-		std::string fdnm;
+		std::wstring fdnm;
 		if (getShortcuts(childNode, sc, &fdnm))
 		{
 			NppXml::Node aNode = NppXml::firstChild(childNode); // text node
@@ -4198,7 +4198,7 @@ void NppParameters::feedUserCmds(const NppXml::Element& element)
 				{
 					const auto cmdID = ID_USER_CMD + static_cast<int>(_userCommands.size());
 					_userCommands.emplace_back(sc, cmdStr, cmdID);
-					_runMenuItems.emplace_back(cmdID, string2wstring(sc.getName()), string2wstring(fdnm));
+					_runMenuItems.emplace_back(cmdID, sc.getName(), fdnm);
 				}
 			}
 		}
@@ -4303,7 +4303,7 @@ bool NppParameters::getInternalCommandShortcuts(const NppXml::Element& element, 
 {
 	assert(element && "Element in NppParameters::getInternalCommandShortcuts is null node.");
 
-	const char* name = NppXml::attribute(element, "name", "");
+	const std::wstring name = NppXml::attributeW(element, "name", "");
 
 	const bool isCtrl = getBoolAttribute(element, "Ctrl");
 	const bool isAlt = getBoolAttribute(element, "Alt");
@@ -4325,15 +4325,15 @@ bool NppParameters::getInternalCommandShortcuts(const NppXml::Element& element, 
 		*folderName = NppXml::attribute(element, "FolderName", "");
 	}
 
-	cs = Shortcut(name, isCtrl, isAlt, isShift, static_cast<unsigned char>(key));
+	cs.assign(Shortcut(name.c_str(), isCtrl, isAlt, isShift, static_cast<unsigned char>(key)));
 	return true;
 }
 
-bool NppParameters::getShortcuts(const NppXml::Element& element, Shortcut& sc, std::string* folderName)
+bool NppParameters::getShortcuts(const NppXml::Element& element, Shortcut& sc, std::wstring* folderName)
 {
 	assert(element && "Element in NppParameters::getShortcuts is null node.");
 
-	const char* name = NppXml::attribute(element, "name", "");
+	const std::wstring name = NppXml::attributeW(element, "name", "");
 
 	const bool isCtrl = getBoolAttribute(element, "Ctrl");
 	const bool isAlt = getBoolAttribute(element, "Alt");
@@ -4346,10 +4346,10 @@ bool NppParameters::getShortcuts(const NppXml::Element& element, Shortcut& sc, s
 
 	if (folderName)
 	{
-		*folderName = NppXml::attribute(element, "FolderName", "");
+		*folderName = NppXml::attributeW(element, "FolderName", "");
 	}
 
-	sc = Shortcut(name, isCtrl, isAlt, isShift, static_cast<unsigned char>(key));
+	sc = Shortcut(name.c_str(), isCtrl, isAlt, isShift, static_cast<unsigned char>(key));
 	return true;
 }
 

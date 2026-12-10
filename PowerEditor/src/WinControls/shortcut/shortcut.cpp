@@ -22,6 +22,7 @@
 #include <algorithm>
 #include <array>
 #include <cstdio>
+#include <cwchar>
 #include <map>
 #include <string>
 #include <vector>
@@ -40,7 +41,7 @@
 #include "resource.h"
 #include "shortcutRc.h"
 
-using namespace std;
+using std::vector;
 
 struct KeyIDNAME {
 	const char * name = nullptr;
@@ -325,21 +326,21 @@ std::wstring Shortcut::toString() const
 	return sc;
 }
 
-void Shortcut::setName(const char* menuName, const char* shortcutName)
+void Shortcut::setName(const wchar_t* menuName, const wchar_t* shortcutName)
 {
-	lstrcpynA(_menuName, menuName, menuItemStrLenMax);
-	char const * name = shortcutName ? shortcutName : menuName;
+	std::wcsncpy(_menuName, menuName, menuItemStrLenMax);
+	const wchar_t* name = shortcutName ? shortcutName : menuName;
 	size_t i = 0, j = 0;
 	while (name[j] != 0 && i < (menuItemStrLenMax - 1))
 	{
-		if (name[j] != '&')
+		if (name[j] != L'&')
 		{
 			_name[i] = name[j];
 			++i;
 		}
 		else //check if this ampersand is being escaped
 		{
-			if (name[j+1] == '&') //escaped ampersand
+			if (name[j+1] == L'&') //escaped ampersand
 			{
 				_name[i] = name[j];
 				++i;
@@ -421,11 +422,11 @@ int ScintillaKeyMap::addKeyCombo(KeyCombo combo)
 	{	//if already in the list do not add it
 		const KeyCombo& kc = _keyCombos[i];
 		if (combo._key == kc._key && combo._isCtrl == kc._isCtrl && combo._isAlt == kc._isAlt && combo._isShift == kc._isShift)
-			return static_cast<int32_t>(i);	//already in the list
+			return static_cast<int>(i); // already in the list
 	}
 	_keyCombos.push_back(combo);
 	++_size;
-	return static_cast<int32_t>(_size - 1);
+	return static_cast<int>(_size - 1);
 }
 
 bool ScintillaKeyMap::isEnabled() const
@@ -438,7 +439,7 @@ size_t ScintillaKeyMap::getSize() const
 	return _size;
 }
 
-void getKeyStrFromVal(UCHAR keyVal, string & str)
+void getKeyStrFromVal(UCHAR keyVal, std::string& str)
 {
 	mapOemVirtualKeys();
 	str = "";
@@ -467,19 +468,19 @@ void getKeyStrFromVal(UCHAR keyVal, string & str)
 		str = "Unlisted";
 }
 
-void getNameStrFromCmd(DWORD cmd, wstring & str)
+void getNameStrFromCmd(DWORD cmd, std::wstring& str)
 {
 	if ((cmd >= ID_MACRO) && (cmd < ID_MACRO_LIMIT))
 	{
 		const vector<MacroShortcut> & theMacros = (NppParameters::getInstance()).getMacroList();
 		int i = cmd - ID_MACRO;
-		str = string2wstring(theMacros[i].getName(), CP_UTF8);
+		str = theMacros[i].getName();
 	}
 	else if ((cmd >= ID_USER_CMD) && (cmd < ID_USER_CMD_LIMIT))
 	{
 		const vector<UserCommand> & userCommands = (NppParameters::getInstance()).getUserCommandList();
 		int i = cmd - ID_USER_CMD;
-		str = string2wstring(userCommands[i].getName(), CP_UTF8);
+		str = userCommands[i].getName();
 	}
 	else if ((cmd >= ID_PLUGINS_CMD) && (cmd < ID_PLUGINS_CMD_LIMIT))
 	{
@@ -493,7 +494,7 @@ void getNameStrFromCmd(DWORD cmd, wstring & str)
 				break;
 			}
 		}
-		str = string2wstring(pluginCmds[i].getName(), CP_UTF8);
+		str = pluginCmds[i].getName();
 	}
 	else
 	{
@@ -505,7 +506,7 @@ void getNameStrFromCmd(DWORD cmd, wstring & str)
 			return;
 		bool fin = false;
 		int j = 0;
-		size_t len = lstrlen(cmdName);
+		const size_t len = std::wcslen(cmdName);
 		for (size_t i = 0 ; i < len; ++i)
 		{
 			switch(cmdName[i])
@@ -556,7 +557,7 @@ intptr_t CALLBACK Shortcut::run_dlgProc(UINT Message, WPARAM wParam, LPARAM lPar
 
 			mapOemVirtualKeys();
 
-			::SetDlgItemText(_hSelf, IDC_NAME_EDIT, _canModifyName ? string2wstring(getMenuName(), CP_UTF8).c_str() : string2wstring(getName(), CP_UTF8).c_str());	//display the menu name, with ampersands, for macros
+			::SetDlgItemText(_hSelf, IDC_NAME_EDIT, _canModifyName ? getMenuName() : getName()); // display the menu name, with ampersands, for macros
 			if (!_canModifyName)
 				::SendDlgItemMessage(_hSelf, IDC_NAME_EDIT, EM_SETREADONLY, TRUE, 0);
 			auto textlen = ::SendDlgItemMessage(_hSelf, IDC_NAME_EDIT, WM_GETTEXTLENGTH, 0, 0);
@@ -587,7 +588,7 @@ intptr_t CALLBACK Shortcut::run_dlgProc(UINT Message, WPARAM wParam, LPARAM lPar
 				}
 
 				if (_keyCombo._key == namedKeyArray[i].id)
-					iFound = static_cast<int32_t>(oemVkUsedIDs.size())-1;	// -1 because it's already been added, so the most recent index of oemVkUsedIDs is 1 less than the length
+					iFound = static_cast<int>(oemVkUsedIDs.size())-1; // -1 because it's already been added, so the most recent index of oemVkUsedIDs is 1 less than the length
 			}
 
 			if (iFound != -1)
@@ -679,7 +680,7 @@ intptr_t CALLBACK Shortcut::run_dlgProc(UINT Message, WPARAM wParam, LPARAM lPar
 					{
 						wchar_t editName[menuItemStrLenMax]{};
 						::SendDlgItemMessage(_hSelf, IDC_NAME_EDIT, WM_GETTEXT, menuItemStrLenMax, reinterpret_cast<LPARAM>(editName));
-						setName(wstring2string(editName, CP_UTF8).c_str());
+						setName(editName);
 					}
 					::EndDialog(_hSelf, 0);
 					updateConflictState(true);
@@ -1266,7 +1267,7 @@ intptr_t CALLBACK ScintillaKeyMap::run_dlgProc(UINT Message, WPARAM wParam, LPAR
 
 			mapOemVirtualKeys();
 
-			::SetDlgItemText(_hSelf, IDC_NAME_EDIT, string2wstring(_name, CP_UTF8).c_str());
+			::SetDlgItemText(_hSelf, IDC_NAME_EDIT, _name);
 			_keyCombo = _keyCombos[0];
 			oemVkUsedIDs.clear();	// the logic below (always pushing onto the vector) requires that it starts fresh every time, otherwise it will grow every time the dialog is launched
 
@@ -1498,12 +1499,13 @@ void CommandShortcut::setCategoryFromMenu(HMENU hMenu)
 		pNativeSpeaker->getMainMenuEntryName(_category, hMenu, "run", L"Run");
 }
 
-CommandShortcut& CommandShortcut::operator = (const Shortcut& sct)
+bool CommandShortcut::assign(const Shortcut& sct)
 {
-	if (this != &sct)
+	if (*this != sct)
 	{
-		strcpy(this->_name, sct.getName());
-		this->_keyCombo = sct.getKeyCombo();
+		std::wcscpy(_name, sct.getName());
+		_keyCombo = sct.getKeyCombo();
+		return true;
 	}
-	return *this;
+	return false;
 }

@@ -4551,7 +4551,8 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 
 		case NPPM_INTERNAL_SAVESETTINGS:
 		{
-			if (!wParam && wParam > (SAVESETTINGS_PREFERENCES | SAVESETTINGS_UDL))
+			const int mask = SAVESETTINGS_PREFERENCES | SAVESETTINGS_UDL;
+			if (((wParam & mask) == 0) || ((wParam & ~mask) != 0))
 				return FALSE;
 
 			if ((wParam & SAVESETTINGS_PREFERENCES) != 0) // Preferences saving

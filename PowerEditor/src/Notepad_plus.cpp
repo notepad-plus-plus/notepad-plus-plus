@@ -7087,7 +7087,11 @@ void Notepad_plus::notifyBufferActivated(BufferID bufid, int view)
 	{
 		// Buffer has been activated, now check for file modification
 		// If enabled for current buffer
-		buf->checkFileState();
+		// A mouse click in the edit view must finish before a dialog can show up
+		if (::GetKeyState(VK_LBUTTON) < 0)
+			::PostMessage(_pPublicInterface->getHSelf(), NPPM_INTERNAL_CHECKDOCSTATUS, 0, 0);
+		else
+			buf->checkFileState();
 	}
 
 	_linkTriggered = true;

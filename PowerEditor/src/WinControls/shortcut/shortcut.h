@@ -34,7 +34,7 @@ inline constexpr int menuItemStrLenMax = 64 + 64;
 
 class NppParameters;
 
-void getKeyStrFromVal(UCHAR keyVal, std::string & str);
+void getKeyStrFromVal(UCHAR keyVal, std::wstring& str);
 void getNameStrFromCmd(DWORD cmd, std::wstring & str);
 static size_t keyTranslate(size_t keyIn) {
 	switch (keyIn) {

@@ -21,7 +21,6 @@
 
 #include <algorithm>
 #include <array>
-#include <cstdio>
 #include <cwchar>
 #include <map>
 #include <string>
@@ -44,265 +43,283 @@
 using std::vector;
 
 struct KeyIDNAME {
-	const char * name = nullptr;
+	const wchar_t* name = nullptr;
 	UCHAR id = 0;
 };
 
-KeyIDNAME namedKeyArray[] = {
-{"None", VK_NULL},
+static constexpr std::array<KeyIDNAME, 174> namedKeyArray{ {
+{ L"None", VK_NULL },
 
-{"Backspace", VK_BACK},
-{"Tab", VK_TAB},
-{"Enter", VK_RETURN},
-{"Esc", VK_ESCAPE},
-{"Spacebar", VK_SPACE},
+{ L"Backspace", VK_BACK },
+{ L"Tab", VK_TAB },
+{ L"Enter", VK_RETURN },
+{ L"Esc", VK_ESCAPE },
+{ L"Spacebar", VK_SPACE },
 
-{"Page up", VK_PRIOR},
-{"Page down", VK_NEXT},
-{"End", VK_END},
-{"Home", VK_HOME},
-{"Left", VK_LEFT},
-{"Up", VK_UP},
-{"Right", VK_RIGHT},
-{"Down", VK_DOWN},
+{ L"Page up", VK_PRIOR },
+{ L"Page down", VK_NEXT },
+{ L"End", VK_END },
+{ L"Home", VK_HOME },
+{ L"Left", VK_LEFT },
+{ L"Up", VK_UP },
+{ L"Right", VK_RIGHT },
+{ L"Down", VK_DOWN },
 
-{"INS", VK_INSERT},
-{"DEL", VK_DELETE},
+{ L"INS", VK_INSERT },
+{ L"DEL", VK_DELETE },
 
-{"0", VK_0},
-{"1", VK_1},
-{"2", VK_2},
-{"3", VK_3},
-{"4", VK_4},
-{"5", VK_5},
-{"6", VK_6},
-{"7", VK_7},
-{"8", VK_8},
-{"9", VK_9},
-{"A", VK_A},
-{"B", VK_B},
-{"C", VK_C},
-{"D", VK_D},
-{"E", VK_E},
-{"F", VK_F},
-{"G", VK_G},
-{"H", VK_H},
-{"I", VK_I},
-{"J", VK_J},
-{"K", VK_K},
-{"L", VK_L},
-{"M", VK_M},
-{"N", VK_N},
-{"O", VK_O},
-{"P", VK_P},
-{"Q", VK_Q},
-{"R", VK_R},
-{"S", VK_S},
-{"T", VK_T},
-{"U", VK_U},
-{"V", VK_V},
-{"W", VK_W},
-{"X", VK_X},
-{"Y", VK_Y},
-{"Z", VK_Z},
+{ L"0", VK_0 },
+{ L"1", VK_1 },
+{ L"2", VK_2 },
+{ L"3", VK_3 },
+{ L"4", VK_4 },
+{ L"5", VK_5 },
+{ L"6", VK_6 },
+{ L"7", VK_7 },
+{ L"8", VK_8 },
+{ L"9", VK_9 },
+{ L"A", VK_A },
+{ L"B", VK_B },
+{ L"C", VK_C },
+{ L"D", VK_D },
+{ L"E", VK_E },
+{ L"F", VK_F },
+{ L"G", VK_G },
+{ L"H", VK_H },
+{ L"I", VK_I },
+{ L"J", VK_J },
+{ L"K", VK_K },
+{ L"L", VK_L },
+{ L"M", VK_M },
+{ L"N", VK_N },
+{ L"O", VK_O },
+{ L"P", VK_P },
+{ L"Q", VK_Q },
+{ L"R", VK_R },
+{ L"S", VK_S },
+{ L"T", VK_T },
+{ L"U", VK_U },
+{ L"V", VK_V },
+{ L"W", VK_W },
+{ L"X", VK_X },
+{ L"Y", VK_Y },
+{ L"Z", VK_Z },
 
-{"Numpad 0", VK_NUMPAD0},
-{"Numpad 1", VK_NUMPAD1},
-{"Numpad 2", VK_NUMPAD2},
-{"Numpad 3", VK_NUMPAD3},
-{"Numpad 4", VK_NUMPAD4},
-{"Numpad 5", VK_NUMPAD5},
-{"Numpad 6", VK_NUMPAD6},
-{"Numpad 7", VK_NUMPAD7},
-{"Numpad 8", VK_NUMPAD8},
-{"Numpad 9", VK_NUMPAD9},
-{"Num *", VK_MULTIPLY},
-{"Num +", VK_ADD},
-// {"Num Enter"), VK_SEPARATOR},	//this one doesn't seem to work: see below
-{"Num -", VK_SUBTRACT},
-{"Num .", VK_DECIMAL},
-{"Num /", VK_DIVIDE},
-{"F1", VK_F1},
-{"F2", VK_F2},
-{"F3", VK_F3},
-{"F4", VK_F4},
-{"F5", VK_F5},
-{"F6", VK_F6},
-{"F7", VK_F7},
-{"F8", VK_F8},
-{"F9", VK_F9},
-{"F10", VK_F10},
-{"F11", VK_F11},
-{"F12", VK_F12},
+{ L"Numpad 0", VK_NUMPAD0 },
+{ L"Numpad 1", VK_NUMPAD1 },
+{ L"Numpad 2", VK_NUMPAD2 },
+{ L"Numpad 3", VK_NUMPAD3 },
+{ L"Numpad 4", VK_NUMPAD4 },
+{ L"Numpad 5", VK_NUMPAD5 },
+{ L"Numpad 6", VK_NUMPAD6 },
+{ L"Numpad 7", VK_NUMPAD7 },
+{ L"Numpad 8", VK_NUMPAD8 },
+{ L"Numpad 9", VK_NUMPAD9 },
+{ L"Num *", VK_MULTIPLY },
+{ L"Num +", VK_ADD },
+// {L"Num Enter"), VK_SEPARATOR}, //this one doesn't seem to work: see below
+{ L"Num -", VK_SUBTRACT },
+{ L"Num .", VK_DECIMAL },
+{ L"Num /", VK_DIVIDE },
+{ L"F1", VK_F1 },
+{ L"F2", VK_F2 },
+{ L"F3", VK_F3 },
+{ L"F4", VK_F4 },
+{ L"F5", VK_F5 },
+{ L"F6", VK_F6 },
+{ L"F7", VK_F7 },
+{ L"F8", VK_F8 },
+{ L"F9", VK_F9 },
+{ L"F10", VK_F10 },
+{ L"F11", VK_F11 },
+{ L"F12", VK_F12 },
 
-{"F13", VK_F13},
-{"F14", VK_F14},
-{"F15", VK_F15},
-{"F16", VK_F16},
-{"F17", VK_F17},
-{"F18", VK_F18},
-{"F19", VK_F19},
-{"F20", VK_F20},
-{"F21", VK_F21},
-{"F22", VK_F22},
-{"F23", VK_F23},
-{"F24", VK_F24},
+{ L"F13", VK_F13 },
+{ L"F14", VK_F14 },
+{ L"F15", VK_F15 },
+{ L"F16", VK_F16 },
+{ L"F17", VK_F17 },
+{ L"F18", VK_F18 },
+{ L"F19", VK_F19 },
+{ L"F20", VK_F20 },
+{ L"F21", VK_F21 },
+{ L"F22", VK_F22 },
+{ L"F23", VK_F23 },
+{ L"F24", VK_F24 },
 
-{"~", VK_OEM_3},
-{"-", VK_OEM_MINUS},
-{"=", VK_OEM_PLUS},
-{"[", VK_OEM_4},
-{"]", VK_OEM_6},
-{";", VK_OEM_1},
-{"'", VK_OEM_7},
-{"\\", VK_OEM_5},
-{",", VK_OEM_COMMA},
-{".", VK_OEM_PERIOD},
-{"/", VK_OEM_2},
+{ L"~", VK_OEM_3 },
+{ L"-", VK_OEM_MINUS },
+{ L"=", VK_OEM_PLUS },
+{ L"[", VK_OEM_4 },
+{ L"]", VK_OEM_6 },
+{ L";", VK_OEM_1 },
+{ L"'", VK_OEM_7 },
+{ L"\\", VK_OEM_5 },
+{ L",", VK_OEM_COMMA },
+{ L".", VK_OEM_PERIOD },
+{ L"/", VK_OEM_2 },
 
-{"<>", VK_OEM_102},
+{ L"<>", VK_OEM_102 },
 
 // add placeholders for the VirtualKeys that aren't on the standard en-US keyboard
-{"", VK_OEM_8},	// VK_OEM_8 not on US keyboards, despite being named
-{"", VK_SEPARATOR}, // used for the ',' in "1,234,567.89", but it's not on most keyboards, so keep it in the custom section
-{"", 0x88},		// RESERVED
-{"", 0x89},		// RESERVED
-{"", 0x8A},		// RESERVED
-{"", 0x8B},		// RESERVED
-{"", 0x8C},		// RESERVED
-{"", 0x8D},		// RESERVED
-{"", 0x8E},		// RESERVED
-{"", 0x8F},		// RESERVED
-{"", 0x92},		// OEM SPECIFIC
-{"", 0x93},		// OEM SPECIFIC
-{"", 0x94},		// OEM SPECIFIC
-{"", 0x95},		// OEM SPECIFIC
-{"", 0x96},		// OEM SPECIFIC
-{"", 0x97},		// UNASSIGNED
-{"", 0x98},		// UNASSIGNED
-{"", 0x99},		// UNASSIGNED
-{"", 0x9A},		// UNASSIGNED
-{"", 0x9B},		// UNASSIGNED
-{"", 0x9C},		// UNASSIGNED
-{"", 0x9D},		// UNASSIGNED
-{"", 0x9E},		// UNASSIGNED
-{"", 0x9F},		// UNASSIGNED
-{"", 0xB8},		// RESERVED
-{"", 0xB9},		// RESERVED
-{"", 0xC1},		// RESERVED: ABNT_C1
-{"", 0xC2},		// RESERVED: ABNT_C2
-{"", 0xC3},		// RESERVED
-{"", 0xC4},		// RESERVED
-{"", 0xC5},		// RESERVED
-{"", 0xC6},		// RESERVED
-{"", 0xC7},		// RESERVED
-{"", 0xC8},		// RESERVED
-{"", 0xC9},		// RESERVED
-{"", 0xCA},		// RESERVED
-{"", 0xCB},		// RESERVED
-{"", 0xCC},		// RESERVED
-{"", 0xCD},		// RESERVED
-{"", 0xCE},		// RESERVED
-{"", 0xCF},		// RESERVED
-{"", 0xD0},		// RESERVED
-{"", 0xD1},		// RESERVED
-{"", 0xD2},		// RESERVED
-{"", 0xD3},		// RESERVED
-{"", 0xD4},		// RESERVED
-{"", 0xD5},		// RESERVED
-{"", 0xD6},		// RESERVED
-{"", 0xD7},		// RESERVED
-{"", 0xD8},		// RESERVED
-{"", 0xD9},		// RESERVED
-{"", 0xDA},		// RESERVED
-{"", 0xE0},		// RESERVED
-{"", 0xE1},		// OEM SPECIFIC
-{"", 0xE3},		// OEM SPECIFIC
-{"", 0xE4},		// OEM SPECIFIC
-{"", 0xE6},		// OEM SPECIFIC
-{"", 0xE8},		// UNASSIGNED
-{"", 0xE9},		// OEM SPECIFIC
-{"", 0xEA},		// OEM SPECIFIC
-{"", 0xEB},		// OEM SPECIFIC
-{"", 0xEC},		// OEM SPECIFIC
-{"", 0xED},		// OEM SPECIFIC
-{"", 0xEE},		// OEM SPECIFIC
-{"", 0xEF},		// OEM SPECIFIC
-{"", 0xF0},		// OEM SPECIFIC
-{"", 0xF1},		// OEM SPECIFIC
-{"", 0xF2},		// OEM SPECIFIC
-{"", 0xF3},		// OEM SPECIFIC
-{"", 0xF4},		// OEM SPECIFIC
-{"", 0xF5},		// OEM SPECIFIC
-};
-
-#define nbKeys sizeof(namedKeyArray)/sizeof(KeyIDNAME)
+{ L"", VK_OEM_8 },	// VK_OEM_8 not on US keyboards, despite being named
+{ L"", VK_SEPARATOR }, // used for the ',' in "1,234,567.89", but it's not on most keyboards, so keep it in the custom section
+{ L"", 0x88 },		// RESERVED
+{ L"", 0x89 },		// RESERVED
+{ L"", 0x8A },		// RESERVED
+{ L"", 0x8B },		// RESERVED
+{ L"", 0x8C },		// RESERVED
+{ L"", 0x8D },		// RESERVED
+{ L"", 0x8E },		// RESERVED
+{ L"", 0x8F },		// RESERVED
+{ L"", 0x92 },		// OEM SPECIFIC
+{ L"", 0x93 },		// OEM SPECIFIC
+{ L"", 0x94 },		// OEM SPECIFIC
+{ L"", 0x95 },		// OEM SPECIFIC
+{ L"", 0x96 },		// OEM SPECIFIC
+{ L"", 0x97 },		// UNASSIGNED
+{ L"", 0x98 },		// UNASSIGNED
+{ L"", 0x99 },		// UNASSIGNED
+{ L"", 0x9A },		// UNASSIGNED
+{ L"", 0x9B },		// UNASSIGNED
+{ L"", 0x9C },		// UNASSIGNED
+{ L"", 0x9D },		// UNASSIGNED
+{ L"", 0x9E },		// UNASSIGNED
+{ L"", 0x9F },		// UNASSIGNED
+{ L"", 0xB8 },		// RESERVED
+{ L"", 0xB9 },		// RESERVED
+{ L"", 0xC1 },		// RESERVED: ABNT_C1
+{ L"", 0xC2 },		// RESERVED: ABNT_C2
+{ L"", 0xC3 },		// RESERVED
+{ L"", 0xC4 },		// RESERVED
+{ L"", 0xC5 },		// RESERVED
+{ L"", 0xC6 },		// RESERVED
+{ L"", 0xC7 },		// RESERVED
+{ L"", 0xC8 },		// RESERVED
+{ L"", 0xC9 },		// RESERVED
+{ L"", 0xCA },		// RESERVED
+{ L"", 0xCB },		// RESERVED
+{ L"", 0xCC },		// RESERVED
+{ L"", 0xCD },		// RESERVED
+{ L"", 0xCE },		// RESERVED
+{ L"", 0xCF },		// RESERVED
+{ L"", 0xD0 },		// RESERVED
+{ L"", 0xD1 },		// RESERVED
+{ L"", 0xD2 },		// RESERVED
+{ L"", 0xD3 },		// RESERVED
+{ L"", 0xD4 },		// RESERVED
+{ L"", 0xD5 },		// RESERVED
+{ L"", 0xD6 },		// RESERVED
+{ L"", 0xD7 },		// RESERVED
+{ L"", 0xD8 },		// RESERVED
+{ L"", 0xD9 },		// RESERVED
+{ L"", 0xDA },		// RESERVED
+{ L"", 0xE0 },		// RESERVED
+{ L"", 0xE1 },		// OEM SPECIFIC
+{ L"", 0xE3 },		// OEM SPECIFIC
+{ L"", 0xE4 },		// OEM SPECIFIC
+{ L"", 0xE6 },		// OEM SPECIFIC
+{ L"", 0xE8 },		// UNASSIGNED
+{ L"", 0xE9 },		// OEM SPECIFIC
+{ L"", 0xEA },		// OEM SPECIFIC
+{ L"", 0xEB },		// OEM SPECIFIC
+{ L"", 0xEC },		// OEM SPECIFIC
+{ L"", 0xED },		// OEM SPECIFIC
+{ L"", 0xEE },		// OEM SPECIFIC
+{ L"", 0xEF },		// OEM SPECIFIC
+{ L"", 0xF0 },		// OEM SPECIFIC
+{ L"", 0xF1 },		// OEM SPECIFIC
+{ L"", 0xF2 },		// OEM SPECIFIC
+{ L"", 0xF3 },		// OEM SPECIFIC
+{ L"", 0xF4 },		// OEM SPECIFIC
+{ L"", 0xF5 },		// OEM SPECIFIC
+} };
 
 #define MAX_MAPSTR_CHARS 16
-std::map<UCHAR, char[MAX_MAPSTR_CHARS+1]> oemVirtualKeyMap;
+std::map<UCHAR, std::array<wchar_t, MAX_MAPSTR_CHARS + 1>> oemVirtualKeyMap;
+
 std::vector<UCHAR> oemVkUsedIDs;
+
+static std::wstring codePointToUTF16(UINT cp)
+{
+	std::wstring buffer;
+
+	if (cp <= 0xFFFF)
+	{
+		buffer.push_back(static_cast<wchar_t>(cp));
+	}
+	else if (cp <= 0x10FFFF) [[unlikely]] // surrogate pairs
+	{
+		cp -= 0x10000;
+		buffer.push_back(static_cast<wchar_t>(0xD800 + (cp >> 10)));
+		buffer.push_back(static_cast<wchar_t>(0xDC00 + (cp & 0x3FF)));
+	}
+
+	return buffer;
+}
+
+static void setMapStr(UCHAR id, const std::wstring& str)
+{
+	auto& dest = oemVirtualKeyMap[id];
+	dest.fill(L'\0');
+
+	const auto len = std::min<size_t>(str.length(), dest.size() - 1);
+	std::copy_n(str.begin(), len, dest.begin());
+}
+
 static void mapOemVirtualKeys()
 {
-	const LANGID EN_US = 0x0409;
-	
 	// this function should only be called once, so update the flag
 	static bool isMapped = false;
 	if (isMapped) return;
 	
+	constexpr LANGID EN_US = 0x0409;
+
 	// determine the active keyboard "language"
-	LANGID current_lang_id = LOWORD(GetKeyboardLayout(0));
+	const LANGID current_lang_id = LOWORD(::GetKeyboardLayout(0));
 	
-	std::vector<UCHAR> localizableNumpad{VK_MULTIPLY, VK_ADD, VK_SUBTRACT, VK_DECIMAL, VK_DIVIDE, VK_SEPARATOR};
+	constexpr std::array<UCHAR, 6> localizableNumpad{ VK_MULTIPLY, VK_ADD, VK_SUBTRACT, VK_DECIMAL, VK_DIVIDE, VK_SEPARATOR };
 	
 	// for each of the namedKeyArray, check if it's VK_OEM_*, and update the map of VK_OEM names as needed
-	for (size_t i = 0 ; i < nbKeys ; ++i)
+	for (size_t i = 0; i < namedKeyArray.size(); ++i)
 	{
-		// only need to map the VK_OEM_* keys, which are all at or above 0xA0, or any of the localizable keys on the keypad
-		bool keyIsLocalizableOnNumpad = (std::find(localizableNumpad.begin(), localizableNumpad.end(), namedKeyArray[i].id) != localizableNumpad.end());
-		if ((namedKeyArray[i].id >= 0xA0) || keyIsLocalizableOnNumpad)
-		{
-			// now update the STR in the mapping
-			UINT v2c = MapVirtualKeyW((UINT)namedKeyArray[i].id, MAPVK_VK_TO_CHAR);
-			
-			// if it's a "dead key" (pre-accent modifier) or "ligature key", it will be marked with high order bits; mask those out...
-			v2c = v2c & 0x1FFFFF;	// highest unicode is U+1F_FFFF, so that's the highest valid codepoint
-			
-			// if it's a normal character, just put it in the map; if the codepoint is higher than 0x7F, need to convert from codepoint to MultiByte UTF8-encoded text
-			if (v2c < 0x80)
-			{
-				sprintf_s(oemVirtualKeyMap[namedKeyArray[i].id], MAX_MAPSTR_CHARS, "%c", v2c);
-			}
-			else 
-			{
-				// convert from codepoint to MultiByte UTF8-encoded text
-				wchar_t v2w[2] = { (wchar_t)v2c, 0x00 };
-				char bytes[8] = {0};
-				int len = WideCharToMultiByte(CP_UTF8, 0, &v2w[0], -1, NULL, 0, NULL, NULL);
-				if (len > 0)
-				{
-					WideCharToMultiByte(CP_UTF8, 0, &v2w[0], -1, &bytes[0], len, NULL, NULL);
-				}
-				sprintf_s(oemVirtualKeyMap[namedKeyArray[i].id], MAX_MAPSTR_CHARS, "%s", bytes);
-			}
+		const UCHAR keyID = namedKeyArray[i].id;
 
-			// look for edge cases for naming
-			if (current_lang_id == EN_US && oemVirtualKeyMap[namedKeyArray[i].id][0] == '`')
-			{
-				// en-US only: change from ` to ~, because that's what's historically been shown
-				oemVirtualKeyMap[namedKeyArray[i].id][0] = '~';
-			}
-			else if (oemVirtualKeyMap[namedKeyArray[i].id][0] && keyIsLocalizableOnNumpad)
-			{
-				// make sure any localized numeric-keypad characters have the "Num" as a prefix
-				char old_char = oemVirtualKeyMap[namedKeyArray[i].id][0];
-				sprintf_s(oemVirtualKeyMap[namedKeyArray[i].id], MAX_MAPSTR_CHARS, "Num %c", old_char);
-			}
-			else if (oemVirtualKeyMap[namedKeyArray[i].id][0] == '.' && namedKeyArray[i].id != VK_DECIMAL && namedKeyArray[i].id != VK_OEM_PERIOD)
-			{
-				// the '.' being associated with something other than VK_DECIMAL and VK_OEM_PERIOD must be on the numeric keypad, probably as ABNT2_C2
-				sprintf_s(oemVirtualKeyMap[namedKeyArray[i].id], MAX_MAPSTR_CHARS, "Num .");
-			}
+		// only need to map the VK_OEM_* keys, which are all at or above 0xA0, or any of the localizable keys on the keypad
+		const bool keyIsLocalizableOnNumpad = std::find(localizableNumpad.begin(), localizableNumpad.end(), keyID) != localizableNumpad.end();
+		if ((keyID < 0xA0) && !keyIsLocalizableOnNumpad)
+			continue;
+
+		// now update the STR in the mapping
+		UINT v2c = ::MapVirtualKeyW(static_cast<UINT>(keyID), MAPVK_VK_TO_CHAR);
+
+		// there is no mapping
+		if (v2c == 0)
+			continue;
+
+		// if it's a "dead key" (pre-accent modifier) or "ligature key", it will be marked with high order bits; mask those out...
+		v2c &= 0x1FFFFF; // highest unicode is U+1F_FFFF, so that's the highest valid codepoint
+
+		std::wstring mapStr = codePointToUTF16(v2c);
+
+		// look for edge cases for naming
+		if (current_lang_id == EN_US && mapStr == L"`")
+		{
+			// en-US only: change from ` to ~, because that's what's historically been shown
+			mapStr = L"~";
 		}
+		else if (!mapStr.empty() && keyIsLocalizableOnNumpad)
+		{
+			// make sure any localized numeric-keypad characters have the "Num" as a prefix
+			mapStr = L"Num " + mapStr;
+		}
+		else if (mapStr == L"." && keyID != VK_DECIMAL && keyID != VK_OEM_PERIOD)
+		{
+			// the '.' being associated with something other than VK_DECIMAL and VK_OEM_PERIOD must be on the numeric keypad, probably as ABNT2_C2
+			mapStr = L"Num .";
+		}
+
+		setMapStr(keyID, mapStr);
 	}
 	isMapped = true;
 }
@@ -320,9 +337,9 @@ std::wstring Shortcut::toString() const
 	if (_keyCombo._isShift)
 		sc += L"Shift+";
 
-	std::string keyString;
+	std::wstring keyString;
 	getKeyStrFromVal(_keyCombo._key, keyString);
-	sc += string2wstring(keyString);
+	sc += keyString;
 	return sc;
 }
 
@@ -379,9 +396,9 @@ std::wstring ScintillaKeyMap::toString(size_t index) const
 	if (kc._isShift)
 		sc += L"Shift+";
 
-	std::string keyString;
+	std::wstring keyString;
 	getKeyStrFromVal(kc._key, keyString);
-	sc += string2wstring(keyString);
+	sc += keyString;
 	return sc;
 }
 
@@ -439,13 +456,13 @@ size_t ScintillaKeyMap::getSize() const
 	return _size;
 }
 
-void getKeyStrFromVal(UCHAR keyVal, std::string& str)
+void getKeyStrFromVal(UCHAR keyVal, std::wstring& str)
 {
 	mapOemVirtualKeys();
-	str = "";
+	str = L"";
 	bool found = false;
 	size_t i;
-	for (i = 0; i < nbKeys; ++i)
+	for (i = 0; i < namedKeyArray.size(); ++i)
 	{
 		if (keyVal == namedKeyArray[i].id)
 		{
@@ -453,7 +470,7 @@ void getKeyStrFromVal(UCHAR keyVal, std::string& str)
 			break;
 		}
 	}
-	if (found) 
+	if (found)
 	{
 		// by default, assume it will just use the original name
 		str = namedKeyArray[i].name;
@@ -461,11 +478,11 @@ void getKeyStrFromVal(UCHAR keyVal, std::string& str)
 		// but if that key is mapped on this keyboard, then use the mapped name (if the name is empty, it is not on the active keyboard)
 		if (oemVirtualKeyMap.find(namedKeyArray[i].id) != oemVirtualKeyMap.end())
 		{
-			str = oemVirtualKeyMap[namedKeyArray[i].id];
+			str = oemVirtualKeyMap[namedKeyArray[i].id].data();
 		}
 	}
 	else 
-		str = "Unlisted";
+		str = L"Unlisted";
 }
 
 void getNameStrFromCmd(DWORD cmd, std::wstring& str)
@@ -570,20 +587,20 @@ intptr_t CALLBACK Shortcut::run_dlgProc(UINT Message, WPARAM wParam, LPARAM lPar
 			// while buiding the IDC_KEY_COMBO keys, update the map to which VirtualKey is used for each index
 			int iFound = -1;
 			oemVkUsedIDs.clear();	// the logic below (always pushing onto the vector) requires that it starts fresh every time, otherwise it will grow every time the dialog is launched
-			for (size_t i = 0 ; i < nbKeys ; ++i)
+			for (size_t i = 0; i < namedKeyArray.size(); ++i)
 			{
-				const char* nameStr = namedKeyArray[i].name;
-				
+				const wchar_t* nameStr = namedKeyArray[i].name;
+
 				// use the virtual key value, if it's been mapped
-				if (oemVirtualKeyMap.find(namedKeyArray[i].id) != oemVirtualKeyMap.end()) 
+				if (oemVirtualKeyMap.find(namedKeyArray[i].id) != oemVirtualKeyMap.end())
 				{
-					nameStr = oemVirtualKeyMap[namedKeyArray[i].id];
-				} 
-				
+					nameStr = oemVirtualKeyMap[namedKeyArray[i].id].data();
+				}
+
 				// only add a key to the IDC_KEY_COMBO list if the string is not empty
 				if (nameStr[0])
 				{
-					::SendDlgItemMessage(_hSelf, IDC_KEY_COMBO, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(string2wstring(nameStr, CP_UTF8).c_str()));
+					::SendDlgItemMessage(_hSelf, IDC_KEY_COMBO, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(nameStr));
 					oemVkUsedIDs.push_back(namedKeyArray[i].id);
 				}
 
@@ -654,19 +671,19 @@ intptr_t CALLBACK Shortcut::run_dlgProc(UINT Message, WPARAM wParam, LPARAM lPar
 			switch (LOWORD(wParam))
 			{
 				case IDC_CTRL_CHECK :
-					_keyCombo._isCtrl = BST_CHECKED == ::SendDlgItemMessage(_hSelf, static_cast<int32_t>(wParam), BM_GETCHECK, 0, 0);
+					_keyCombo._isCtrl = BST_CHECKED == ::SendDlgItemMessage(_hSelf, static_cast<int>(wParam), BM_GETCHECK, 0, 0);
 					::EnableWindow(::GetDlgItem(_hSelf, IDOK), isValid() && (textlen > 0 || !_canModifyName));
 					updateConflictState();
 					return TRUE;
 
 				case IDC_ALT_CHECK :
-					_keyCombo._isAlt = BST_CHECKED == ::SendDlgItemMessage(_hSelf, static_cast<int32_t>(wParam), BM_GETCHECK, 0, 0);
+					_keyCombo._isAlt = BST_CHECKED == ::SendDlgItemMessage(_hSelf, static_cast<int>(wParam), BM_GETCHECK, 0, 0);
 					::EnableWindow(::GetDlgItem(_hSelf, IDOK), isValid() && (textlen > 0 || !_canModifyName));
 					updateConflictState();
 					return TRUE;
 
 				case IDC_SHIFT_CHECK :
-					_keyCombo._isShift = BST_CHECKED == ::SendDlgItemMessage(_hSelf, static_cast<int32_t>(wParam), BM_GETCHECK, 0, 0);
+					_keyCombo._isShift = BST_CHECKED == ::SendDlgItemMessage(_hSelf, static_cast<int>(wParam), BM_GETCHECK, 0, 0);
 					updateConflictState();
 					return TRUE;
 
@@ -1240,7 +1257,7 @@ void ScintillaKeyMap::showCurrentSettings()
 	::SendDlgItemMessage(_hSelf, IDC_CTRL_CHECK,	BM_SETCHECK, _keyCombo._isCtrl?BST_CHECKED:BST_UNCHECKED, 0);
 	::SendDlgItemMessage(_hSelf, IDC_ALT_CHECK,		BM_SETCHECK, _keyCombo._isAlt?BST_CHECKED:BST_UNCHECKED, 0);
 	::SendDlgItemMessage(_hSelf, IDC_SHIFT_CHECK,	BM_SETCHECK, _keyCombo._isShift?BST_CHECKED:BST_UNCHECKED, 0);
-	for (size_t i = 0 ; i < nbKeys ; ++i)
+	for (size_t i = 0; i < namedKeyArray.size(); ++i)
 	{
 		if (_keyCombo._key == namedKeyArray[i].id)
 		{
@@ -1271,19 +1288,19 @@ intptr_t CALLBACK ScintillaKeyMap::run_dlgProc(UINT Message, WPARAM wParam, LPAR
 			_keyCombo = _keyCombos[0];
 			oemVkUsedIDs.clear();	// the logic below (always pushing onto the vector) requires that it starts fresh every time, otherwise it will grow every time the dialog is launched
 
-			for (size_t i = 0 ; i < nbKeys ; ++i)
+			for (size_t i = 0; i < namedKeyArray.size(); ++i)
 			{
-				const char* nameStr = namedKeyArray[i].name;
-				
+				const wchar_t* nameStr = namedKeyArray[i].name;
+
 				if (oemVirtualKeyMap.find(namedKeyArray[i].id) != oemVirtualKeyMap.end()) 
 				{
-					nameStr = oemVirtualKeyMap[namedKeyArray[i].id];
-				} 
-				
+					nameStr = oemVirtualKeyMap[namedKeyArray[i].id].data();
+				}
+
 				// only add a key to the IDC_KEY_COMBO list if the string is not empty
 				if (nameStr[0])
 				{
-					::SendDlgItemMessage(_hSelf, IDC_KEY_COMBO, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(string2wstring(nameStr, CP_UTF8).c_str()));
+					::SendDlgItemMessage(_hSelf, IDC_KEY_COMBO, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(nameStr));
 					oemVkUsedIDs.push_back(namedKeyArray[i].id);
 				}
 			}
@@ -1355,17 +1372,17 @@ intptr_t CALLBACK ScintillaKeyMap::run_dlgProc(UINT Message, WPARAM wParam, LPAR
 			switch (LOWORD(wParam))
 			{
 				case IDC_CTRL_CHECK :
-					_keyCombo._isCtrl = BST_CHECKED == ::SendDlgItemMessage(_hSelf, static_cast<int32_t>(wParam), BM_GETCHECK, 0, 0);
+					_keyCombo._isCtrl = BST_CHECKED == ::SendDlgItemMessage(_hSelf, static_cast<int>(wParam), BM_GETCHECK, 0, 0);
 					validateDialog();
 					return TRUE;
 
 				case IDC_ALT_CHECK :
-					_keyCombo._isAlt = BST_CHECKED == ::SendDlgItemMessage(_hSelf, static_cast<int32_t>(wParam), BM_GETCHECK, 0, 0);
+					_keyCombo._isAlt = BST_CHECKED == ::SendDlgItemMessage(_hSelf, static_cast<int>(wParam), BM_GETCHECK, 0, 0);
 					validateDialog();
 					return TRUE;
 
 				case IDC_SHIFT_CHECK :
-					_keyCombo._isShift = BST_CHECKED == ::SendDlgItemMessage(_hSelf, static_cast<int32_t>(wParam), BM_GETCHECK, 0, 0);
+					_keyCombo._isShift = BST_CHECKED == ::SendDlgItemMessage(_hSelf, static_cast<int>(wParam), BM_GETCHECK, 0, 0);
 					validateDialog();
 					return TRUE;
 

@@ -7302,6 +7302,9 @@ void NppParameters::feedScintillaParam(const NppXml::Element& element)
 	// Do Wrap
 	_svp._doWrapByDefault = getBoolAttribute(element, "Wrap");
 
+	// Do Undo After Reload
+	_svp._doUndoAfterReload = getBoolAttribute(element, "undoAfterReload");
+
 	// Do Edge
 	_svp._isEdgeBgMode = getBoolAttribute(element, "isEdgeBgMode");
 
@@ -7596,6 +7599,7 @@ bool NppParameters::writeScintillaParams()
 	setBoolAttribute(scintNode, "disableAdvancedScrolling", _svp._disableAdvancedScrolling);
 	setBoolAttribute(scintNode, "wrapSymbolShow", _svp._wrapSymbolShow, STR_BOOL_SHOWHIDE);
 	setBoolAttribute(scintNode, "Wrap", _svp._doWrapByDefault);
+	setBoolAttribute(scintNode, "undoAfterReload", _svp._doUndoAfterReload);
 	setBoolAttribute(scintNode, "borderEdge", _svp._showBorderEdge);
 
 	std::string edgeColumnPosStr;

@@ -4440,21 +4440,113 @@ void ScintillaEditView::restoreHiddenLines()
 
 
 
+ScintillaEditView::IndentationInfo ScintillaEditView::detectIndentation() const
+{
+	IndentationInfo info;
+
+	// Only detect for regular files loaded from disk; new/untitled documents
+	// keep the application settings (see issue #13860).
+	if (!_currentBuffer || _currentBuffer->isUntitled())
+		return info;
+
+	// Scan at most the first 100 lines; indentation is stable enough there.
+	constexpr int maxLines = 100;
+	const int lineCount = static_cast<int>(execute(SCI_GETLINECOUNT));
+	const int limit = (lineCount < maxLines) ? lineCount : maxLines;
+
+	int tabLines = 0;		// non-whitespace lines whose first char is a tab
+	int spaceLines = 0;		// non-whitespace lines whose first two chars are spaces
+	int firstSpaceWidth = 0;	// leading spaces of the first space-indented line
+
+	char lineBuf[512];
+	for (int i = 0; i < limit; ++i)
+	{
+		const size_t lineLen = static_cast<size_t>(execute(SCI_LINELENGTH, i));
+		if (lineLen == 0 || lineLen >= sizeof(lineBuf))
+			continue;		// skip empty and very long lines
+
+		// SCI_GETLINE does not 0-terminate the buffer, so clear it first.
+		memset(lineBuf, 0, sizeof(lineBuf));
+		execute(SCI_GETLINE, i, reinterpret_cast<LPARAM>(lineBuf));
+
+		// Count the leading whitespace (tabs and spaces).
+		size_t idx = 0;
+		size_t leadingSpaces = 0;
+		bool hasTab = false;
+		while (idx < lineLen && (lineBuf[idx] == ' ' || lineBuf[idx] == '\t'))
+		{
+			if (lineBuf[idx] == '\t')
+				hasTab = true;
+			else
+				++leadingSpaces;
+			++idx;
+		}
+
+		// Exclude lines consisting only of whitespace.
+		if (idx >= lineLen)
+			continue;
+
+		// A line "counts" only if it starts with a tab, or with 2+ spaces.
+		if (lineBuf[0] == '\t')
+			++tabLines;
+		else if (!hasTab && leadingSpaces >= 2)
+		{
+			++spaceLines;
+			if (firstSpaceWidth == 0)
+				firstSpaceWidth = static_cast<int>(leadingSpaces);
+		}
+	}
+
+	// Detected only when the indented lines are not mixed (issue #13860).
+	if (tabLines > 0 && spaceLines == 0)
+	{
+		info.detected = true;
+		info.useTabs = true;
+	}
+	else if (spaceLines > 0 && tabLines == 0)
+	{
+		info.detected = true;
+		info.useTabs = false;
+		// Round the width down to 2, 4 or 8 (never 1, since only 2+ spaces count).
+		info.tabWidth = (firstSpaceWidth >= 8) ? 8 : (firstSpaceWidth >= 4) ? 4 : 2;
+	}
+
+	return info;
+}
+
 void ScintillaEditView::setTabSettings(Lang* lang)
 {
+	bool useTabs;
+	int tabWidth;
+	bool backspaceUnindent;
+
 	if (lang && lang->_tabSize != -1 && lang->_tabSize != 0)
 	{
-		execute(SCI_SETTABWIDTH, lang->_tabSize);
-		execute(SCI_SETUSETABS, !lang->_isTabReplacedBySpace);
-		execute(SCI_SETBACKSPACEUNINDENTS, lang->_isBackspaceUnindent);
+		useTabs = !lang->_isTabReplacedBySpace;
+		tabWidth = lang->_tabSize;
+		backspaceUnindent = lang->_isBackspaceUnindent;
 	}
 	else
 	{
 		const NppGUI& nppgui = NppParameters::getInstance().getNppGUI();
-		execute(SCI_SETTABWIDTH, nppgui._tabSize > 0 ? nppgui._tabSize : 4);
-		execute(SCI_SETUSETABS, !nppgui._tabReplacedBySpace);
-		execute(SCI_SETBACKSPACEUNINDENTS, nppgui._backspaceUnindent);
+		useTabs = !nppgui._tabReplacedBySpace;
+		tabWidth = nppgui._tabSize > 0 ? nppgui._tabSize : 4;
+		backspaceUnindent = nppgui._backspaceUnindent;
 	}
+
+	// Auto-detect the file's indentation style (tabs vs spaces) and override the
+	// settings when the file uses a consistent style (issue #13860).
+	const IndentationInfo indentInfo = detectIndentation();
+	if (indentInfo.detected)
+	{
+		useTabs = indentInfo.useTabs;
+		if (!indentInfo.useTabs)
+			tabWidth = indentInfo.tabWidth;
+	}
+
+	execute(SCI_SETTABWIDTH, tabWidth);
+	execute(SCI_SETUSETABS, useTabs);
+	execute(SCI_SETBACKSPACEUNINDENTS, backspaceUnindent);
 }
 
 void ScintillaEditView::insertNewLineAboveCurrentLine()

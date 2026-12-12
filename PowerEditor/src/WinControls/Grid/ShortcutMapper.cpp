@@ -162,6 +162,9 @@ void ShortcutMapper::initBabyGrid()
 	
 	_babygrid.init(_hInst, _hSelf, IDD_BABYGRID_ID1);
 
+	// make the grid the next control after the tab bar for the Tab key navigation, as it is displayed
+	::SetWindowPos(_babygrid.getHSelf(), ::GetDlgItem(_hSelf, IDC_BABYGRID_TABBAR), 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+
 	NppDarkMode::setDarkScrollBar(_babygrid.getHSelf());
 
 	_babygrid.reSizeToWH(rect);

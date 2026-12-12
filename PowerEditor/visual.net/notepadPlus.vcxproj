@@ -112,6 +112,7 @@
     <ClCompile Include="..\src\WinControls\DocumentMap\documentSnapshot.cpp" />
     <ClCompile Include="..\src\WinControls\DoubleBuffer\DoubleBuffer.cpp" />
     <ClCompile Include="..\src\WinControls\Grid\BabyGrid.cpp" />
+    <ClCompile Include="..\src\WinControls\Grid\BabyGridAccessible.cpp" />
     <ClCompile Include="..\src\WinControls\Grid\BabyGridWrapper.cpp" />
     <ClCompile Include="..\src\ScintillaComponent\Buffer.cpp" />
     <ClCompile Include="..\src\WinControls\ClipboardHistory\clipboardHistoryPanel.cpp" />
@@ -257,6 +258,7 @@
     <ClInclude Include="..\src\WinControls\DocumentMap\documentSnapshot_rc.h" />
     <ClInclude Include="..\src\WinControls\FindCharsInRange\findCharsInRange_rc.h" />
     <ClInclude Include="..\src\WinControls\Grid\BabyGrid.h" />
+    <ClInclude Include="..\src\WinControls\Grid\BabyGridAccessible.h" />
     <ClInclude Include="..\src\WinControls\Grid\BabyGridWrapper.h" />
     <ClInclude Include="..\src\ScintillaComponent\Buffer.h" />
     <ClInclude Include="..\src\WinControls\ClipboardHistory\clipboardHistoryPanel.h" />

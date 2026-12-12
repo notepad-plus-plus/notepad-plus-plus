@@ -20,6 +20,7 @@
 #include <windows.h>
 
 #include <commctrl.h>
+#include <shlwapi.h>
 
 #include <memory>
 #include <stdexcept>
@@ -104,10 +105,25 @@ void VerticalFileSwitcherListView::destroy()
 	_hSelf = nullptr;
 } 
 
-void VerticalFileSwitcherListView::reSizeToWH(int width, int height)
+void VerticalFileSwitcherListView::reSizeToWH(int x, int y, int width, int height)
 {
-	::SetWindowPos(_hSelf, nullptr, 0, 0, width, height, SWP_NOZORDER | SWP_NOACTIVATE); // SWP_NOMOVE must not be used due to RTL
+	::SetWindowPos(_hSelf, nullptr, x, y, width, height, SWP_NOZORDER | SWP_NOACTIVATE); // SWP_NOMOVE must not be used due to RTL
 	resizeColumns(width);
+}
+
+void VerticalFileSwitcherListView::setFilter(const std::wstring& filter)
+{
+	if (_filterText == filter)
+		return;
+	_filterText = filter;
+	reload();
+}
+
+bool VerticalFileSwitcherListView::matchesFilter(const std::wstring& fullPath) const
+{
+	if (_filterText.empty())
+		return true;
+	return ::StrStrIW(fullPath.c_str(), _filterText.c_str()) != nullptr;
 }
 
 void VerticalFileSwitcherListView::initList()
@@ -155,9 +171,15 @@ void VerticalFileSwitcherListView::initList()
 	const size_t len = taskListInfo._openedDocInfoList.size();
 	ListView_SetItemCount(_hSelf, len);
 
+	int insertIndex = 0;
+	int filteredCurrentIndex = -1;
 	for (size_t i = 0; i < len; ++i)
 	{
-		auto vfsItem = VFSItem(taskListInfo._openedDocInfoList[i]);
+		const OpenedDocInfo& src = taskListInfo._openedDocInfoList[i];
+		if (!matchesFilter(src._fullPathName))
+			continue;
+
+		auto vfsItem = VFSItem(src);
 
 		std::wstring fn = vfsItem.getFn(!isExtColumn);
 		std::wstring ext = vfsItem.getExt();
@@ -167,7 +189,7 @@ void VerticalFileSwitcherListView::initList()
 		item.mask = LVIF_TEXT | LVIF_IMAGE | LVIF_PARAM | LVIF_GROUPID;
 
 		item.pszText = fn.data();
-		item.iItem = static_cast<int>(i);
+		item.iItem = insertIndex;
 		item.iSubItem = 0;
 		item.iImage = vfsItem._odi->_status;
 		item.iGroupId = vfsItem._odi->_iView;
@@ -177,14 +199,19 @@ void VerticalFileSwitcherListView::initList()
 		int colIndex2 = 0;
 		if (isExtColumn)
 		{
-			ListView_SetItemText(_hSelf, i, ++colIndex2, ext.data());
+			ListView_SetItemText(_hSelf, insertIndex, ++colIndex2, ext.data());
 		}
 		if (isPathColumn)
 		{
-			ListView_SetItemText(_hSelf, i, ++colIndex2, dir.data());
+			ListView_SetItemText(_hSelf, insertIndex, ++colIndex2, dir.data());
 		}
+
+		if (static_cast<int>(i) == taskListInfo._currentIndex)
+			filteredCurrentIndex = insertIndex;
+
+		++insertIndex;
 	}
-	_currentIndex = taskListInfo._currentIndex;
+	_currentIndex = filteredCurrentIndex;
 	selectCurrentItem();
 	ensureVisibleCurrentItem();	// without this call the current item may become invisible after adding/removing columns
 }
@@ -367,8 +394,11 @@ void VerticalFileSwitcherListView::activateItem(BufferID bufferID, int iView)
 
 int VerticalFileSwitcherListView::add(BufferID bufferID, int iView)
 {
-	_currentIndex = ListView_GetItemCount(_hSelf);
 	Buffer *buf = bufferID;
+	if (!matchesFilter(buf->getFullPathName()))
+		return -1;
+
+	_currentIndex = ListView_GetItemCount(_hSelf);
 	const NppGUI& nppGUI = NppParameters::getInstance().getNppGUI();
 
 	auto vfsItem = VFSItem(iView, 0, buf->getFullPathName(), 0, bufferID, -1);

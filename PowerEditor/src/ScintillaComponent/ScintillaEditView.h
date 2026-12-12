@@ -941,7 +941,7 @@ protected:
 		setLexer(L_POWERSHELL, LIST_0 | LIST_1 | LIST_2 | LIST_3 | LIST_4 | LIST_5);
 	}
 	void setRLexer() {
-		setLexer(L_R, LIST_0 | LIST_1 | LIST_2);
+		setLexer(L_R, LIST_0 | LIST_1 | LIST_2, SCE_R_IDENTIFIER);
 		execute(SCI_SETPROPERTY, reinterpret_cast<WPARAM>("lexer.r.escape.sequence"), reinterpret_cast<LPARAM>("1"));
 	}
 

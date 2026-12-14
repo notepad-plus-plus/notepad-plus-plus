@@ -94,8 +94,8 @@ Translation note:
 					<Item id="41025" name="Mapp som arbets&amp;yta"/>
 					<Item id="41003" name="S&amp;täng"/>
 					<Item id="41004" name="Stän&amp;g alla"/>
-					<Item id="41005" name="Stäng alla utom det aktuella dokumentet"/>
-					<Item id="41026" name="Stäng alla utom de fästa dokumenten"/>
+					<Item id="41005" name="Stäng alla FÖRUTOM det aktuella dokumentet"/>
+					<Item id="41026" name="Stäng alla FÖRUTOM de fästa dokumenten"/>
 					<Item id="41009" name="Stäng alla åt vänster"/>
 					<Item id="41018" name="Stäng alla åt höger"/>
 					<Item id="41024" name="Stäng alla oförändrade"/>
@@ -126,7 +126,7 @@ Translation note:
 					<Item id="42084" name="Datum och tid (kort)"/>
 					<Item id="42085" name="Datum och tid (lång)"/>
 					<Item id="42086" name="Datum och tid (anpassad)"/>
-					<Item id="42008" name="Öka indrag (infoga tabb)"/>
+					<Item id="42008" name="Öka indrag"/>
 					<Item id="42009" name="Minska indraget"/>
 					<Item id="42010" name="Duplicera aktuell rad"/>
 					<Item id="42079" name="Ta bort duplicerade rader"/>
@@ -336,7 +336,7 @@ Translation note:
 					<Item id="44035" name="S&amp;ynkronisera vertikal rullning"/>
 					<Item id="44036" name="Synkronisera horisontell rullnin&amp;g"/>
 					<Item id="44041" name="Visa radbrytningssymbol"/>
-					<Item id="44072" name="Fokusera på en &amp;annan vy"/>
+					<Item id="44072" name="Fokusera på &amp;nästa vy"/>
 					<Item id="44081" name="Projektpanel nr. &amp;1"/>
 					<Item id="44082" name="Projektpanel nr. &amp;2"/>
 					<Item id="44083" name="Projektpanel nr. &amp;3"/>
@@ -1619,7 +1619,8 @@ Var god testa dessa kommandon och redigera dem vid behov.
 Annars kan du nedgradera till Notepad++ v8.5.2 och återställa din föregående data.
 Notepad++ kommer att säkerhetskopiera din gamla &quot;shortcuts.xml&quot; och spara den som &quot;shortcuts.xml.v8.5.2.backup&quot;.
 Byt namn på &quot;shortcuts.xml.v8.5.2.backup&quot; -&gt; &quot;shortcuts.xml&quot; så bör dina kommandon återställas och fungera ordentligt."/> <!-- HowToReproduce: Close Notepad++, remove shortcuts.xml.v8.5.2.backup & v852ShortcutsCompatibilityWarning.xml if present, relaunch Notepad++, delete or modify a shortcuts via Shortcut Mapper, close Notepad++, then the message will show up -->
-			<FullReadOnlySavingForbidden title="Misslyckades att spara" message="Det går inte att spara filen. Läget för fullständigt skrivskydd hindrar Notepad++ från att spara den."/>
+			<FullReadOnlySavingForbidden title="Misslyckades att spara" message="Kan inte spara filen.
+Notepad++-läget för fullständigt skrivskydd hindrar filen från att sparas."/>
 			<NotEnoughRoom4Saving title="Misslyckades att spara" message="Misslyckades att spara filen.
 Det verkar inte finnas tillräckligt mycket diskutrymme för att spara filen. Din fil sparades inte."/>
 			<FileInaccessibleUserSession title="Filen är otillgänglig" message="Vissa filer från din manuellt sparade session &quot;$STR_REPLACE$&quot; är otillgängliga. De kan öppnas som platshållare i form av tomma och skrivskyddade dokument.
@@ -1638,7 +1639,7 @@ OBS: Om du inte skapar platshållarna eller stänger dem senare kommer din sessi
 Tryck på OK-knappen för att öppna sökdialogen eller sätta fokus på den.
 			
 Se användarmanualen för instruktioner om hur man aktiverar reguljär bakåtsökning ifall du behöver detta."/>
-			<PrintError title="0" message="Det går inte att starta utskriften av dokumentet."/><!-- Use title="0" to use Windows OS default translated "Error" title. -->
+			<PrintError title="0" message="Kan inte starta utskrift av dokumentet."/><!-- Use title="0" to use Windows OS default translated "Error" title. -->
 			<FindAutoChangeOfInSelectionWarning title="Sökvarning" message="Tillståndet hos kryssrutan &quot;I markering&quot; har ändrats automatiskt.
 Kontrollera sökvillkoren innan du utför åtgärden."/> <!-- HowToReproduce: https://github.com/notepad-plus-plus/notepad-plus-plus/issues/14897#issuecomment-2564316224 -->
 			<Need2Restart2ShowMenuShortcuts title="Notepad++ behöver startas om" message="Notepad++ behöver startas om för att visa knapparna på högersidan."/>

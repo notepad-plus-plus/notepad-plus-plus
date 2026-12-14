@@ -301,9 +301,9 @@ Translation note:
 					<Item id="44029" name="Expandera alla"/>
 					<Item id="44030" name="Minimera aktuell nivå"/>
 					<Item id="44031" name="Expandera aktuell nivå"/>
-					<Item id="44049" name="&amp;Sammanfattning..."/>
+					<Item id="44049" name="Samman&amp;fattning..."/>
 					<Item id="44080" name="D&amp;okumentvy"/>
-					<Item id="44070" name="Dok&amp;umentlista"/>
+					<Item id="44070" name="&amp;Dokumentlista"/>
 					<Item id="44084" name="Fu&amp;nktionslista"/>
 					<Item id="44085" name="Mapp som arbetsyta"/>
 					<Item id="44086" name="Flik nr. 1"/>
@@ -331,7 +331,7 @@ Translation note:
 					<Item id="44130" name="Visa icke utskrivbara tecken"/>
 					<Item id="44131" name="Visa kontrolltecken och Unicode-radslut"/>
 					<Item id="44032" name="&amp;Helskärmsläge"/>
-					<Item id="44033" name="Åte&amp;rställ zoom"/>
+					<Item id="44033" name="Återställ &amp;zoom"/>
 					<Item id="44034" name="&amp;Alltid överst"/>
 					<Item id="44035" name="S&amp;ynkronisera vertikal rullning"/>
 					<Item id="44036" name="Synkronisera horisontell rullnin&amp;g"/>

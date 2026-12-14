@@ -2911,10 +2911,9 @@ intptr_t ScintillaEditView::searchInTarget(const wchar_t* text2Find, size_t lenO
 
 	WcharMbcsConvertor& wmc = WcharMbcsConvertor::getInstance();
 	size_t cp = execute(SCI_GETCODEPAGE);
-	const char *text2FindA = wmc.wchar2char(text2Find, cp);
-	size_t text2FindALen = strlen(text2FindA);
-	size_t len = (lenOfText2Find > text2FindALen) ? lenOfText2Find : text2FindALen;
-	return execute(SCI_SEARCHINTARGET, len, reinterpret_cast<LPARAM>(text2FindA));
+	int text2FindALen = 0;
+	const char *text2FindA = wmc.wchar2char(text2Find, cp, static_cast<int>(lenOfText2Find), &text2FindALen);
+	return execute(SCI_SEARCHINTARGET, text2FindALen, reinterpret_cast<LPARAM>(text2FindA));
 }
 
 void ScintillaEditView::appendGenericText(const wchar_t * text2Append) const
@@ -2951,7 +2950,7 @@ intptr_t ScintillaEditView::replaceTarget(const std::string& str2replace, intptr
 	return execute(SCI_REPLACETARGET, static_cast<WPARAM>(-1), reinterpret_cast<LPARAM>(str2replace.c_str()));
 }
 
-intptr_t ScintillaEditView::replaceTarget(const wchar_t * str2replace, intptr_t fromTargetPos, intptr_t toTargetPos) const
+intptr_t ScintillaEditView::replaceTarget(const wchar_t * str2replace, intptr_t fromTargetPos, intptr_t toTargetPos, int lenOfStr2replace) const
 {
 	if (fromTargetPos != -1 || toTargetPos != -1)
 	{
@@ -2959,8 +2958,10 @@ intptr_t ScintillaEditView::replaceTarget(const wchar_t * str2replace, intptr_t 
 	}
 	WcharMbcsConvertor& wmc = WcharMbcsConvertor::getInstance();
 	size_t cp = execute(SCI_GETCODEPAGE);
-	const char *str2replaceA = wmc.wchar2char(str2replace, cp);
-	return execute(SCI_REPLACETARGET, static_cast<WPARAM>(-1), reinterpret_cast<LPARAM>(str2replaceA));
+	int str2replaceALen = 0;
+	const char *str2replaceA = wmc.wchar2char(str2replace, cp, lenOfStr2replace, &str2replaceALen);
+	WPARAM lenToReplace = (lenOfStr2replace == -1) ? static_cast<WPARAM>(-1) : static_cast<WPARAM>(str2replaceALen);
+	return execute(SCI_REPLACETARGET, lenToReplace, reinterpret_cast<LPARAM>(str2replaceA));
 }
 
 intptr_t ScintillaEditView::replaceTargetRegExMode(const wchar_t * re, intptr_t fromTargetPos, intptr_t toTargetPos) const

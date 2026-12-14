@@ -437,6 +437,67 @@ intptr_t CALLBACK VerticalFileSwitcher::run_dlgProc(UINT message, WPARAM wParam,
 		}
 
 
+		case WM_MOUSEMOVE:
+		{
+			if (!_isDragging)
+				break;
+
+			const HWND hList = _fileListView.getHSelf();
+			const POINT mousePoint{ GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam) };
+			RECT clientRect{};
+			::GetClientRect(getHSelf(), &clientRect);
+			const bool isInsidePanel = ::PtInRect(&clientRect, mousePoint) != FALSE;
+
+			LVHITTESTINFO hitInfo{};
+			hitInfo.pt = mousePoint;
+			::ClientToScreen(getHSelf(), &hitInfo.pt);
+			::ScreenToClient(hList, &hitInfo.pt);
+			ListView_HitTest(hList, &hitInfo);
+
+			const bool isOnItem = hitInfo.iItem != -1
+				&& (hitInfo.flags & (LVHT_ONITEMLABEL | LVHT_ONITEMICON | LVHT_ONITEMSTATEICON)) != 0;
+			if (!isInsidePanel || !isOnItem)
+			{
+				::SetCursor(::LoadCursor(_hInst, MAKEINTRESOURCE(IDC_DRAG_INTERDIT_TAB)));
+				ListView_SetItemState(hList, -1, 0, LVIS_DROPHILITED);
+			}
+			else
+			{
+				ListView_SetItemState(hList, -1, 0, LVIS_DROPHILITED);
+				ListView_SetItemState(hList, hitInfo.iItem, LVIS_DROPHILITED, LVIS_DROPHILITED);
+				::SetCursor(::LoadCursor(_hInst, MAKEINTRESOURCE(IDC_DRAG_TAB)));
+			}
+			return TRUE;
+		}
+
+		case WM_LBUTTONUP:
+		{
+			if (!_isDragging)
+				break;
+
+			_isDragging = false;
+			::ReleaseCapture();
+			::SetCursor(::LoadCursor(NULL, IDC_ARROW));
+
+			const HWND hList = _fileListView.getHSelf();
+			const int target = ListView_GetNextItem(hList, -1, LVIS_DROPHILITED);
+			ListView_SetItemState(hList, -1, 0, LVIS_DROPHILITED);
+			if (target != -1)
+				performDocDrop(target);
+			return TRUE;
+		}
+
+		case WM_CAPTURECHANGED:
+		{
+			if (!_isDragging)
+				break;
+
+			_isDragging = false;
+			ListView_SetItemState(_fileListView.getHSelf(), -1, 0, LVIS_DROPHILITED);
+			::SetCursor(::LoadCursor(NULL, IDC_ARROW));
+			return TRUE;
+		}
+
 		case WM_NOTIFY:
 		{
 			switch (reinterpret_cast<LPNMHDR>(lParam)->code)
@@ -455,6 +516,22 @@ intptr_t CALLBACK VerticalFileSwitcher::run_dlgProc(UINT message, WPARAM wParam,
 					{
 						::SendMessage(_hParent, WM_COMMAND, IDM_FILE_NEW, 0);
 					}
+					return TRUE;
+				}
+
+				case LVN_BEGINDRAG:
+				{
+					if (_lastSortingDirection != SortDirection::NONE || nbSelectedFiles() == 0)
+						return TRUE;
+
+					const auto pnmlv = reinterpret_cast<LPNMLISTVIEW>(lParam);
+					const OpenedDocInfo* anchorOdi = _fileListView.getOpenedDocInfo(static_cast<size_t>(pnmlv->iItem));
+					_dragAnchorBufID = static_cast<BufferID>(anchorOdi->_bufID);
+					_dragAnchorView = anchorOdi->_iView;
+
+					::SetCapture(getHSelf());
+					_isDragging = true;
+					::SetCursor(::LoadCursor(_hInst, MAKEINTRESOURCE(IDC_DRAG_TAB)));
 					return TRUE;
 				}
 
@@ -687,6 +764,116 @@ void VerticalFileSwitcher::display(bool toShow) const
 {
 	DockingDlgInterface::display(toShow);
 	_fileListView.ensureVisibleCurrentItem();	// without this call the current item may stay above visible area after the program startup
+}
+
+void VerticalFileSwitcher::performDocDrop(int targetItem)
+{
+	OpenedDocInfo* odi = _fileListView.getOpenedDocInfo(static_cast<size_t>(targetItem));
+	const int targetView = odi->_iView;
+	const BufferID targetBuffer = static_cast<BufferID>(odi->_bufID);
+
+	std::vector<BufferViewInfo> selectedFiles;
+	for (const auto& file : _fileListView.getSelectedFiles())
+	{
+		if (file._iView != targetView)
+			continue;
+		if (file._bufID == targetBuffer)
+			return;
+		selectedFiles.push_back(file);
+	}
+	if (selectedFiles.empty())
+		return;
+
+	auto getDocIndex = [&](BufferID bufferID)
+	{
+		const auto docPosInfo = static_cast<int>(::SendMessage(_hParent, NPPM_GETPOSFROMBUFFERID, reinterpret_cast<WPARAM>(bufferID), targetView));
+		if (docPosInfo == -1)
+			return -1;
+		return (docPosInfo << 2) >> 2;
+	};
+
+	struct DraggedDoc
+	{
+		BufferID _bufID;
+		int _index;
+	};
+
+	const int initialTargetIndex = getDocIndex(targetBuffer);
+	if (initialTargetIndex == -1)
+		return;
+
+	std::vector<DraggedDoc> dragged;
+	for (const auto& file : selectedFiles)
+	{
+		const int index = getDocIndex(file._bufID);
+		if (index != -1)
+			dragged.push_back({ file._bufID, index });
+	}
+	if (dragged.empty())
+		return;
+
+	auto sortByIndex = [](const DraggedDoc& lhs, const DraggedDoc& rhs)
+	{
+		return lhs._index < rhs._index;
+	};
+	std::sort(dragged.begin(), dragged.end(), sortByIndex);
+
+	// Dragging down puts the documents after the target, dragging up puts them before it
+	int anchorIndex = (_dragAnchorView == targetView) ? getDocIndex(_dragAnchorBufID) : -1;
+	if (anchorIndex == -1)
+		anchorIndex = dragged.front()._index;
+	const bool isAfterTarget = anchorIndex < initialTargetIndex;
+
+	bool anyMoved = false;
+	BufferID lastBuffer = targetBuffer;
+	int lastTo = -1;
+	int nbPlaced = 0;
+	for (const auto& doc : dragged)
+	{
+		const int from = getDocIndex(doc._bufID);
+		const int targetIndex = getDocIndex(targetBuffer);
+		if (from == -1 || targetIndex == -1)
+			break;
+
+		int to = 0;
+		if (isAfterTarget)
+			to = (from < targetIndex) ? targetIndex + nbPlaced : targetIndex + nbPlaced + 1;
+		else
+			to = (from < targetIndex) ? targetIndex - 1 : targetIndex;
+
+		if (from != to)
+		{
+			if (!::SendMessage(_hParent, NPPM_INTERNAL_MOVEDOC, targetView, MAKELONG(from, to)))
+				break;
+			anyMoved = true;
+			lastBuffer = doc._bufID;
+			lastTo = to;
+		}
+		++nbPlaced;
+	}
+
+	if (!anyMoved)
+		return;
+
+	// Remember where the drop target is drawn, to keep it there after the list reload
+	const HWND hList = _fileListView.getHSelf();
+	RECT targetRectBefore{};
+	const bool hasTargetRect = ListView_GetItemRect(hList, targetItem, &targetRectBefore, LVIR_BOUNDS) != FALSE;
+
+	// Activate first: the order-changed notification reloads the list, and the reload
+	// scrolls to the current document. Doing it in this order means that scroll targets
+	// the document just dropped instead of the one that was current before the drag.
+	const int lastIndex = getDocIndex(lastBuffer);
+	if (lastIndex != -1)
+		::SendMessage(_hParent, NPPM_ACTIVATEDOC, targetView, lastIndex);
+	::SendMessage(_hParent, NPPM_INTERNAL_DOCORDERCHANGED, 0, lastTo);
+
+	// The reload resets the scroll position: scroll the drop target back to where it was drawn
+	RECT targetRectAfter{};
+	const int targetItemAfter = _fileListView.find(targetBuffer, targetView);
+	if (hasTargetRect && targetItemAfter != -1 && ListView_GetItemRect(hList, targetItemAfter, &targetRectAfter, LVIR_BOUNDS))
+		ListView_Scroll(hList, 0, targetRectAfter.top - targetRectBefore.top);
+	_fileListView.ensureVisibleCurrentItem();
 }
 
 void VerticalFileSwitcher::activateDoc(OpenedDocInfo *odi) const

@@ -786,6 +786,25 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 			return TRUE;
 		}
 
+		case NPPM_INTERNAL_MOVEDOC:
+		{
+			const int view = static_cast<int>(wParam);
+			const int from = LOWORD(lParam);
+			const int to = HIWORD(lParam);
+			DocTabView& docTab = (view == SUB_VIEW) ? _subDocTab : _mainDocTab;
+			const int nbItem = docTab.getItemCount();
+			if (from < 0 || to < 0 || from >= nbItem || to >= nbItem || from == to)
+				return FALSE;
+
+			// Moving tab items doesn't move the tab selection: keep it on the document shown in this view
+			BufferID shownBufID = docTab.getBufferByIndex(docTab.getCurrentTabIndex());
+			if (!docTab.exchangeTabItemData(from, to, false))
+				return FALSE;
+
+			docTab.activateBuffer(shownBufID);
+			return TRUE;
+		}
+
 		case NPPM_INTERNAL_EXPORTFUNCLISTANDQUIT:
 		{
 			checkMenuItem(IDM_VIEW_FUNC_LIST, true);

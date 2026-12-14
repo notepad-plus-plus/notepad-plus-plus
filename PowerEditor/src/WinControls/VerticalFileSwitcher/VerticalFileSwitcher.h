@@ -131,6 +131,11 @@ private:
 	SortDirection _lastSortingDirection = SortDirection::NONE;
 	VerticalFileSwitcherListView _fileListView;
 	HIMAGELIST _hImaLst = nullptr;
+	bool _isDragging = false;
+	BufferID _dragAnchorBufID = nullptr;
+	int _dragAnchorView = -1;
+
+	void performDocDrop(int targetItem);
 
 	static COLORREF _bgColor;
 	static LRESULT listViewNotifyCustomDraw(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam, const VerticalFileSwitcherListView& flv);

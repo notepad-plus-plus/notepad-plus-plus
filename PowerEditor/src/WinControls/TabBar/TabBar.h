@@ -165,6 +165,7 @@ public :
 
 	void tabToStart(int index = -1);
 	void tabToEnd(int index = -1);
+	bool exchangeTabItemData(int oldTab, int newTab, bool setToActive = true);
 
 	void setCloseBtnImageList();
 	void setPinBtnImageList();
@@ -228,7 +229,6 @@ protected:
 	static LRESULT CALLBACK TabBarPlusProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam, UINT_PTR uIdSubclass, DWORD_PTR dwRefData);
 
 	void setActiveTab(int tabIndex);
-	bool exchangeTabItemData(int oldTab, int newTab, bool setToActive = true);
 	void exchangeItemData(POINT point);
 
 	static COLORREF _activeTextColour;

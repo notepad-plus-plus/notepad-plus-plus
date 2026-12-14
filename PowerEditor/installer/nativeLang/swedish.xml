@@ -126,7 +126,7 @@ Translation note:
 					<Item id="42084" name="Datum och tid (kort)"/>
 					<Item id="42085" name="Datum och tid (lång)"/>
 					<Item id="42086" name="Datum och tid (anpassad)"/>
-					<Item id="42008" name="Öka indrag"/>
+					<Item id="42008" name="Öka indraget"/>
 					<Item id="42009" name="Minska indraget"/>
 					<Item id="42010" name="Duplicera aktuell rad"/>
 					<Item id="42079" name="Ta bort duplicerade rader"/>

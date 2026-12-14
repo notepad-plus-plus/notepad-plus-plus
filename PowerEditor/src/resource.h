@@ -767,6 +767,7 @@
 	#define NPPM_INTERNAL_SAVESETTINGS                  (NOTEPADPLUS_USER_INTERNAL + 115) // This message is used to save settings, and the wParam is used to specify which settings to save. The lParam is not used.
 		#define SAVESETTINGS_PREFERENCES                0x01
 		#define SAVESETTINGS_UDL                        0x02
+	#define NPPM_INTERNAL_MOVEDOC                     (NOTEPADPLUS_USER_INTERNAL + 116) // wParam: view (MAIN_VIEW/SUB_VIEW), lParam: MAKELONG(fromIndex, toIndex) - moves a tab item inside its view without activating it (Document List drag-n-drop)
 
 
 // See Notepad_plus_msgs.h

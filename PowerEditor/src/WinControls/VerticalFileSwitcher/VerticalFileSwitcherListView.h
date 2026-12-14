@@ -53,6 +53,7 @@ public:
 	int newItem(BufferID bufferID, int iView);
 	int closeItem(BufferID bufferID, int iView);
 	void activateItem(BufferID bufferID, int iView);
+	int find(BufferID bufferID, int iView) const;
 	void setItemIconStatus(BufferID bufferID);
 	std::wstring getFullFilePath(size_t i) const;
 	void setItemColor(BufferID bufferID);
@@ -158,7 +159,6 @@ protected:
 	using Window::init;
 	using Window::reSizeToWH;
 
-	int find(BufferID bufferID, int iView) const;
 	int add(BufferID bufferID, int iView);
 	void remove(int index, bool removeFromListview = true);
 	void removeAll();

@@ -918,6 +918,7 @@ struct ScintillaViewParams
 	unsigned char _currentLineFrameWidth = 1; // 1-6 pixel
 	bool _wrapSymbolShow = false;
 	bool _doWrapByDefault = false;
+	bool _doUndoAfterReload = false;
 	bool _isEdgeBgMode = false;
 
 	std::vector<size_t> _edgeMultiColumnPos;

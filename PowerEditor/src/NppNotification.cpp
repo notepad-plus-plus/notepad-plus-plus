@@ -15,16 +15,39 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-#include "localization.h"
-#include "Notepad_plus_Window.h"
-#include "functionListPanel.h"
-#include "xmlMatchedTagsHighlighter.h"
-#include "VerticalFileSwitcher.h"
-#include "NppDarkMode.h"
-#include "documentMap.h"
-#include "Common.h"
+#include <windows.h>
+
+#include <cassert>
+#include <cwchar>
 #include <stack>
+#include <string>
+#include <vector>
+
+#include <Scintilla.h>
+
+#include "AboutDlg.h"
+#include "AutoCompletion.h"
+#include "Buffer.h"
+#include "Common.h"
+#include "ContextMenu.h"
+#include "DocTabView.h"
+#include "Notepad_plus.h"
+#include "Notepad_plus_Window.h"
+#include "Notepad_plus_msgs.h"
+#include "NppConstants.h"
+#include "NppDarkMode.h"
+#include "Parameters.h"
+#include "ScintillaEditView.h"
+#include "TabBar.h"
+#include "ToolBar.h"
+#include "VerticalFileSwitcher.h"
+#include "documentMap.h"
+#include "functionListPanel.h"
+#include "localization.h"
+#include "menuCmdID.h"
+#include "resource.h"
 #include "shortcut.h"
+#include "xmlMatchedTagsHighlighter.h"
 
 using namespace std;
 
@@ -42,7 +65,7 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 		notifyView = &_subEditView;
 
 	DocTabView *notifyDocTab = isFromPrimary?&_mainDocTab:&_subDocTab;
-	TBHDR * tabNotification = (TBHDR*) notification;
+	const TBHDR* tabNotification = reinterpret_cast<TBHDR*>(notification);
 	switch (notification->nmhdr.code)
 	{
 		case SCN_MODIFIED:
@@ -122,7 +145,7 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 
 				if (id != BUFFER_INVALID)
 				{
-					buf = MainFileManager.getBufferByID(id);
+					buf = FileManager::getBufferByID(id);
 				}
 				else
 					break;
@@ -279,9 +302,9 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 				{
 					// If the delimiters are the same (e.g. they are both a quotation mark), choose the ones
 					// which are closest to the clicked position.
-					for (int32_t i = static_cast<int32_t>(position_of_click); i >= 0; --i)
+					for (int i = static_cast<int>(position_of_click); i >= 0; --i)
 					{
-						if (i >= static_cast<int32_t>(bufstring.size()))
+						if (i >= static_cast<int>(bufstring.size()))
 							return FALSE;
 
 						if (bufstring.at(i) == nppGUI._leftmostDelimiter)
@@ -316,13 +339,13 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 							{
 								if (!(i > 0 && bufstring.at(i - 1) == '\\'))
 								{
-									rightmost_position = static_cast<int32_t>(i);
+									rightmost_position = static_cast<int>(i);
 									break;
 								}
 							}
 							else
 							{
-								rightmost_position = static_cast<int32_t>(i);
+								rightmost_position = static_cast<int>(i);
 								break;
 							}
 						}
@@ -600,7 +623,7 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 			notifyView->updateLineNumberWidth();
 
 			if (_syncInfo.doSync())
-				doSynScroll(HWND(notification->nmhdr.hwndFrom));
+				doSynScroll(static_cast<HWND>(notification->nmhdr.hwndFrom));
 
 			const NppParameters& nppParam = NppParameters::getInstance();
 
@@ -703,7 +726,7 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 				if (pTabDocView)
 				{
 					BufferID id = pTabDocView->getBufferByIndex(tbHdr->_tabOrigin);
-					Buffer *pBuf = MainFileManager.getBufferByID(id);
+					Buffer* pBuf = FileManager::getBufferByID(id);
 
 					const Buffer* currentBufMain = _mainEditView.getCurrentBuffer();
 					const Buffer* currentBufSub = _subEditView.getCurrentBuffer();
@@ -733,7 +756,7 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 				if (pTabDocView)
 				{
 					BufferID id = pTabDocView->getBufferByIndex(tbHdr->_tabOrigin);
-					Buffer* pBuf = MainFileManager.getBufferByID(id);
+					Buffer* pBuf = FileManager::getBufferByID(id);
 
 					const Buffer* currentBufMain = _mainEditView.getCurrentBuffer();
 					const Buffer* currentBufSub = _subEditView.getCurrentBuffer();
@@ -822,7 +845,7 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 					quotFileName += L"\"";
 					COPYDATASTRUCT fileNamesData{};
 					fileNamesData.dwData = COPYDATA_FILENAMESW;
-					fileNamesData.lpData = (void *)quotFileName.c_str();
+					fileNamesData.lpData = reinterpret_cast<void*>(quotFileName.data());
 					fileNamesData.cbData = static_cast<DWORD>((quotFileName.length() + 1) * sizeof(wchar_t));
 
 					HWND hWinParent = ::GetParent(hWin);
@@ -833,7 +856,7 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 					{
 						int index = _pDocTab->getCurrentTabIndex();
 						BufferID bufferToClose = notifyDocTab->getBufferByIndex(index);
-						Buffer * buf = MainFileManager.getBufferByID(bufferToClose);
+						const Buffer* buf = FileManager::getBufferByID(bufferToClose);
 						int iView = isFromPrimary?MAIN_VIEW:SUB_VIEW;
 						if (buf->isDirty())
 						{
@@ -878,7 +901,7 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 		{
 			int index = tabNotification->_tabOrigin;
 			BufferID bufferToClose = notifyDocTab->getBufferByIndex(index);
-			Buffer * buf = MainFileManager.getBufferByID(bufferToClose);
+			const Buffer* buf = FileManager::getBufferByID(bufferToClose);
 			int iView = isFromPrimary ? MAIN_VIEW : SUB_VIEW;
 			if (buf->isDirty())
 			{
@@ -899,7 +922,7 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 		{
 			int index = tabNotification->_tabOrigin;
 			BufferID bufferToBePinned = notifyDocTab->getBufferByIndex(index);
-			Buffer * buf = MainFileManager.getBufferByID(bufferToBePinned);
+			Buffer* buf = FileManager::getBufferByID(bufferToBePinned);
 
 			bool isPinned = buf->isPinned();
 
@@ -921,6 +944,11 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 				return FALSE;
 
 			buf->setPinned(!isPinned);
+
+			if(_pDocumentListPanel != nullptr)
+			{
+				_pDocumentListPanel->setItemIconStatus(bufferToBePinned);
+			}
 
 			break;
 		}
@@ -958,7 +986,7 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 		{
 			if (notification->nmhdr.hwndFrom == _statusBar.getHSelf())
 			{
-				LPNMMOUSE lpnm = (LPNMMOUSE)notification;
+				const auto lpnm = reinterpret_cast<LPNMMOUSE>(notification);
 				if (lpnm->dwItemSpec == DWORD(STATUSBAR_TYPING_MODE))
 				{
 					bool isOverTypeMode = (_pEditView->execute(SCI_GETOVERTYPE) != 0);
@@ -1002,7 +1030,7 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 		{
 			if (notification->nmhdr.hwndFrom == _statusBar.getHSelf())
 			{
-				LPNMMOUSE lpnm = (LPNMMOUSE)notification;
+				const auto lpnm = reinterpret_cast<LPNMMOUSE>(notification);
 				if (lpnm->dwItemSpec == DWORD(STATUSBAR_CUR_POS))
 				{
 					command(IDM_SEARCH_GOTOLINE);
@@ -1057,7 +1085,7 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 			}
 			else if (notification->nmhdr.hwndFrom == _statusBar.getHSelf())  // From Status Bar
 			{
-				LPNMMOUSE lpnm = (LPNMMOUSE)notification;
+				const auto lpnm = reinterpret_cast<LPNMMOUSE>(notification);
 				if (lpnm->dwItemSpec == DWORD(STATUSBAR_DOC_TYPE))
 				{
 					HMENU hLangMenu = ::GetSubMenu(_mainMenuHandle, MENUINDEX_LANGUAGE);
@@ -1282,8 +1310,8 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 				static wchar_t docTip[tipMaxLen];
 				docTip[0] = '\0';
 
-				wstring tipTmp(L"");
-				int id = int(lpttt->hdr.idFrom);
+				std::wstring tipTmp;
+				const int id = static_cast<int>(lpttt->hdr.idFrom);
 
 				if (hWin == _rebarTop.getHSelf())
 				{
@@ -1304,7 +1332,7 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 					else
 						return FALSE;
 
-					Buffer* buf = MainFileManager.getBufferByID(idd);
+					const Buffer* buf = FileManager::getBufferByID(idd);
 					if (buf == nullptr)
 						return FALSE;
 

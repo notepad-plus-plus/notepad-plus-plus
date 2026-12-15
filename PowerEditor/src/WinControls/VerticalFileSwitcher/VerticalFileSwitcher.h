@@ -38,9 +38,9 @@ enum class SortDirection
 };
 
 struct sortCompareData {
-  HWND hListView = nullptr;
-  int columnIndex = 0;
-  SortDirection sortDirection = SortDirection::UP;
+	VerticalFileSwitcherListView& listView;
+	int columnIndex = 0;
+	SortDirection sortDirection = SortDirection::UP;
 };
 
 class VerticalFileSwitcher : public DockingDlgInterface {

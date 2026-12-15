@@ -54,11 +54,23 @@ COLORREF VerticalFileSwitcher::_bgColor = 0xFFFFFF;
 static int CALLBACK ListViewCompareProc(LPARAM lParam1, LPARAM lParam2, LPARAM lParamSort)
 {
 	const sortCompareData* sortData = reinterpret_cast<sortCompareData*>(lParamSort);
+
+	auto& list = sortData->listView;
+	HWND hList = list.getHSelf();
+
+	const bool isPinned1 = static_cast<BufferID>(sortData->listView.getOpenedDocInfo(lParam1)->_bufID)->isPinned();
+	const bool isPinned2 = static_cast<BufferID>(sortData->listView.getOpenedDocInfo(lParam2)->_bufID)->isPinned();
+
+	if (isPinned1 != isPinned2)
+	{
+		return isPinned1 ? -1 : 1;
+	}
+
 	wchar_t str1[MAX_PATH] = { '\0' };
 	wchar_t str2[MAX_PATH] = { '\0' };
 
-	ListView_GetItemText(sortData->hListView, lParam1, sortData->columnIndex, str1, sizeof(str1));
-	ListView_GetItemText(sortData->hListView, lParam2, sortData->columnIndex, str2, sizeof(str2));
+	ListView_GetItemText(hList, lParam1, sortData->columnIndex, str1, MAX_PATH);
+	ListView_GetItemText(hList, lParam2, sortData->columnIndex, str2, MAX_PATH);
 
 	int result = lstrcmp(str1, str2);
 
@@ -111,7 +123,7 @@ void VerticalFileSwitcher::startColumnSort()
 
 	if (_lastSortingDirection != SortDirection::NONE)
 	{
-		sortCompareData sortData = {_fileListView.getHSelf(), _lastSortingColumn, _lastSortingDirection};
+		sortCompareData sortData{ _fileListView, _lastSortingColumn, _lastSortingDirection };
 		ListView_SortItemsEx(_fileListView.getHSelf(), ListViewCompareProc, reinterpret_cast<LPARAM>(&sortData));
 	}
 	
@@ -306,9 +318,9 @@ void VerticalFileSwitcher::setBackgroundColor(COLORREF bgColour)
 
 bool VerticalFileSwitcher::setImageList(bool changeIconSet)
 {
-	static constexpr std::array lightIcoIDs{ IDI_SAVED_ICON, IDI_UNSAVED_ICON, IDI_READONLY_ICON, IDI_READONLYSYS_ICON, IDI_MONITORING_ICON };
-	static constexpr std::array darkIcoIDs{ IDI_SAVED_DM_ICON, IDI_UNSAVED_DM_ICON, IDI_READONLY_DM_ICON, IDI_READONLYSYS_DM_ICON, IDI_MONITORING_DM_ICON };
-	static constexpr std::array altIcoIDs{ IDI_SAVED_ALT_ICON, IDI_UNSAVED_ALT_ICON, IDI_READONLY_ALT_ICON, IDI_READONLYSYS_ALT_ICON, IDI_MONITORING_ICON };
+	static constexpr std::array lightIcoIDs{ IDI_SAVED_ICON, IDI_UNSAVED_ICON, IDI_READONLY_ICON, IDI_READONLYSYS_ICON, IDI_MONITORING_ICON, IDR_PINTAB_PINNED };
+	static constexpr std::array darkIcoIDs{ IDI_SAVED_DM_ICON, IDI_UNSAVED_DM_ICON, IDI_READONLY_DM_ICON, IDI_READONLYSYS_DM_ICON, IDI_MONITORING_DM_ICON, IDR_PINTAB_PINNED_DM };
+	static constexpr std::array altIcoIDs{ IDI_SAVED_ALT_ICON, IDI_UNSAVED_ALT_ICON, IDI_READONLY_ALT_ICON, IDI_READONLYSYS_ALT_ICON, IDI_MONITORING_ICON, IDR_PINTAB_PINNED };
 
 	auto getImageIds = [&]()
 	{
@@ -523,6 +535,14 @@ intptr_t CALLBACK VerticalFileSwitcher::run_dlgProc(UINT message, WPARAM wParam,
 				case LVN_COLUMNCLICK:
 				{
 					const auto pnmLV = reinterpret_cast<LPNMLISTVIEW>(lParam);
+
+					if (pnmLV->hdr.idFrom == IDC_LIST_DOCLIST
+						&& pnmLV->iSubItem == 1
+						&& (NppParameters::getInstance().getNppGUI()._tabStatus & TAB_PINBUTTON) == TAB_PINBUTTON)
+					{
+						return TRUE;
+					}
+
 					_lastSortingDirection = setHeaderOrder(pnmLV->iSubItem);
 					_lastSortingColumn = pnmLV->iSubItem;
 					if (_lastSortingDirection != SortDirection::NONE)

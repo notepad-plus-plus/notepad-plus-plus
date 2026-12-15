@@ -28,6 +28,7 @@
 
 #include "Buffer.h"
 #include "Notepad_plus_msgs.h"
+#include "NppConstants.h"
 #include "NppDarkMode.h"
 #include "Parameters.h"
 #include "TaskListDlg.h"
@@ -36,6 +37,7 @@
 #include "localization.h"
 
 static constexpr int kViewsLimit = 2; // only 2 views max can have same buffer
+static constexpr int kPinImgPadding = 5;
 
 void VerticalFileSwitcherListView::init(HINSTANCE hInst, HWND hParent, UINT_PTR listViewID, HIMAGELIST hImaLst)
 {
@@ -68,7 +70,7 @@ void VerticalFileSwitcherListView::init(HINSTANCE hInst, HWND hParent, UINT_PTR 
 
 	NppDarkMode::subclassListViewControl(_hSelf);
 
-	ListView_SetExtendedListViewStyle(_hSelf, LVS_EX_FULLROWSELECT | LVS_EX_BORDERSELECT | LVS_EX_INFOTIP | LVS_EX_DOUBLEBUFFER);
+	ListView_SetExtendedListViewStyle(_hSelf, LVS_EX_SUBITEMIMAGES | LVS_EX_FULLROWSELECT | LVS_EX_BORDERSELECT | LVS_EX_INFOTIP | LVS_EX_DOUBLEBUFFER);
 	setImageList(hImaLst);
 
 	LVGROUP group{};
@@ -101,25 +103,49 @@ void VerticalFileSwitcherListView::reSizeToWH(int width, int height)
 	resizeColumns(width);
 }
 
+bool VerticalFileSwitcherListView::setPinColImg(size_t index) const
+{
+	if ((NppParameters::getInstance().getNppGUI()._tabStatus & TAB_PINBUTTON) != TAB_PINBUTTON)
+		return false;
+
+	static constexpr int iCol = 1;
+	static constexpr int idxPinImg = 5;
+
+	LVITEM item{};
+	item.mask = LVIF_IMAGE;
+	item.iItem = static_cast<int>(index);
+	item.iSubItem = iCol;
+	item.iImage = static_cast<BufferID>(getOpenedDocInfo(index)->_bufID)->isPinned() ? idxPinImg : I_IMAGENONE;
+	ListView_SetItem(_hSelf, &item);
+
+	return true;
+}
+
 void VerticalFileSwitcherListView::initList()
 {
 	NppParameters& nppParams = NppParameters::getInstance();
 	NativeLangSpeaker *pNativeSpeaker = nppParams.getNativeLangSpeaker();
+	const auto& nppGUI = nppParams.getNppGUI();
 
-	const bool isListViewGroups = !nppParams.getNppGUI()._fileSwitcherDisableListViewGroups;
+	const bool isListViewGroups = !nppGUI._fileSwitcherDisableListViewGroups;
 	ListView_EnableGroupView(_hSelf, isListViewGroups ? TRUE : FALSE);
 
-	bool isExtColumn = !nppParams.getNppGUI()._fileSwitcherWithoutExtColumn;
-	bool isPathColumn = !nppParams.getNppGUI()._fileSwitcherWithoutPathColumn;
+	const bool isPinColumn = (nppGUI._tabStatus & TAB_PINBUTTON) == TAB_PINBUTTON;
+	const bool isExtColumn = !nppGUI._fileSwitcherWithoutExtColumn;
+	const bool isPathColumn = !nppGUI._fileSwitcherWithoutPathColumn;
 
 	const UINT dpi = DPIManagerV2::getDpiForWindow(_hParent);
-	const int extWidthDyn = DPIManagerV2::scale(nppParams.getNppGUI()._fileSwitcherExtWidth, dpi);
-	const int pathWidthDyn = DPIManagerV2::scale(nppParams.getNppGUI()._fileSwitcherPathWidth, dpi);
+	const int pinColWidth = DPIManagerV2::scale(g_TabPinBtnSize_DM + kPinImgPadding, dpi);
+	const int extWidthDyn = DPIManagerV2::scale(nppGUI._fileSwitcherExtWidth, dpi);
+	const int pathWidthDyn = DPIManagerV2::scale(nppGUI._fileSwitcherPathWidth, dpi);
 
 	RECT rc{};
 	::GetClientRect(_hParent, &rc);
 	int nameWidth = rc.right - rc.left;
 	int colIndex = 0;
+
+	if (isPinColumn)
+		nameWidth -= pinColWidth;
 	if (isExtColumn)
 		nameWidth -= extWidthDyn;
 	if (isPathColumn)
@@ -128,6 +154,11 @@ void VerticalFileSwitcherListView::initList()
 	//add columns
 	std::wstring nameStr = pNativeSpeaker->getAttrNameStr(L"Name", FS_ROOTNODE, FS_CLMNNAME);
 	insertColumn(nameStr.c_str(), nameWidth, colIndex);
+
+	if (isPinColumn)
+	{
+		insertColumn(L"", pinColWidth, ++colIndex, true);
+	}
 	if (isExtColumn)
 	{
 		std::wstring extStr = pNativeSpeaker->getAttrNameStr(L"Ext.", FS_ROOTNODE, FS_CLMNEXT);
@@ -169,6 +200,12 @@ void VerticalFileSwitcherListView::initList()
 		ListView_InsertItem(_hSelf, &item);
 
 		int colIndex2 = 0;
+
+		if (setPinColImg(i))
+		{
+			++colIndex2;
+		}
+
 		if (isExtColumn)
 		{
 			ListView_SetItemText(_hSelf, i, ++colIndex2, ext.data());
@@ -205,18 +242,6 @@ void VerticalFileSwitcherListView::redrawItems()
 {
 	int nbItem = ListView_GetItemCount(_hSelf);
 	ListView_RedrawItems(_hSelf, 0, nbItem - 1);
-}
-
-BufferID VerticalFileSwitcherListView::getBufferInfoFromIndex(int index, int & view) const
-{
-	const size_t nbItem = _items.size();
-	if (index < 0 || index >= static_cast<int>(nbItem))
-		return BUFFER_INVALID;
-
-	const auto& odi = _items[index]._odi;
-
-	view = odi->_iView;
-	return static_cast<BufferID>(odi->_bufID);
 }
 
 int VerticalFileSwitcherListView::newItem(BufferID bufferID, int iView)
@@ -262,6 +287,13 @@ void VerticalFileSwitcherListView::setItemIconStatus(BufferID bufferID)
 		item.iSubItem = 0;
 		item.iImage = buf->getIconStatusIdx();
 
+		int colIndex = 0;
+
+		if (setPinColImg(i))
+		{
+			++colIndex;
+		}
+
 		if (vfsItem._odi->_fullPathName != fullPath)
 		{
 			vfsItem._odi->_fullPathName = fullPath;
@@ -271,7 +303,6 @@ void VerticalFileSwitcherListView::setItemIconStatus(BufferID bufferID)
 			item.mask |= LVIF_TEXT;
 			item.pszText = fn.data();
 
-			int colIndex = 0;
 			if (isExtColumn)
 			{
 				ext = vfsItem.getExt();
@@ -390,6 +421,12 @@ int VerticalFileSwitcherListView::add(BufferID bufferID, int iView)
 	ListView_InsertItem(_hSelf, &item);
 
 	int colIndex = 0;
+
+	if (setPinColImg(_currentIndex))
+	{
+		++colIndex;
+	}
+
 	if (isExtColumn)
 	{
 		ListView_SetItemText(_hSelf, _currentIndex, ++colIndex, ext.data());
@@ -464,36 +501,53 @@ int VerticalFileSwitcherListView::find(BufferID bufferID, int iView) const
 	return -1;
 }
 
-void VerticalFileSwitcherListView::insertColumn(const wchar_t *name, int width, int index)
+void VerticalFileSwitcherListView::insertColumn(const wchar_t* name, int width, int index, bool fixedWidth)
 {
 	LVCOLUMN lvColumn{};
  
 	lvColumn.mask = LVCF_TEXT | LVCF_WIDTH;
 	lvColumn.cx = width;
 	lvColumn.pszText = const_cast<wchar_t*>(name);
+
+	if (fixedWidth)
+	{
+		lvColumn.mask |= LVCF_FMT;
+		lvColumn.fmt = LVCFMT_FIXED_WIDTH;
+	}
+
 	ListView_InsertColumn(_hSelf, index, &lvColumn);
 }
 
 void VerticalFileSwitcherListView::resizeColumns(int totalWidth)
 {
-	NppParameters& nppParams = NppParameters::getInstance();
-	bool isExtColumn = !nppParams.getNppGUI()._fileSwitcherWithoutExtColumn;
-	bool isPathColumn = !nppParams.getNppGUI()._fileSwitcherWithoutPathColumn;
+	const auto& nppGUI = NppParameters::getInstance().getNppGUI();
+
+	const bool isPinColumn = (nppGUI._tabStatus & TAB_PINBUTTON) == TAB_PINBUTTON;
+	const bool isExtColumn = !nppGUI._fileSwitcherWithoutExtColumn;
+	const bool isPathColumn = !nppGUI._fileSwitcherWithoutPathColumn;
 
 	const UINT dpi = DPIManagerV2::getDpiForWindow(_hParent);
-	const int extWidthDyn = DPIManagerV2::scale(nppParams.getNppGUI()._fileSwitcherExtWidth, dpi);
-	const int pathWidthDyn = DPIManagerV2::scale(nppParams.getNppGUI()._fileSwitcherPathWidth, dpi);
 
 	int totalColWidthDynExceptName = 0;
 	int colIndex = 0;
 
+	if (isPinColumn)
+	{
+		const int pinColWidth = DPIManagerV2::scale(g_TabPinBtnSize_DM + kPinImgPadding, dpi);
+		totalColWidthDynExceptName += pinColWidth;
+		ListView_SetColumnWidth(_hSelf, ++colIndex, pinColWidth);
+	}
+
 	if (isExtColumn)
 	{
+		const int extWidthDyn = DPIManagerV2::scale(nppGUI._fileSwitcherExtWidth, dpi);
 		totalColWidthDynExceptName += extWidthDyn;
 		ListView_SetColumnWidth(_hSelf, ++colIndex, extWidthDyn);
 	}
+
 	if (isPathColumn)
 	{
+		const int pathWidthDyn = DPIManagerV2::scale(nppGUI._fileSwitcherPathWidth, dpi);
 		totalColWidthDynExceptName += pathWidthDyn;
 		ListView_SetColumnWidth(_hSelf, ++colIndex, pathWidthDyn);
 	}

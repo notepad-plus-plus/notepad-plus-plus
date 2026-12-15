@@ -49,7 +49,6 @@ public:
 	virtual void init(HINSTANCE hInst, HWND hParent, UINT_PTR listViewID, HIMAGELIST hImaLst);
 	void destroy() override;
 	void initList();
-	BufferID getBufferInfoFromIndex(int index, int & view) const;
 	int newItem(BufferID bufferID, int iView);
 	int closeItem(BufferID bufferID, int iView);
 	void activateItem(BufferID bufferID, int iView);
@@ -57,7 +56,7 @@ public:
 	std::wstring getFullFilePath(size_t i) const;
 	void setItemColor(BufferID bufferID);
 	
-	void insertColumn(const wchar_t *name, int width, int index);
+	void insertColumn(const wchar_t* name, int width, int index, bool fixedWidth = false);
 	void resizeColumns(int totalWidth);
 	void deleteColumn(size_t i) {
 		ListView_DeleteColumn(_hSelf, i);
@@ -106,6 +105,8 @@ public:
 	int getDocColor(size_t index) const {
 		return getOpenedDocInfo(index)->_docColor;
 	}
+
+	bool setPinColImg(size_t index) const;
 
 protected:
 	struct VFSItem

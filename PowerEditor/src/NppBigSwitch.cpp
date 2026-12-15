@@ -4471,6 +4471,12 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 			::SendMessage(_pPublicInterface->getHSelf(), WM_SIZE, 0, 0);
 			_mainDocTab.refresh();
 			_subDocTab.refresh();
+
+			if (_pDocumentListPanel != nullptr)
+			{
+				_pDocumentListPanel->reload();
+			}
+
 			return TRUE;
 		}
 

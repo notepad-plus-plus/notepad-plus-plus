@@ -716,6 +716,14 @@ protected:
 	BufferID _currentBufferID = nullptr;
 	Buffer* _currentBuffer = nullptr;
 
+	// Result of the indentation style detection (tabs vs spaces), see issue #13860
+	struct IndentationInfo {
+		bool detected = false;	// a consistent indentation style was found
+		bool useTabs = false;	// true if the file indents with tabs
+		int tabWidth = 0;		// guessed indentation width, only valid when !useTabs
+	};
+	IndentationInfo detectIndentation() const;
+
 	int _codepage = CP_ACP;
 
 	bool _wrapRestoreNeeded = false;

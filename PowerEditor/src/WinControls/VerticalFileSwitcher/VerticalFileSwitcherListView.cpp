@@ -21,8 +21,6 @@
 
 #include <commctrl.h>
 
-#include <algorithm>
-#include <iterator>
 #include <memory>
 #include <stdexcept>
 #include <string>
@@ -159,13 +157,15 @@ void VerticalFileSwitcherListView::initList()
 		std::wstring dir = vfsItem.getDir();
 
 		LVITEM item{};
-		item.mask = LVIF_TEXT | LVIF_IMAGE | LVIF_GROUPID;
+		item.mask = LVIF_TEXT | LVIF_IMAGE | LVIF_PARAM | LVIF_GROUPID;
 
 		item.pszText = fn.data();
 		item.iItem = static_cast<int>(i);
 		item.iSubItem = 0;
 		item.iImage = vfsItem._odi->_status;
 		item.iGroupId = vfsItem._odi->_iView;
+		item.lParam = static_cast<LPARAM>(i);
+
 		ListView_InsertItem(_hSelf, &item);
 
 		int colIndex2 = 0;
@@ -244,38 +244,43 @@ void VerticalFileSwitcherListView::setItemIconStatus(BufferID bufferID)
 
 	int limit = kViewsLimit;
 
-	for (size_t i = 0; i < _items.size(); ++i)
+	LVITEM item{};
+	const int nbItem = ListView_GetItemCount(_hSelf);
+	for (int i = 0; i < nbItem; ++i)
 	{
-		if (_items[i]._odi->_bufID != bufferID)
+		item.mask = LVIF_PARAM;
+		item.iItem = i;
+		ListView_GetItem(_hSelf, &item);
+
+		auto& vfsItem = _items.at(static_cast<size_t>(item.lParam));
+		if (vfsItem._odi->_bufID != bufferID)
 		{
 			continue;
 		}
 
-		LVITEM item{};
 		item.mask = LVIF_IMAGE;
-		item.iItem = static_cast<int>(i);
 		item.iSubItem = 0;
 		item.iImage = buf->getIconStatusIdx();
 
-		if (_items[i]._odi->_fullPathName != fullPath)
+		if (vfsItem._odi->_fullPathName != fullPath)
 		{
-			_items[i]._odi->_fullPathName = fullPath;
-			_items[i]._path = fullPath;
+			vfsItem._odi->_fullPathName = fullPath;
+			vfsItem._path = fullPath;
 
-			fn = _items[i].getFn(!isExtColumn);
+			fn = vfsItem.getFn(!isExtColumn);
 			item.mask |= LVIF_TEXT;
 			item.pszText = fn.data();
 
 			int colIndex = 0;
 			if (isExtColumn)
 			{
-				ext = _items[i].getExt();
+				ext = vfsItem.getExt();
 				ListView_SetItemText(_hSelf, i, ++colIndex, ext.data());
 			}
 
 			if (isPathColumn)
 			{
-				dir = _items[i].getDir();
+				dir = vfsItem.getDir();
 				ListView_SetItemText(_hSelf, i, ++colIndex, dir.data());
 			}
 		}
@@ -295,14 +300,20 @@ void VerticalFileSwitcherListView::setItemColor(BufferID bufferID)
 
 	int limit = kViewsLimit;
 
-	for (size_t i = 0; i < _items.size(); ++i)
+	LVITEM item{};
+	const int nbItem = ListView_GetItemCount(_hSelf);
+	for (int i = 0; i < nbItem; ++i)
 	{
-		if (_items[i]._odi->_bufID != bufferID)
+		item.mask = LVIF_PARAM;
+		item.iItem = i;
+		ListView_GetItem(_hSelf, &item);
+		auto& odi = _items.at(static_cast<size_t>(item.lParam))._odi;
+		if (odi->_bufID != bufferID)
 		{
 			continue;
 		}
 
-		_items[i]._odi->_docColor = buf->getDocColorId();
+		odi->_docColor = buf->getDocColorId();
 		ListView_RedrawItems(_hSelf, i, i);
 
 		if (--limit <= 0)
@@ -318,7 +329,7 @@ std::wstring VerticalFileSwitcherListView::getFullFilePath(size_t i) const
 	if (i >= nbItem)
 		return L"";
 
-	return _items[i]._odi->_fullPathName;
+	return getOpenedDocInfo(i)->_fullPathName;
 }
 
 int VerticalFileSwitcherListView::closeItem(BufferID bufferID, int iView)
@@ -367,13 +378,15 @@ int VerticalFileSwitcherListView::add(BufferID bufferID, int iView)
 	std::wstring dir = vfsItem.getDir();
 
 	LVITEM item{};
-	item.mask = LVIF_TEXT | LVIF_IMAGE | LVIF_GROUPID;
+	item.mask = LVIF_TEXT | LVIF_IMAGE | LVIF_PARAM | LVIF_GROUPID;
 
 	item.pszText = fn.data();
 	item.iItem = _currentIndex;
 	item.iSubItem = 0;
 	item.iImage = buf->getIconStatusIdx();
 	item.iGroupId = iView;
+	item.lParam = static_cast<LPARAM>(_currentIndex);
+
 	ListView_InsertItem(_hSelf, &item);
 
 	int colIndex = 0;
@@ -393,9 +406,30 @@ int VerticalFileSwitcherListView::add(BufferID bufferID, int iView)
 
 void VerticalFileSwitcherListView::remove(int index)
 {
+	LVITEM item{};
+	item.mask = LVIF_PARAM;
+	item.iItem = index;
+	ListView_GetItem(_hSelf, &item);
+
+	const size_t vfsItemIdx = static_cast<size_t>(item.lParam);
+
 	ListView_DeleteItem(_hSelf, index);
-	_items.erase(_items.begin() + index);
+	_items.erase(_items.begin() + vfsItemIdx);
 	ListView_SetItemCount(_hSelf, _items.size());
+
+	const int nbItem = ListView_GetItemCount(_hSelf);
+
+	for (int i = 0; i < nbItem; ++i)
+	{
+		item.iItem = i;
+		ListView_GetItem(_hSelf, &item);
+
+		if (item.lParam > static_cast<LPARAM>(vfsItemIdx))
+		{
+			--item.lParam;
+			ListView_SetItem(_hSelf, &item);
+		}
+	}
 }
 
 void VerticalFileSwitcherListView::removeAll()
@@ -414,13 +448,20 @@ void VerticalFileSwitcherListView::removeAll()
 
 int VerticalFileSwitcherListView::find(BufferID bufferID, int iView) const
 {
-	const auto it = std::find_if(_items.begin(), _items.end(),
-		[bufferID, iView](const auto& item)
+	LVITEM item{};
+	const int nbItem = ListView_GetItemCount(_hSelf);
+	for (int i = 0; i < nbItem; ++i)
+	{
+		item.mask = LVIF_PARAM;
+		item.iItem = i;
+		ListView_GetItem(_hSelf, &item);
+		if (auto& odi = _items.at(static_cast<size_t>(item.lParam))._odi;
+			odi->_bufID == bufferID && odi->_iView == iView)
 		{
-			return item._odi->_bufID == bufferID && item._odi->_iView == iView;
-		});
-
-	return (it != _items.end()) ? static_cast<int>(std::distance(_items.begin(), it)) : -1;
+			return i;
+		}
+	}
+	return -1;
 }
 
 void VerticalFileSwitcherListView::insertColumn(const wchar_t *name, int width, int index)
@@ -469,14 +510,14 @@ void VerticalFileSwitcherListView::resizeColumns(int totalWidth)
 std::vector<BufferViewInfo> VerticalFileSwitcherListView::getSelectedFiles(bool reverse) const
 {
 	std::vector<BufferViewInfo> files;
-	int nbItem = ListView_GetItemCount(_hSelf);
+	const int nbItem = ListView_GetItemCount(_hSelf);
 	for (int i = 0; i < nbItem; ++i)
 	{
 		int isSelected = ListView_GetItemState(_hSelf, i, LVIS_SELECTED);
 		bool isChosen = reverse?isSelected != LVIS_SELECTED:isSelected == LVIS_SELECTED;
 		if (isChosen)
 		{
-			const auto& odi = _items.at(i)._odi;
+			const auto& odi = getOpenedDocInfo(static_cast<size_t>(i));
 			files.emplace_back(static_cast<BufferID>(odi->_bufID), odi->_iView);
 		}
 	}

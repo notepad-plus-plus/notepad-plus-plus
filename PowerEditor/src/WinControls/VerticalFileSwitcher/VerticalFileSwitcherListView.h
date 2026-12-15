@@ -96,7 +96,11 @@ public:
 	}
 
 	OpenedDocInfo* getOpenedDocInfo(size_t index) const {
-		return _items.at(index)._odi.get();
+		LVITEM item{};
+		item.mask = LVIF_PARAM;
+		item.iItem = static_cast<int>(index);
+		ListView_GetItem(_hSelf, &item);
+		return _items.at(static_cast<size_t>(item.lParam))._odi.get();
 	}
 
 	int getDocColor(size_t index) const {

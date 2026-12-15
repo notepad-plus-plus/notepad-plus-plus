@@ -254,7 +254,11 @@ void DocTabView::reSizeTo(RECT & rc)
 	{
 		TabBar::reSizeTo(rc);
 		rc.left	 += borderWidth;
-		rc.right -= borderWidth * 2;
+		// When the main window is maximized, keep the editor flush with the right
+		// edge so the vertical scrollbar stays reachable at the screen edge
+		// (Fitts's Law, issue #17883).
+		if (!::IsMaximized(_hParent))
+			rc.right -= borderWidth * 2;
 		rc.top   += borderWidth;
 		rc.bottom -= (borderWidth * 2);
 		_pView->reSizeTo(rc);

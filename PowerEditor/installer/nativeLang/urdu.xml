@@ -6,157 +6,481 @@
 	but Scintilla zone will be LTR by opening files (see the commented example).
 	Of course, user can set any direction they want afterward, and what they have set on document will be remembered across the sessions.
 	-->
-	<!-- Native-Langue name="Urdu" RTL="yes" editZoneRTL="no" filename="urdu.xml" -->
-	<Native-Langue name="Urdu" RTL="yes" filename="urdu.xml">
+	<!-- Native-Langue name="اردو" RTL="yes" editZoneRTL="no" filename="urdu.xml" version="8.9.9.1" -->
+	<Native-Langue name="اردو" RTL="yes" filename="urdu.xml" version="8.9.9.1">
 		<Menu>
 			<Main>
 				<!-- Main Menu Entries -->
 				<Entries>
 					<Item menuId="file" name="&amp;فائل"/>
-					<Item menuId="edit" name="&amp;ترميم"/>
+					<Item menuId="edit" name="&amp;ترمیم"/>
 					<Item menuId="search" name="&amp;تلاش"/>
-					<Item menuId="view" name="&amp;نمائش"/>
-					<Item menuId="encoding" name="&amp;اينکوڈنگ"/>
-					<Item menuId="language" name="&amp;پروگرامنگ زبان"/>
-					<Item menuId="settings" name="&amp;ترتيبات"/>
-					<Item menuId="macro" name="ميکرو"/>
-					<Item menuId="run" name="رن"/>
+					<Item menuId="view" name="&amp;منظر"/>
+					<Item menuId="encoding" name="&amp;انکوڈنگ"/>
+					<Item menuId="language" name="&amp;زبان"/>
+					<Item menuId="settings" name="&amp;ترتیبات"/>
+					<Item menuId="tools" name="&amp;اوزار"/>
+					<Item menuId="macro" name="&amp;میکرو"/>
+					<Item menuId="run" name="&amp;چلائیں"/>
+					<Item menuId="Plugins" name="&amp;پلگ اِنز"/>
+					<Item menuId="Window" name="&amp;ونڈو"/>
 				</Entries>
-
 				<!-- Sub Menu Entries -->
 				<SubEntries>
+					<Item subMenuId="file-openFolder" name="موجودہ &amp;فولڈر کھولیں"/>
+					<Item subMenuId="file-closeMore" name="&amp;متعدد دستاویزات بند کریں"/>
+					<Item subMenuId="file-recentFiles" name="&amp;حالیہ فائلیں"/>
+					<Item subMenuId="edit-insert" name="داخل کریں"/>
+					<Item subMenuId="edit-copyToClipboard" name="کلپ بورڈ پر &amp;کاپی کریں"/>
+					<Item subMenuId="edit-indent" name="&amp;حاشیہ"/>
+					<Item subMenuId="edit-convertCaseTo" name="حروف کی &amp;شکل بدلیں"/>
+					<Item subMenuId="edit-lineOperations" name="&amp;سطروں کے عمل"/>
+					<Item subMenuId="edit-comment" name="&amp;تبصرہ لگائیں/ہٹائیں"/>
+					<Item subMenuId="edit-autoCompletion" name="&amp;خودکار تکمیل"/>
+					<Item subMenuId="edit-eolConversion" name="&amp;سطر کے اختتام (EOL) کی تبدیلی"/>
+					<Item subMenuId="edit-blankOperations" name="&amp;خالی جگہ کے عمل"/>
+					<Item subMenuId="edit-pasteSpecial" name="&amp;خصوصی پیسٹ"/>
+					<Item subMenuId="edit-onSelection" name="&amp;انتخاب پر"/>
+					<Item subMenuId="edit-multiSelectALL" name="سب کا متعدد انتخاب"/>
+					<Item subMenuId="edit-multiSelectNext" name="اگلے کا متعدد انتخاب"/>
+					<Item subMenuId="edit-readonlyInNotepad++" name="Notepad++ میں صرف پڑھنے کے لیے"/>
+					<Item subMenuId="search-changeHistory" name="تبدیلیوں کی تاریخ"/>
+					<Item subMenuId="search-markAll" name="ٹوکن کی &amp;تمام مثالوں پر اسٹائل لگائیں"/>
+					<Item subMenuId="search-markOne" name="&amp;ایک ٹوکن پر اسٹائل لگائیں"/>
+					<Item subMenuId="search-unmarkAll" name="اسٹائل ہٹائیں"/>
+					<Item subMenuId="search-jumpUp" name="&amp;اوپر جائیں"/>
+					<Item subMenuId="search-jumpDown" name="&amp;نیچے جائیں"/>
+					<Item subMenuId="search-copyStyledText" name="اسٹائل والا متن &amp;کاپی کریں"/>
+					<Item subMenuId="search-bookmark" name="&amp;بُک مارک"/>
+					<Item subMenuId="view-currentFileIn" name="موجودہ فائل اس میں &amp;دیکھیں"/>
+					<Item subMenuId="view-showSymbol" name="&amp;علامات دکھائیں"/>
+					<Item subMenuId="view-zoom" name="&amp;زوم"/>
+					<Item subMenuId="view-moveCloneDocument" name="موجودہ دستاویز &amp;منتقل/نقل کریں"/>
+					<Item subMenuId="view-tab" name="&amp;ٹیب"/>
+					<Item subMenuId="view-collapseLevel" name="درجہ سمیٹیں"/>
+					<Item subMenuId="view-uncollapseLevel" name="درجہ پھیلائیں"/>
+					<Item subMenuId="view-project" name="پروجیکٹ"/>
+					<Item subMenuId="encoding-characterSets" name="حروف کا مجموعہ"/>
+					<Item subMenuId="encoding-arabic" name="عربی"/>
+					<Item subMenuId="encoding-baltic" name="بالٹک"/>
+					<Item subMenuId="encoding-celtic" name="کیلٹک"/>
+					<Item subMenuId="encoding-cyrillic" name="سیریلک"/>
+					<Item subMenuId="encoding-centralEuropean" name="وسطی یورپی"/>
+					<Item subMenuId="encoding-chinese" name="چینی"/>
+					<Item subMenuId="encoding-easternEuropean" name="مشرقی یورپی"/>
+					<Item subMenuId="encoding-greek" name="یونانی"/>
+					<Item subMenuId="encoding-hebrew" name="عبرانی"/>
+					<Item subMenuId="encoding-japanese" name="جاپانی"/>
+					<Item subMenuId="encoding-korean" name="کوریائی"/>
+					<Item subMenuId="encoding-northEuropean" name="شمالی یورپی"/>
+					<Item subMenuId="encoding-thai" name="تھائی"/>
+					<Item subMenuId="encoding-turkish" name="ترکی"/>
+					<Item subMenuId="encoding-westernEuropean" name="مغربی یورپی"/>
+					<Item subMenuId="encoding-vietnamese" name="ویتنامی"/>
+					<Item subMenuId="language-userDefinedLanguage" name="صارف کی بنائی ہوئی زبان"/>
+					<Item subMenuId="settings-import" name="درآمد کریں"/>
+					<Item subMenuId="tools-md5" name="MD5"/>
+					<Item subMenuId="tools-sha1" name="SHA-1"/>
+					<Item subMenuId="tools-sha256" name="SHA-256"/>
+					<Item subMenuId="tools-sha512" name="SHA-512"/>
+					<Item subMenuId="window-sortby" name="ترتیب دیں بلحاظ"/>
 				</SubEntries>
 
 				<!-- all menu item -->
 				<Commands>
-					<Item id="41001" name="&amp;نيا	Ctrl+N"/>
-					<Item id="41002" name="&amp;کھوليں	Ctrl+O"/>
-					<Item id="41003" name="منسوخ	Ctrl+W"/>
-					<Item id="41004" name="&amp;سب بند کريں"/>
-					<Item id="41005" name="حاليہ ڈاکيومنٹ کے علاوہ سب بند کريں"/>
-					<Item id="41006" name="&amp;محفوظ	Ctrl+S"/>
-					<Item id="41007" name="&amp;سب محفوظ کريں	Ctrl+Shift+S"/>
-					<Item id="41008" name="محفوظ &amp;بشکل..."/>
-					<Item id="41010" name="طباعت...	Ctrl+P"/>
-					<Item id="41011" name="&amp;خروج"/>
+					<Item id="41001" name="&amp;نیا"/>
+					<Item id="41002" name="&amp;کھولیں..."/>
+					<Item id="41019" name="ایکسپلورر"/>
+					<Item id="41020" name="cmd"/>
+					<Item id="41027" name="PowerShell"/>
+					<Item id="41025" name="فولڈر بطور &amp;ورک اسپیس"/>
+					<Item id="41003" name="&amp;بند کریں"/>
+					<Item id="41004" name="&amp;سب بند کریں"/>
+					<Item id="41005" name="موجودہ دستاویز کے سوا سب بند کریں"/>
+					<Item id="41026" name="پِن شدہ دستاویزات کے سوا سب بند کریں"/>
+					<Item id="41009" name="بائیں طرف کی سب بند کریں"/>
+					<Item id="41018" name="دائیں طرف کی سب بند کریں"/>
+					<Item id="41024" name="تمام غیر تبدیل شدہ بند کریں"/>
+					<Item id="41006" name="&amp;محفوظ کریں"/>
+					<Item id="41007" name="&amp;سب محفوظ کریں"/>
+					<Item id="41008" name="&amp;بطور محفوظ کریں..."/>
+					<Item id="41010" name="&amp;پرنٹ کریں..."/>
+					<Item id="1001" name="&amp;ابھی پرنٹ کریں"/>
+					<Item id="41011" name="&amp;باہر نکلیں"/>
+					<Item id="41012" name="&amp;سیشن لوڈ کریں..."/>
+					<Item id="41013" name="&amp;سیشن محفوظ کریں..."/>
+					<Item id="41014" name="ڈسک سے &amp;دوبارہ لوڈ کریں"/>
+					<Item id="41015" name="&amp;نقل بطور محفوظ کریں..."/>
+					<Item id="41016" name="ری سائیکل &amp;بن میں منتقل کریں"/>
+					<Item id="41017" name="&amp;نام تبدیل کریں..."/>
+					<Item id="41021" name="حال ہی میں بند کی گئی فائل بحال کریں"/>
+					<Item id="41022" name="فولڈر بطور &amp;ورک اسپیس کھولیں..."/>
+					<Item id="41023" name="&amp;ڈیفالٹ ویوور میں کھولیں"/>
+					<Item id="42001" name="&amp;کٹ"/>
+					<Item id="42002" name="&amp;کاپی"/>
+					<Item id="42003" name="&amp;کالعدم کریں"/>
+					<Item id="42004" name="&amp;دوبارہ کریں"/>
+					<Item id="42005" name="&amp;پیسٹ"/>
+					<Item id="42006" name="&amp;حذف کریں"/>
+					<Item id="42007" name="&amp;سب منتخب کریں"/>
+					<Item id="42020" name="انتخاب &amp;شروع/ختم کریں"/>
+					<Item id="42089" name="کالم موڈ میں انتخاب شروع/ختم کریں"/>
+					<Item id="42084" name="تاریخ و وقت (مختصر)"/>
+					<Item id="42085" name="تاریخ و وقت (تفصیلی)"/>
+					<Item id="42086" name="تاریخ و وقت (اپنی مرضی کا)"/>
+					<Item id="42008" name="سطر کا حاشیہ بڑھائیں"/>
+					<Item id="42009" name="سطر کا حاشیہ گھٹائیں"/>
+					<Item id="42010" name="موجودہ سطر دہرائیں"/>
+					<Item id="42079" name="دہرائی گئی سطریں ہٹائیں"/>
+					<Item id="42077" name="لگاتار دہرائی گئی سطریں ہٹائیں"/>
+					<Item id="42012" name="سطریں تقسیم کریں"/>
+					<Item id="42013" name="سطریں جوڑیں"/>
+					<Item id="42014" name="موجودہ سطر اوپر لے جائیں"/>
+					<Item id="42015" name="موجودہ سطر نیچے لے جائیں"/>
+					<Item id="42059" name="سطریں حروفِ تہجی کے لحاظ سے صعودی ترتیب دیں"/>
+					<Item id="42060" name="سطریں حروفِ تہجی کے لحاظ سے نزولی ترتیب دیں"/>
+					<Item id="42080" name="سطریں حروفِ تہجی کے لحاظ سے صعودی ترتیب دیں، حروف کی شکل نظر انداز"/>
+					<Item id="42081" name="سطریں حروفِ تہجی کے لحاظ سے نزولی ترتیب دیں، حروف کی شکل نظر انداز"/>
+					<Item id="42100" name="سطریں مقامی ترتیب کے لحاظ سے صعودی ترتیب دیں"/>
+					<Item id="42101" name="سطریں مقامی ترتیب کے لحاظ سے نزولی ترتیب دیں"/>
+					<Item id="42104" name="سطریں لمبائی کے لحاظ سے صعودی ترتیب دیں"/>
+					<Item id="42105" name="سطریں لمبائی کے لحاظ سے نزولی ترتیب دیں"/>
+					<Item id="42061" name="سطریں بطور عدد صحیح صعودی ترتیب دیں"/>
+					<Item id="42062" name="سطریں بطور عدد صحیح نزولی ترتیب دیں"/>
+					<Item id="42063" name="سطریں بطور اعشاریہ (کاما) صعودی ترتیب دیں"/>
+					<Item id="42064" name="سطریں بطور اعشاریہ (کاما) نزولی ترتیب دیں"/>
+					<Item id="42065" name="سطریں بطور اعشاریہ (نقطہ) صعودی ترتیب دیں"/>
+					<Item id="42066" name="سطریں بطور اعشاریہ (نقطہ) نزولی ترتیب دیں"/>
+					<Item id="42083" name="سطروں کی ترتیب الٹ دیں"/>
+					<Item id="42078" name="سطروں کی ترتیب بے ترتیب کریں"/>
+					<Item id="42016" name="&amp;بڑے حروف (UPPERCASE)"/>
+					<Item id="42017" name="&amp;چھوٹے حروف (lowercase)"/>
+					<Item id="42067" name="&amp;ہر لفظ کا پہلا حرف بڑا (Proper Case)"/>
+					<Item id="42068" name="ہر لفظ کا پہلا حرف بڑا، ملا جلا (Proper Case blend)"/>
+					<Item id="42069" name="&amp;جملے کا پہلا حرف بڑا (Sentence case)"/>
+					<Item id="42070" name="جملے کا پہلا حرف بڑا، ملا جلا (Sentence case blend)"/>
+					<Item id="42071" name="&amp;حروف کی شکل الٹ دیں (iNVERT cASE)"/>
+					<Item id="42072" name="&amp;بے ترتیب حروف (ranDOm CasE)"/>
+					<Item id="42073" name="فائل کھولیں"/>
+					<Item id="42074" name="موجودہ فولڈر ایکسپلورر میں کھولیں"/>
+					<Item id="42106" name="انتخاب چھپائیں █ (Shift: ●)"/>
+					<Item id="42075" name="انٹرنیٹ پر تلاش کریں"/>
+					<Item id="42076" name="سرچ انجن تبدیل کریں..."/>
+					<Item id="42090" name="حروف کی شکل نظر انداز اور پورا لفظ"/>
+					<Item id="42091" name="صرف حروف کی شکل ملائیں"/>
+					<Item id="42092" name="صرف پورا لفظ ملائیں"/>
+					<Item id="42093" name="حروف کی شکل اور پورا لفظ ملائیں"/>
+					<Item id="42094" name="حروف کی شکل نظر انداز اور پورا لفظ"/>
+					<Item id="42095" name="صرف حروف کی شکل ملائیں"/>
+					<Item id="42096" name="صرف پورا لفظ ملائیں"/>
+					<Item id="42097" name="حروف کی شکل اور پورا لفظ ملائیں"/>
+					<Item id="42098" name="آخری شامل کیا گیا متعدد انتخاب کالعدم کریں"/>
+					<Item id="42099" name="موجودہ چھوڑیں اور اگلے متعدد انتخاب پر جائیں"/>
+					<Item id="42018" name="&amp;ریکارڈنگ شروع کریں"/>
+					<Item id="42019" name="ریکارڈنگ &amp;روکیں"/>
+					<Item id="42021" name="&amp;دوبارہ چلائیں"/>
+					<Item id="42022" name="ایک سطر کا تبصرہ لگائیں/ہٹائیں"/>
+					<Item id="42023" name="بلاک تبصرہ"/>
+					<Item id="42047" name="بلاک تبصرہ ہٹائیں"/>
+					<Item id="42024" name="آخر کی خالی جگہ ہٹائیں"/>
+					<Item id="42042" name="شروع کی خالی جگہ ہٹائیں"/>
+					<Item id="42043" name="شروع اور آخر کی خالی جگہ ہٹائیں"/>
+					<Item id="42044" name="سطر کا اختتام (EOL) خالی جگہ میں بدلیں"/>
+					<Item id="42045" name="دونوں طرف سے ہٹائیں اور EOL خالی جگہ میں بدلیں"/>
+					<Item id="42046" name="ٹیب کو خالی جگہ میں بدلیں"/>
+					<Item id="42054" name="خالی جگہ کو ٹیب میں بدلیں (تمام)"/>
+					<Item id="42053" name="خالی جگہ کو ٹیب میں بدلیں (شروع کی)"/>
+					<Item id="42038" name="HTML مواد پیسٹ کریں"/>
+					<Item id="42039" name="RTF مواد پیسٹ کریں"/>
+					<Item id="42048" name="بائنری مواد کاپی کریں"/>
+					<Item id="42049" name="بائنری مواد کٹ کریں"/>
+					<Item id="42050" name="بائنری مواد پیسٹ کریں"/>
+					<Item id="42082" name="لنک کاپی کریں"/>
+					<Item id="42037" name="کالم موڈ..."/>
+					<Item id="42034" name="&amp;کالم ایڈیٹر..."/>
+					<Item id="42051" name="&amp;حروف کا پینل"/>
+					<Item id="42052" name="کلپ بورڈ کی &amp;تاریخ"/>
+					<Item id="42025" name="موجودہ ریکارڈ شدہ میکرو &amp;محفوظ کریں..."/>
+					<Item id="42026" name="متن کی سمت &amp;دائیں سے بائیں"/>
+					<Item id="42027" name="متن کی سمت &amp;بائیں سے دائیں"/>
+					<Item id="42028" name="موجودہ دستاویز صرف پڑھنے کے لیے"/>
+					<Item id="42102" name="تمام دستاویزات صرف پڑھنے کے لیے"/>
+					<Item id="42103" name="تمام دستاویزات سے &quot;صرف پڑھنے کے لیے&quot; ہٹائیں"/>
+					<Item id="42029" name="موجودہ فائل کا راستہ کاپی کریں"/>
+					<Item id="42030" name="موجودہ فائل کا نام کاپی کریں"/>
+					<Item id="42031" name="موجودہ فولڈر کا راستہ کاپی کریں"/>
+					<Item id="42087" name="تمام فائلوں کے نام کاپی کریں"/>
+					<Item id="42088" name="تمام فائلوں کے راستے کاپی کریں"/>
+					<Item id="42032" name="میکرو کئی بار &amp;چلائیں..."/>
+					<Item id="42033" name="ونڈوز میں &quot;صرف پڑھنے کے لیے&quot; کی خصوصیت"/>
+					<Item id="42035" name="ایک سطر کا تبصرہ لگائیں"/>
+					<Item id="42036" name="ایک سطر کا تبصرہ ہٹائیں"/>
+					<Item id="42055" name="خالی سطریں ہٹائیں"/>
+					<Item id="42056" name="خالی سطریں ہٹائیں (خالی جگہ والی بھی)"/>
+					<Item id="42057" name="موجودہ سطر کے اوپر خالی سطر داخل کریں"/>
+					<Item id="42058" name="موجودہ سطر کے نیچے خالی سطر داخل کریں"/>
+					<Item id="43001" name="&amp;تلاش کریں..."/>
+					<Item id="43002" name="&amp;اگلا تلاش کریں"/>
+					<Item id="43003" name="&amp;بدلیں..."/>
+					<Item id="43004" name="&amp;سطر پر جائیں..."/>
+					<Item id="43005" name="بُک مارک لگائیں/ہٹائیں"/>
+					<Item id="43006" name="اگلا بُک مارک"/>
+					<Item id="43007" name="پچھلا بُک مارک"/>
+					<Item id="43008" name="تمام بُک مارک ہٹائیں"/>
+					<Item id="43018" name="بُک مارک والی سطریں کٹ کریں"/>
+					<Item id="43019" name="بُک مارک والی سطریں کاپی کریں"/>
+					<Item id="43020" name="بُک مارک والی سطروں پر پیسٹ کریں (بدل کر)"/>
+					<Item id="43021" name="بُک مارک والی سطریں ہٹائیں"/>
+					<Item id="43051" name="بغیر بُک مارک والی سطریں ہٹائیں"/>
+					<Item id="43050" name="بُک مارک الٹ دیں"/>
+					<Item id="43052" name="حد کے اندر حروف &amp;تلاش کریں..."/>
+					<Item id="43053" name="{} [] یا () کے &amp;درمیان سب منتخب کریں"/>
+					<Item id="43009" name="&amp;مماثل قوسین پر جائیں"/>
+					<Item id="43010" name="&amp;پچھلا تلاش کریں"/>
+					<Item id="43011" name="&amp;بتدریج تلاش"/>
+					<Item id="43013" name="&amp;فائلوں میں تلاش کریں"/>
+					<Item id="43014" name="(&amp;عارضی) اگلا تلاش کریں"/>
+					<Item id="43015" name="(&amp;عارضی) پچھلا تلاش کریں"/>
+					<Item id="43022" name="پہلا اسٹائل لگائیں"/>
+					<Item id="43023" name="پہلا اسٹائل ہٹائیں"/>
+					<Item id="43024" name="دوسرا اسٹائل لگائیں"/>
+					<Item id="43025" name="دوسرا اسٹائل ہٹائیں"/>
+					<Item id="43026" name="تیسرا اسٹائل لگائیں"/>
+					<Item id="43027" name="تیسرا اسٹائل ہٹائیں"/>
+					<Item id="43028" name="چوتھا اسٹائل لگائیں"/>
+					<Item id="43029" name="چوتھا اسٹائل ہٹائیں"/>
+					<Item id="43030" name="پانچواں اسٹائل لگائیں"/>
+					<Item id="43031" name="پانچواں اسٹائل ہٹائیں"/>
+					<Item id="43032" name="تمام اسٹائل ہٹائیں"/>
+					<Item id="43033" name="پہلا اسٹائل"/>
+					<Item id="43034" name="دوسرا اسٹائل"/>
+					<Item id="43035" name="تیسرا اسٹائل"/>
+					<Item id="43036" name="چوتھا اسٹائل"/>
+					<Item id="43037" name="پانچواں اسٹائل"/>
+					<Item id="43038" name="تلاش کے نشان کا اسٹائل"/>
+					<Item id="43039" name="پہلا اسٹائل"/>
+					<Item id="43040" name="دوسرا اسٹائل"/>
+					<Item id="43041" name="تیسرا اسٹائل"/>
+					<Item id="43042" name="چوتھا اسٹائل"/>
+					<Item id="43043" name="پانچواں اسٹائل"/>
+					<Item id="43044" name="تلاش کے نشان کا اسٹائل"/>
+					<Item id="43055" name="پہلا اسٹائل"/>
+					<Item id="43056" name="دوسرا اسٹائل"/>
+					<Item id="43057" name="تیسرا اسٹائل"/>
+					<Item id="43058" name="چوتھا اسٹائل"/>
+					<Item id="43059" name="پانچواں اسٹائل"/>
+					<Item id="43060" name="تمام اسٹائل"/>
+					<Item id="43061" name="تلاش کے نشان کا اسٹائل"/>
+					<Item id="43062" name="پہلا اسٹائل استعمال کر کے"/>
+					<Item id="43063" name="دوسرا اسٹائل استعمال کر کے"/>
+					<Item id="43064" name="تیسرا اسٹائل استعمال کر کے"/>
+					<Item id="43065" name="چوتھا اسٹائل استعمال کر کے"/>
+					<Item id="43066" name="پانچواں اسٹائل استعمال کر کے"/>
+					<Item id="43067" name="اگلی تبدیلی پر جائیں"/>
+					<Item id="43068" name="پچھلی تبدیلی پر جائیں"/>
+					<Item id="43069" name="تبدیلیوں کی تاریخ صاف کریں"/>
+					<Item id="43045" name="تلاش کے نتائج کی &amp;ونڈو"/>
+					<Item id="43046" name="اگلا تلاش &amp;نتیجہ"/>
+					<Item id="43047" name="پچھلا تلاش &amp;نتیجہ"/>
+					<Item id="43048" name="&amp;منتخب کریں اور اگلا تلاش کریں"/>
+					<Item id="43049" name="&amp;منتخب کریں اور پچھلا تلاش کریں"/>
+					<Item id="43054" name="&amp;نشان لگائیں..."/>
+					<Item id="43501" name="منتخب کو بند کریں"/>
+					<Item id="43502" name="باقی سب بند کریں"/>
+					<Item id="43503" name="منتخب نام کاپی کریں"/>
+					<Item id="43504" name="منتخب راستے کاپی کریں"/>
+					<Item id="44009" name="&amp;پوسٹ اِٹ"/>
+					<Item id="44010" name="سب سمیٹیں"/>
+					<Item id="44011" name="&amp;توجہ موڈ (بغیر خلل)"/>
+					<Item id="44019" name="تمام حروف دکھائیں"/>
+					<Item id="44020" name="حاشیے کی رہنما لکیریں دکھائیں"/>
+					<Item id="44022" name="&amp;لفظوں کو لپیٹیں"/>
+					<Item id="44023" name="زوم &amp;اِن (Ctrl+ماؤس وہیل اوپر)"/>
+					<Item id="44024" name="زوم &amp;آؤٹ (Ctrl+ماؤس وہیل نیچے)"/>
+					<Item id="44025" name="خالی جگہ اور ٹیب دکھائیں"/>
+					<Item id="44026" name="سطر کا اختتام دکھائیں"/>
+					<Item id="44027" name="&amp;تمام منظروں میں ہم آہنگ کریں"/>
+					<Item id="44029" name="سب پھیلائیں"/>
+					<Item id="44030" name="موجودہ درجہ سمیٹیں"/>
+					<Item id="44031" name="موجودہ درجہ پھیلائیں"/>
+					<Item id="44049" name="&amp;خلاصہ..."/>
+					<Item id="44080" name="&amp;دستاویز کا نقشہ"/>
+					<Item id="44070" name="&amp;دستاویزات کی فہرست"/>
+					<Item id="44084" name="&amp;فنکشنز کی فہرست"/>
+					<Item id="44085" name="فولڈر بطور ورک اسپیس"/>
+					<Item id="44086" name="پہلا ٹیب"/>
+					<Item id="44087" name="دوسرا ٹیب"/>
+					<Item id="44088" name="تیسرا ٹیب"/>
+					<Item id="44089" name="چوتھا ٹیب"/>
+					<Item id="44090" name="پانچواں ٹیب"/>
+					<Item id="44091" name="چھٹا ٹیب"/>
+					<Item id="44092" name="ساتواں ٹیب"/>
+					<Item id="44093" name="آٹھواں ٹیب"/>
+					<Item id="44094" name="نواں ٹیب"/>
+					<Item id="44116" name="سب سے پہلا ٹیب"/>
+					<Item id="44117" name="آخری ٹیب"/>
+					<Item id="44095" name="اگلا ٹیب"/>
+					<Item id="44096" name="پچھلا ٹیب"/>
+					<Item id="44097" name="&amp;نگرانی (tail -f)"/>
+					<Item id="44098" name="ٹیب آگے لے جائیں"/>
+					<Item id="44099" name="ٹیب پیچھے لے جائیں"/>
+					<Item id="44110" name="رنگ ہٹائیں"/>
+					<Item id="44111" name="رنگ 1 لگائیں"/>
+					<Item id="44112" name="رنگ 2 لگائیں"/>
+					<Item id="44113" name="رنگ 3 لگائیں"/>
+					<Item id="44114" name="رنگ 4 لگائیں"/>
+					<Item id="44115" name="رنگ 5 لگائیں"/>
+					<Item id="44130" name="نہ چھپنے والے حروف دکھائیں"/>
+					<Item id="44131" name="کنٹرول حروف اور یونیکوڈ EOL دکھائیں"/>
+					<Item id="44032" name="&amp;پوری اسکرین موڈ آن/آف"/>
+					<Item id="44033" name="&amp;ڈیفالٹ زوم بحال کریں"/>
+					<Item id="44034" name="ہمیشہ &amp;اوپر"/>
+					<Item id="44035" name="&amp;عمودی اسکرولنگ ہم آہنگ کریں"/>
+					<Item id="44036" name="&amp;افقی اسکرولنگ ہم آہنگ کریں"/>
+					<Item id="44041" name="لپیٹنے کی علامت دکھائیں"/>
+					<Item id="44072" name="&amp;دوسرے منظر پر توجہ"/>
+					<Item id="44081" name="پروجیکٹ پینل &amp;1"/>
+					<Item id="44082" name="پروجیکٹ پینل &amp;2"/>
+					<Item id="44083" name="پروجیکٹ پینل &amp;3"/>
+					<Item id="45001" name="ونڈوز (CR LF)"/>
+					<Item id="45002" name="یونکس (LF)"/>
+					<Item id="45003" name="میکنٹوش (CR)"/>
+					<Item id="45004" name="ANSI"/>
+					<Item id="45005" name="UTF-8-BOM"/>
+					<Item id="45006" name="UTF-16 BE BOM"/>
+					<Item id="45007" name="UTF-16 LE BOM"/>
+					<Item id="45008" name="UTF-8"/>
+					<Item id="45009" name="ANSI میں بدلیں"/>
+					<Item id="45010" name="UTF-8 میں بدلیں"/>
+					<Item id="45011" name="UTF-8-BOM میں بدلیں"/>
+					<Item id="45012" name="UTF-16 BE BOM میں بدلیں"/>
+					<Item id="45013" name="UTF-16 LE BOM میں بدلیں"/>
+					<Item id="45060" name="Big5 (روایتی)"/>
+					<Item id="45061" name="GB2312 (سادہ)"/>
+					<Item id="45054" name="OEM 861: آئس لینڈی"/>
+					<Item id="45057" name="OEM 865: نارڈک"/>
+					<Item id="45053" name="OEM 860: پرتگالی"/>
+					<Item id="45056" name="OEM 863: فرانسیسی"/>
+					<Item id="10001" name="دوسرے منظر میں &amp;منتقل کریں"/>
+					<Item id="10002" name="دوسرے منظر میں &amp;نقل بنائیں"/>
+					<Item id="10003" name="نئی ونڈو میں &amp;منتقل کریں"/>
+					<Item id="10004" name="نئی ونڈو میں &amp;کھولیں"/>
+					<Item id="10005" name="شروع میں لے جائیں"/>
+					<Item id="10006" name="آخر میں لے جائیں"/>
+					<Item id="46001" name="اسٹائل ترتیب دینے والا..."/>
+					<Item id="46016" name="کوئی نہیں (عام متن)"/>
+					<Item id="46250" name="اپنی زبان بنائیں..."/>
+					<Item id="46300" name="صارف کی بنائی ہوئی زبانوں کا فولڈر کھولیں..."/>
+					<Item id="46301" name="Notepad++ صارف کی بنائی ہوئی زبانوں کا مجموعہ"/>
+					<Item id="46180" name="صارف کی بنائی ہوئی"/>
+					<Item id="47000" name="Notepad++ کے بارے میں"/>
+					<Item id="47010" name="کمانڈ لائن آرگیومنٹس..."/>
+					<Item id="47001" name="Notepad++ ہوم پیج"/>
+					<Item id="47002" name="Notepad++ پروجیکٹ پیج"/>
+					<Item id="47003" name="Notepad++ آن لائن صارف گائیڈ"/>
+					<Item id="47004" name="Notepad++ کمیونٹی (فورم)"/>
+					<Item id="47012" name="ڈیبگ معلومات..."/>
+					<Item id="47005" name="مزید پلگ اِنز حاصل کریں"/>
+					<Item id="47006" name="Notepad++ اپ ڈیٹ کریں"/>
+					<Item id="47009" name="اپ ڈیٹر پراکسی سیٹ کریں..."/>
+					<Item id="48005" name="پلگ اِن درآمد کریں..."/>
+					<Item id="48006" name="اسٹائل تھیم درآمد کریں..."/>
+					<Item id="48018" name="دائیں کلک کا مینو ترمیم کریں"/>
+					<Item id="48009" name="شارٹ کٹ میپر..."/>
+					<Item id="48011" name="ترجیحات..."/>
+					<Item id="48014" name="پلگ اِنز کا فولڈر کھولیں..."/>
+					<Item id="48015" name="پلگ اِنز ایڈمن..."/>
+					<Item id="48501" name="بنائیں..."/>
+					<Item id="48502" name="فائلوں سے بنائیں..."/>
+					<Item id="48503" name="انتخاب سے بنا کر کلپ بورڈ پر رکھیں"/>
+					<Item id="48504" name="بنائیں..."/>
+					<Item id="48505" name="فائلوں سے بنائیں..."/>
+					<Item id="48506" name="انتخاب سے بنا کر کلپ بورڈ پر رکھیں"/>
+					<Item id="48507" name="بنائیں..."/>
+					<Item id="48508" name="فائلوں سے بنائیں..."/>
+					<Item id="48509" name="انتخاب سے بنا کر کلپ بورڈ پر رکھیں"/>
+					<Item id="48510" name="بنائیں..."/>
+					<Item id="48511" name="فائلوں سے بنائیں..."/>
+					<Item id="48512" name="انتخاب سے بنا کر کلپ بورڈ پر رکھیں"/>
+					<Item id="49000" name="&amp;چلائیں..."/>
+					<Item id="49001" name="shortcuts.xml کی جانچ کریں"/>
 
-					<Item id="41012" name="نشست لوڈ..."/>
-					<Item id="41013" name="نشست محفوظ..."/>
+					<Item id="50000" name="فنکشن کی تکمیل"/>
+					<Item id="50001" name="لفظ کی تکمیل"/>
+					<Item id="50002" name="فنکشن کے پیرامیٹرز کا اشارہ"/>
+					<Item id="50010" name="فنکشن کے پیرامیٹرز کا پچھلا اشارہ"/>
+					<Item id="50011" name="فنکشن کے پیرامیٹرز کا اگلا اشارہ"/>
+					<Item id="50005" name="میکرو ریکارڈنگ آن/آف"/>
+					<Item id="50006" name="راستے کی تکمیل"/>
+					<Item id="44042" name="سطریں &amp;چھپائیں"/>
+					<Item id="42040" name="تمام حالیہ فائلیں کھولیں"/>
+					<Item id="42041" name="حالیہ فائلوں کی فہرست خالی کریں"/>
+					<Item id="48016" name="شارٹ کٹ تبدیل کریں/میکرو حذف کریں..."/>
+					<Item id="48017" name="شارٹ کٹ تبدیل کریں/کمانڈ حذف کریں..."/>
 
-					<Item id="42001" name="&amp;کٹ	Ctrl+X"/>
-					<Item id="42002" name="&amp;نقل	Ctrl+C"/>
-					<Item id="42003" name="&amp;ان ڈو	Ctrl+Z"/>
-					<Item id="42004" name="&amp;ري ڈو	Ctrl+Y"/>
-					<Item id="42005" name="&amp;چسپاں	Ctrl+V"/>
-					<Item id="42006" name="&amp;حذف	Del"/>
-					<Item id="42007" name="سب&amp;منتخب	Ctrl+A"/>
-					<Item id="42008" name="ٹيب داخل کريں	TAB"/>
-					<Item id="42009" name="ٹيب ختم کريں	Shift+TAB"/>
-					<Item id="42010" name="حاليہ سطر کو ڈبل کريں	Ctrl+D"/>
-					<Item id="42011" name="حاليہ سطر کو منتقل کريں	Ctrl+T"/>
-					<Item id="42012" name="سطريں تقسيم کريں	Ctrl+I"/>
-					<Item id="42013" name="سطريں ملائيں	Ctrl+J"/>
-					<Item id="42014" name="حاليہ سطر کو اوپر منتقل کريں	Ctrl+Shift+Up"/>
-					<Item id="42015" name="حاليہ سطر کو نيچے منتقل کريں	Ctrl+Shift+Down"/>
-					<Item id="42016" name="انگريزي حروف بڑے	Ctrl+Shift+U"/>
-					<Item id="42017" name="انگريزي حروف چھوٹے	Ctrl+U"/>
-					<Item id="42018" name="&amp;اندراج شروع	Ctrl+Shift+R"/>
-					<Item id="42019" name="&amp;اندراج منسوخ	Ctrl+Shift+R"/>
-					<Item id="42021" name="&amp;واپپس	Ctrl+Shift+P"/>
-					<Item id="42022" name="زمرة تعليق/إلغاء تعليق"/>
-					<Item id="42023" name="جاري تبصرہ"/>
-					<Item id="42024" name="آخ ميں مسافتيں ختم کتيں"/>
-					<Item id="42025" name="حاليہ مندرج ميکرو محفوظ کريں"/>
-					<Item id="42026" name="متن دائيں سے بائيں	Ctrl+Alt+R"/>
-					<Item id="42027" name="متن بائيں سے دائيں	Ctrl+Alt+L"/>
-
-					<Item id="43001" name="&amp;تلاش...	Ctrl+F"/>
-					<Item id="43002" name="&amp;تخليق	F3"/>
-					<Item id="43003" name="تبديل...	Ctrl+H"/>
-					<Item id="43004" name="سطر پر جائيں	Ctrl+G"/>
-					<Item id="43005" name="ثبت المؤشر	Ctrl+F2"/>
-					<Item id="43006" name="المؤشر التالي	F2"/>
-					<Item id="43007" name="المؤشر اللاحق	Shift+F2"/>
-					<Item id="43008" name="مسح جميع المؤشرات"/>
-					<Item id="43009" name="إذهب إلى القوس المطابق	Ctrl+B"/>
-					<Item id="43010" name="إيجاد السابق	Shift+F3"/>
-					<Item id="43013" name="فائلوں ميں تلاش	Ctrl+Shift+F"/>
-
-
-
-
-
-
-
-
-
-
-					<Item id="44010" name="سب کو فولڈ کريں	Alt+0"/>
-					<Item id="44011" name="تعريف حوار المستخدم"/>
-
-
-
-
-
-
-
-					<Item id="44019" name="تمام حروف دکھائيں"/>
-					<Item id="44020" name="أظهر موجه الطلب"/>
-
-					<Item id="44022" name="غلِّف"/>
-					<Item id="44023" name="&amp;تصغير	Ctrl-Mouse Wheel Up"/>
-					<Item id="44024" name="تك&amp;بير	Ctrl-Mouse Wheel Down"/>
-					<Item id="44025" name="أظهر المسافات البيضاء و تاب"/>
-					<Item id="44026" name="سطر کا اختتام دکھائيں"/>
-
-
-					<Item id="44029" name="عدم لف الكل	Alt+Shift+0"/>
-					<Item id="44030" name=" ألغي المستوى الحالي	Ctrl+Alt+F"/>
-					<Item id="44031" name="لا تلغي المستوى الحالي	Ctrl+Alt+Shift+F"/>
-					<Item id="44032" name="تكبير الشاشة 	F11"/>
-					<Item id="44033" name="إعدادات التقريب الإفتراضية	Ctrl+/(keypad)"/>
-					<Item id="44034" name="دائماً بالأعلى"/>
-					<Item id="44035" name="تزامن التحريك العمودي"/>
-					<Item id="44036" name="تزامن التحريك الأفقي"/>
-					<Item id="45001" name="حول لصيغة ويندوز"/>
-					<Item id="45002" name="حول لصيغة يونيكس"/>
-					<Item id="45003" name="حول لصيغة ماكنتوش"/>
-					<Item id="45004" name="رمز برائے ANSI"/>
-					<Item id="45005" name="رمز برائے UTF-8"/>
-					<Item id="45006" name=" رمز برائے (UCS-2 Big Endian)"/>
-					<Item id="45007" name=" رمز برائے (UCS-2 Little Endian)"/>
-					<Item id="45008" name=" رمز برائے (UTF-8 (without BOM))"/>
-
-					<Item id="10001" name="إذهب إلى منظر آخر"/>
-					<Item id="10002" name="انسخ إلى منظر آخر"/>
-
-					<Item id="46001" name="نمط معرف ..."/>
-					<Item id="47000" name="حول...	F1"/>
-
-
-
-
-
-
-
-
-
-					<Item id="48009" name="راسم الإختصار..."/>
-
-					<Item id="49000" name="&amp;رن..."/>
+					<Item id="11001" name="&amp;ونڈوز..."/>
+					<Item id="11002" name="نام: الف سے ے"/>
+					<Item id="11003" name="نام: ے سے الف"/>
+					<Item id="11004" name="راستہ: الف سے ے"/>
+					<Item id="11005" name="راستہ: ے سے الف"/>
+					<Item id="11006" name="قسم: الف سے ے"/>
+					<Item id="11007" name="قسم: ے سے الف"/>
+					<Item id="11008" name="مواد کی لمبائی: صعودی"/>
+					<Item id="11009" name="مواد کی لمبائی: نزولی"/>
+					<Item id="11010" name="ترمیم کا وقت: صعودی"/>
+					<Item id="11011" name="ترمیم کا وقت: نزولی"/>
 				</Commands>
 			</Main>
-			<Splitter>
-			</Splitter>
 			<TabBar>
-				<Item CMID="0" name="اغلقني"/>
-				<Item CMID="1" name="اغلقهم كلهم ماعداي"/>
-				<Item CMID="2" name="احفظني"/>
-				<Item CMID="3" name="احفظني باسم ..."/>
-				<Item CMID="4" name="اطبعني"/>
-				<Item CMID="5" name="اذهب الى منظر آخر"/>
-				<Item CMID="6" name="انسخ الى منظر آخر"/>
+				<Item CMDID="41003" name="بند کریں"/>
+				<Item CMDID="0" name="متعدد ٹیب بند کریں"/>
+				<Item CMDID="41005" name="اس کے سوا سب بند کریں"/>
+				<Item CMDID="41026" name="پِن شدہ کے سوا سب بند کریں"/>
+				<Item CMDID="41009" name="بائیں طرف کے سب بند کریں"/>
+				<Item CMDID="41018" name="دائیں طرف کے سب بند کریں"/>
+				<Item CMDID="41024" name="تمام غیر تبدیل شدہ بند کریں"/>
+				<Item CMDID="44048" name="ٹیب پِن کریں" alternativeName="ٹیب اَن پِن کریں"/>
+				<Item CMDID="41006" name="محفوظ کریں"/>
+				<Item CMDID="41008" name="بطور محفوظ کریں..."/>
+				<Item CMDID="1" name="اس میں کھولیں"/>
+				<Item CMDID="41019" name="موجودہ فولڈر ایکسپلورر میں کھولیں"/>
+				<Item CMDID="41020" name="موجودہ فولڈر cmd میں کھولیں"/>
+				<Item CMDID="41027" name="موجودہ فولڈر PowerShell میں کھولیں"/>
+				<Item CMDID="41025" name="موجودہ فولڈر بطور ورک اسپیس کھولیں"/>
+				<Item CMDID="41023" name="ڈیفالٹ ویوور میں کھولیں"/>
+				<Item CMDID="41017" name="نام تبدیل کریں..."/>
+				<Item CMDID="41016" name="ری سائیکل بن میں منتقل کریں"/>
+				<Item CMDID="41014" name="دوبارہ لوڈ کریں"/>
+				<Item CMDID="41010" name="پرنٹ کریں..."/>
+				<Item CMDID="42028" name="Notepad++ میں صرف پڑھنے کے لیے"/>
+				<Item CMDID="42033" name="ونڈوز میں &quot;صرف پڑھنے کے لیے&quot; کی خصوصیت"/>
+				<Item CMDID="2" name="کلپ بورڈ پر کاپی کریں"/>
+				<Item CMDID="42029" name="فائل کا پورا راستہ کاپی کریں"/>
+				<Item CMDID="42030" name="فائل کا نام کاپی کریں"/>
+				<Item CMDID="42031" name="موجودہ فولڈر کا راستہ کاپی کریں"/>
+				<Item CMDID="3" name="دستاویز منتقل کریں"/>
+				<Item CMDID="10005" name="شروع میں لے جائیں"/>
+				<Item CMDID="10006" name="آخر میں لے جائیں"/>
+				<Item CMDID="10001" name="دوسرے منظر میں منتقل کریں"/>
+				<Item CMDID="10002" name="دوسرے منظر میں نقل بنائیں"/>
+				<Item CMDID="10003" name="نئی ونڈو میں منتقل کریں"/>
+				<Item CMDID="10004" name="نئی ونڈو میں کھولیں"/>
+				<Item CMDID="4" name="ٹیب پر رنگ لگائیں"/>
+				<Item CMDID="44111" name="رنگ 1 لگائیں"/>
+				<Item CMDID="44112" name="رنگ 2 لگائیں"/>
+				<Item CMDID="44113" name="رنگ 3 لگائیں"/>
+				<Item CMDID="44114" name="رنگ 4 لگائیں"/>
+				<Item CMDID="44115" name="رنگ 5 لگائیں"/>
+				<Item CMDID="44110" name="رنگ ہٹائیں"/>
 			</TabBar>
+			<TrayIcon>
+				<Item id="43101" name="فعال کریں"/>
+				<Item id="43102" name="نیا"/>
+				<Item id="43103" name="نیا اور پیسٹ کریں"/>
+				<Item id="43104" name="کھولیں..."/>
+				<Item id="43013" name="فائلوں میں تلاش کریں..."/>
+				<Item id="43105" name="ٹرے آئیکن بند کریں"/>
+			</TrayIcon>
 		</Menu>
 
 		<Dialog>

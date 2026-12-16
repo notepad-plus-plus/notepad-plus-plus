@@ -5,7 +5,7 @@
 2. Tüm yorumlar açıklama içindir, çeviri için değil.
 -->
 <NotepadPlus>
-	<Native-Langue name="Turkish" filename="turkish.xml" version="8.9.7">
+	<Native-Langue name="Turkish" filename="turkish.xml" version="8.9.8">
 		<Menu>
 			<Main>
 				<!-- Ana Menü Girişleri -->
@@ -972,12 +972,15 @@
 			<Preference title="Tercihler">
 				<Item id="6001" name="Kapat"/>
 				<Global title="Genel">
-					<Item id="6123" name="Yerelleştirme"/>
+					<Item id="6123" name="&amp;Yerelleştirme"/>
 					<Item id="6131" name="Menü"/>
-					<Item id="6122" name="Gizle (Alt ya da F10 tuşuyla geçiş yapın)"/>
-					<Item id="6132" name="Sağdaki Kısayolları Gizle ＋ ▼ ✕"/>
+					<Item id="6122" name="&amp;Gizle (Alt ya da F10 tuşuyla geçiş yapın)"/>
+					<Item id="6132" name="Sağdaki &amp;Kısayolları Gizle ＋ ▼ ✕"/>
 					<Item id="6133" name="Durum Çubuğu"/>
-					<Item id="6134" name="Gizle"/>
+					<Item id="6134" name="Giz&amp;le"/>
+					<Item id="7165" name="Dialog Font (Need to restart Notepad++)"/>
+					<Item id="7166" name="&amp;Size:"/>
+					<Item id="7168" name="Name:"/>
 				</Global>
 
 				<Toolbar title="Toolbar">
@@ -1043,6 +1046,7 @@
 					<Item id="6214" name="Satırı Seçmeden Kopyalamayı/Kesmeyi Etkinleştir"/>
 					<Item id="6225" name="Seçilmiş yazının arkaplanına özel rengi uygula"/>
 					<Item id="6266" name="Seçilen Yazının Sürüklenip Bırakılmasını Etkisizleştir"/>
+					<Item id="6280" name="Her Dosya İçin Varsayılan Olarak Sözcük Kaydırmayı Etkinleştir"/>
 					<Item id="6225" name="Seçilmiş Yazının Arkaplanına Özel Rengi Uygula"/>
 					<Item id="6651" name="Şimdiki Satır İşaretçisi"/>
 					<Item id="6652" name="Hiçbiri"/>
@@ -1235,8 +1239,6 @@
 				<Searching title="Arama">
 					<Item id="6902" name="Bul penceresinde sabit genişlikli yazıtipi kullan (Notepad++ yeniden başlatılmalıdır)"/>
 					<Item id="6903" name="Bul penceresi, arama sonuçlar penceresine yönlendirdiğinde açık kalsın"/>
-					<Item id="6904" name="Tüm Açılmış Pencerelerde Tümünü Değiştirmeyi Onayla"/>
-					<Item id="6905" name="Değiştir: Sonraki eşleşmeye geçme"/>
 					<Item id="6906" name="Bul Sonucu Penceresi: Her bulunan satır için mümkünse sadece tek girdi göster"/>
 					<Item id="6907" name="Bul Diyaloğu Başlatıldığı Zaman"/>
 					<Item id="6908" name="Bul Alanını Seçili Yazı ile Doldur"/>
@@ -1366,7 +1368,7 @@
 
 				<MISC title="Çeşitli">
 					<ComboBox id="6347">
-						<Element name="Şimdiki dosya için etkinleştir"/>
+						<Element name="Şimdiki dosya(lar) için etkinleştir"/>
 						<Element name="Tüm sekmeler için etkinleştir"/>
 						<Element name="Etkisizleştir"/>
 					</ComboBox>
@@ -1407,6 +1409,7 @@
 					<Item id="6346" name="Belge Haritasında İzle"/>
 					<Item id="6360" name="Tüm Sesleri Sustur"/>
 					<Item id="6361" name="Tümünü Kaydet Onaylama Penceresini Etkinleştir"/>
+					<Item id="6366" name="Klasördeki Sembolik Bağlantıların Çalışma Alanı Paneli Olarak Yüklenmesine İzin Ver"/>
 				</MISC>
 			</Preference>
 			<MultiMacro title="Makroyu Birden Çok Kez Çalıştır">
@@ -1473,11 +1476,11 @@ Bu pencereyi Tercihler içinden tekrar aktif edebilirsiniz."/>
 				<Item id="7" name="&amp;Hayır"/>
 				<Item id="4" name="&amp;Her zaman evet"/>
 			</DoSaveAll><!-- NasılTekrarlanır: Tercihler->Çeşitli penceresinde "Tümünü Kaydet onaylama penceresi" kutucuğunu işaretleyin, şimdi "Tümünü Kaydet" seçeneğine tıklayın -->
-			<NetworkPathWarning title="Notepad++ Oturumu Yükleniyor" title2="Tıklanabilir file:// Linki">
+			<NetworkPathWarning title="Notepad++ Oturumu Yükleniyor" title2="Tıklanabilir file:// Linki" title3="toolbarButtonsConf.xml Yükleniyor" title4="Proje Paneli XML dosyası Yükleniyor">
 				<Item id="1771" name="Ağ Yolu Uyarısı:
 $STR_REPLACE$
 
-Yüklenmesi, Windows'un o sunucuya otomatik olarak kimlik doğrulamasına neden olacak, bu da Windows giriş bilginizin potansiyel olarak ifşa olmasına sebep olacaktır.
+Yüklenmesi, Windows'un sunucusunda otomatik olarak kimlik doğrulamasına neden olacak, bu da Windows giriş bilginizin potansiyel olarak ifşa olmasına sebep olacaktır.
 Yine de yüklensin mi?"/>
 				<Item id="2" name="&amp;Atla"/>
 				<Item id="7" name="&amp;Ağ Yolunu Her Zaman Atla"/>
@@ -1642,6 +1645,10 @@ Güvenlik dolayısıyla, shortcuts.xml veri bütünlüğü kontrol edilecektir. 
 			<ShortcutsXmlTampered title="Güvenlik Uyarısı" message="shortcuts.xml dosyası elle düzenlenmiş gibi duruyor.
 
 Güvenlik dolayısıyla, açılan shortcuts.xml dosyasını gözden geçirin. Eğer dosya içeriği normalse, doğrulamak için &quot;Çalıştır&quot; menüsünden &quot;shortcuts.xml Dosyasını Doğrula&quot; seçeneğini kullanın."/>
+			<SymlinkLoadingWarning title="Dikkat: Sembolik Bağlantı Yüklenmesi Donmaya Sebep Olabilir" message="Sembolik bağlantıların, Çalışma Alanı Olarak Klasörde yüklenmesi Notepad++'ın sonsuz döngüye girmesine ve donmasına sebep olabilir.
+Bu durum, klasör sembolik bağlantıları üst klasörlere yönlendiğinde veya döngüsel başvurular oluşturduğunda meydana gelebilir.
+Sadece riskleri anlıyorsanız devam edin."/>
+			<UnPin2Sort title="Sekmeleri sırala sorusu" message="Sabitlenmiş dosyalar sıralanamaz. Öncelikle tüm sabitlenmiş dosyaların sabitlemesi kaldırılsın mı?"/>
 		</MessageBox>
 		<ClipboardHistory>
 			<PanelTitle name="Pano Geçmişi"/>
@@ -1767,6 +1774,8 @@ Güvenlik dolayısıyla, açılan shortcuts.xml dosyasını gözden geçirin. E�
 			<default-open-save-select-folder value="Varsayılan dizin için bir klasör seçin"/><!-- NasılTekrarlanır: Ayarlar > Tercihler > Varsayılan Dizin > [...] -->
 			<shift-change-direction-tip value="Shift+Enter ile diğer yönde arama yapın."/>
 			<two-find-buttons-tip value="İkili Bulma Düğmesi Modu"/>
+			<confirm-replace-in-all-open-docs-tip value="&quot;Tüm Açık Belgelerde Değiştir&quot; eylemini onaylayın"/>
+			<replace-and-stop-tip value="Değiştirdikten sonra, sonraki bir sonraki oluşuma geçme"/>
 			<find-in-files-filter-tip value="Şunların içinde Bul - cpp, cxx, h, hxx &amp;&amp; hpp:
 *.cpp *.cxx *.h *.hxx *.hpp
 
@@ -1780,6 +1789,7 @@ Tüm dosyalarda bul ama şu klasörleri tekrarlı olarak hariç tut - log ya da 
 *.* !+\log*"/><!-- NasılTekrarlanır: Bul penceresinde Farenin ucu "Dosyalarda Bul" sekmesi içinde "Filtreler" etiketi üzerinde tutulur. -->
 			<find-in-files-select-folder value="İçinde arama yapılacak bir klasör seçin"/><!-- NasılTekrarlanır: Bul > Dosyalarda Bul > [...] -->
 			<find-in-files-dir-from-active-doc-tip value="Dizin alanını aktif belgeye dayanarak doldur"/><!-- NasılTekrarlanır: Ara > Dosyalarda Bul > [<<] -->
+			<find-highlight-mode-tip value="Yazarken, mevcut dosyadaki arama sırasında tüm eşleşmeleri vurgula"/>
 			<find-status-top-reached value="Bulma: Dosyanın başına ulaşıldı, sondan birinci eşleşme bulundu."/>
 			<find-status-end-reached value="Bulma: Dosyanın sonuna ulaşıldı, baştan birinci eşleşme bulundu."/>
 			<find-status-replaceinfiles-1-replaced value="Dosyalarda Değiştir: 1 eşleşme değiştirildi"/>
@@ -1804,6 +1814,7 @@ Tüm dosyalarda bul ama şu klasörleri tekrarlı olarak hariç tut - log ya da 
 			<find-status-replace-readonly value="Değiştir: Yazı değiştirilemez. Şu anki dosya yalnızca okunabilir"/>
 			<find-status-cannot-find value="Bulma: &quot;$STR_REPLACE$&quot; yazısı bulunamadı"/>
 			<find-status-cannot-find-pebkac-maybe value="Verilen olay bulunamıyor. &quot;Sözcük kaydırmayı&quot; (Açmayı), &quot;Büyük/Küçük Harf Eşleştir&quot; (Kapatmayı), ya da &quot;Tüm Kelimeyi Eşleştir&quot; (Kapatmayı) kontrol etmeyi unutmuş olabilirsiniz."/>
+			<find-status-regex-find-empty-string value="Girilen düzenli ifade boş satırlarla eşleşiyor."/>
 			<find-status-scope-selection value="seçilmiş yazıda"/>
 			<find-status-scope-all value="tüm dosyada"/>
 			<find-status-scope-backward value="dosyanın başından içboşluk simgesine kadar"/>
@@ -1940,6 +1951,8 @@ Eğer gelişmiş modu seçerseniz fakat belirtilen dilleri düzenlemezseniz, gir
 			<max-len-on-save-tip value="Girdinizin genişliği çok fazla ve bir sonraki oturumda kaydedilmeyebilir."/>
 			<goto-setting-tip value="Ayarınızı burada bulun"/>
 			<tabbar-tabcompactlabellen-tip value="Görünebilir uzun sekme isimlerini sınırlar. Onaylamak için verilen değeri girin. Değer aralığı: 1-257 karakter (0 kesmeyi etkisizleştirir)."/>
+			<networkpathwarning-serverwhitelist-tip value=" Mevcut dosyanın sunucusunu Notepad++ serverWhiteList.xml içine ekler.
+Daha fazla bilgi için, bu düğmeye tıklayıp ilgili Kullanıcı Kılavuzu bölümünü içeren siteyi açın."/>
 		</MiscStrings>
 	</Native-Langue>
 </NotepadPlus>

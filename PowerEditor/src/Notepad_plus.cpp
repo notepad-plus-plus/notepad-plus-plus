@@ -6671,7 +6671,7 @@ bool Notepad_plus::dumpFiles(const wchar_t* outdir, const wchar_t* fileprefix)
 	// start dumping unsaved files to recovery directory
 	bool somethingsaved = false;
 	bool somedirty = false;
-	wchar_t savePath[MAX_PATH + 32]{};
+	wchar_t savePath[1024 + 1] {};
 
 	// rescue primary
 	for (size_t i = 0; i < MainFileManager.getNbBuffers(); ++i)

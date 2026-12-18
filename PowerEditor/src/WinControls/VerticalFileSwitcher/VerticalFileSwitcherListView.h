@@ -94,7 +94,7 @@ public:
 		return ListView_SetImageList(_hSelf, hImgLst, LVSIL_SMALL);
 	}
 
-	OpenedDocInfo* getOpenedDocInfo(size_t index) const {
+	[[nodiscard]] OpenedDocInfo* getOpenedDocInfo(size_t index) const {
 		LVITEM item{};
 		item.mask = LVIF_PARAM;
 		item.iItem = static_cast<int>(index);
@@ -102,11 +102,20 @@ public:
 		return _items.at(static_cast<size_t>(item.lParam))._odi.get();
 	}
 
-	int getDocColor(size_t index) const {
+	[[nodiscard]] int getDocColor(size_t index) const {
 		return getOpenedDocInfo(index)->_docColor;
 	}
 
-	bool setPinColImg(size_t index) const;
+	[[nodiscard]] int isPinned(size_t index) const {
+		return static_cast<Buffer*>(getOpenedDocInfo(index)->_bufID)->isPinned();
+	}
+
+	bool setPinColImg(size_t index, int iCol) const;
+
+	[[nodiscard]] int geColCount() const noexcept {
+		HWND hHeader = ListView_GetHeader(_hSelf);
+		return (hHeader != nullptr) ? Header_GetItemCount(hHeader) : 0;
+	}
 
 protected:
 	struct VFSItem
@@ -154,7 +163,7 @@ protected:
 		}
 	};
 
-	std::vector<VFSItem> _items;
+	static std::vector<VFSItem> _items;
 
 	int _currentIndex = 0;
 

@@ -55,11 +55,11 @@ static int CALLBACK ListViewCompareProc(LPARAM lParam1, LPARAM lParam2, LPARAM l
 {
 	const sortCompareData* sortData = reinterpret_cast<sortCompareData*>(lParamSort);
 
-	auto& list = sortData->listView;
+	const auto& list = sortData->listView;
 	HWND hList = list.getHSelf();
 
-	const bool isPinned1 = static_cast<BufferID>(sortData->listView.getOpenedDocInfo(lParam1)->_bufID)->isPinned();
-	const bool isPinned2 = static_cast<BufferID>(sortData->listView.getOpenedDocInfo(lParam2)->_bufID)->isPinned();
+	const bool isPinned1 = list.isPinned(static_cast<size_t>(lParam1));
+	const bool isPinned2 = list.isPinned(static_cast<size_t>(lParam2));
 
 	if (isPinned1 != isPinned2)
 	{
@@ -113,8 +113,13 @@ LRESULT CALLBACK VerticalFileSwitcher::ListViewParentNotifyProc(
 void VerticalFileSwitcher::startColumnSort()
 {
 	// reset sorting if exts column was just disabled
-	HWND colHeader = reinterpret_cast<HWND>(SendMessage(_fileListView.getHSelf(), LVM_GETHEADER, 0, 0));
-	const auto columnCount = static_cast<int>(SendMessage(colHeader, HDM_GETITEMCOUNT, 0, 0));
+	int columnCount = _fileListView.geColCount();
+
+	if ((NppParameters::getInstance().getNppGUI()._tabStatus & TAB_PINBUTTON) == TAB_PINBUTTON)
+	{
+		--columnCount;
+	}
+
 	if (_lastSortingColumn >= columnCount)
 	{
 		_lastSortingColumn = 0;
@@ -126,7 +131,7 @@ void VerticalFileSwitcher::startColumnSort()
 		sortCompareData sortData{ _fileListView, _lastSortingColumn, _lastSortingDirection };
 		ListView_SortItemsEx(_fileListView.getHSelf(), ListViewCompareProc, reinterpret_cast<LPARAM>(&sortData));
 	}
-	
+
 	updateHeaderArrow();
 }
 
@@ -536,9 +541,10 @@ intptr_t CALLBACK VerticalFileSwitcher::run_dlgProc(UINT message, WPARAM wParam,
 				{
 					const auto pnmLV = reinterpret_cast<LPNMLISTVIEW>(lParam);
 
+					// disable pinned column sorting
 					if (pnmLV->hdr.idFrom == IDC_LIST_DOCLIST
-						&& pnmLV->iSubItem == 1
-						&& (NppParameters::getInstance().getNppGUI()._tabStatus & TAB_PINBUTTON) == TAB_PINBUTTON)
+						&& (NppParameters::getInstance().getNppGUI()._tabStatus & TAB_PINBUTTON) == TAB_PINBUTTON
+						&& pnmLV->iSubItem == (_fileListView.geColCount() - 1))
 					{
 						return TRUE;
 					}
@@ -561,7 +567,7 @@ intptr_t CALLBACK VerticalFileSwitcher::run_dlgProc(UINT message, WPARAM wParam,
 				{
 					NppParameters& nppParams = NppParameters::getInstance();
 					NativeLangSpeaker* pNativeSpeaker = nppParams.getNativeLangSpeaker();
-					
+
 					const auto test = reinterpret_cast<LPNMHEADERW>(lParam);
 					HWND hwndHD = ListView_GetHeader(_fileListView.getHSelf());
 					wchar_t HDtext[MAX_PATH] = { '\0' };
@@ -748,8 +754,7 @@ SortDirection VerticalFileSwitcher::setHeaderOrder(int columnIndex)
 	//strip HDF_SORTUP and HDF_SORTDOWN from old sort column
 	if (_lastSortingColumn != columnIndex && _lastSortingDirection != SortDirection::NONE)
 	{
-		HWND colHeader = reinterpret_cast<HWND>(SendMessage(hListView, LVM_GETHEADER, 0, 0));
-		const auto columnCount = static_cast<int>(::SendMessage(colHeader, HDM_GETITEMCOUNT, 0, 0));
+		const int columnCount = _fileListView.geColCount();
 		if (_lastSortingColumn < columnCount)
 		{
 			// Get current fmt

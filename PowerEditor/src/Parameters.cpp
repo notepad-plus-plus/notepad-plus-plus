@@ -5132,13 +5132,15 @@ int NppParameters::addUserLangToEnd(const UserLangContainer* userLang, const wch
 
 void NppParameters::removeUserLang(size_t index)
 {
-	if (index >= _nbUserLang)
-		return;
+	if (index >= _nbUserLang) return;
+
 	_userLangArray[index].reset();
 
 	for (size_t i = index; i < (size_t{ _nbUserLang } - 1); ++i)
 		_userLangArray[i] = std::move(_userLangArray[i + 1]);
-	_userLangArray[_nbUserLang--].reset();
+
+	--_nbUserLang;
+	_userLangArray[_nbUserLang].reset();
 
 	removeIndexFromXmlUdls(index);
 }

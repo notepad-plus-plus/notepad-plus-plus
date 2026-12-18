@@ -5197,9 +5197,12 @@ void NppParameters::feedUserKeywordList(const NppXml::Element& element)
 			if (!udlVersion[0] && std::strcmp(keywordsName, "Delimiters") == 0) // support for old style (pre 2.0)
 			{
 				std::string temp;
-				kwl = NppXml::getValue(valueNode);
+				std::string padded = NppXml::getValue(valueNode);
+				if (padded.size() < 6)
+					padded.append(6 - padded.size(), '0');
+				kwl = padded.c_str();
 
-				temp += "00";  if (kwl[0] != '0') temp += kwl[0]; temp += " 01";
+				temp +=  "00"; if (kwl[0] != '0') temp += kwl[0]; temp += " 01";
 				temp += " 02"; if (kwl[3] != '0') temp += kwl[3];
 				temp += " 03"; if (kwl[1] != '0') temp += kwl[1]; temp += " 04";
 				temp += " 05"; if (kwl[4] != '0') temp += kwl[4];

@@ -1523,6 +1523,10 @@ void Notepad_plus::command(int id)
 			}
 			else if (id == IDM_EDIT_CURRENTDIRTOCLIP)
 			{
+				// An untitled document is not saved on disk, so it has no directory to copy.
+				if (buf->isUntitled())
+					break;
+
 				wstring dir(buf->getFullPathName());
 				pathRemoveFileSpec(dir);
 				str2Clipboard(dir, _pPublicInterface->getHSelf());

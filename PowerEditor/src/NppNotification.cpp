@@ -1264,7 +1264,76 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 
 			_tabPopupMenu.enableItem(IDM_PINTAB, isTabPinEnabled);
 
+			// "Copy Full File Path" and "Copy Current Dir. Path" are only for a document saved on disk:
+			// an untitled document has no path or directory to copy.
+			// For an untitled document both items are taken out of the "Copy to Clipboard" submenu.
+			// This is undone after display, so the menu layout stays unchanged for localization and the next display.
+			HMENU hTabMenu = _tabPopupMenu.getMenuHandle();
+			HMENU hCopySubMenu = nullptr;
+			int copyPathPosInSubMenu = -1;
+			wchar_t copyPathName[MAX_PATH]{};
+			bool isCopyPathRemoved = false;
+			int copyDirPosInSubMenu = -1;
+			wchar_t copyDirName[MAX_PATH]{};
+			bool isCopyDirRemoved = false;
+
+			if (nppParam.hasCustomTabContextMenu())
+			{
+				_tabPopupMenu.enableItem(IDM_EDIT_FULLPATHTOCLIP, !isUntitled);
+				_tabPopupMenu.enableItem(IDM_EDIT_CURRENTDIRTOCLIP, !isUntitled);
+			}
+			else if (isUntitled)
+			{
+				const int nbItem = ::GetMenuItemCount(hTabMenu);
+				for (int i = 0; i < nbItem && !hCopySubMenu; ++i)
+				{
+					HMENU hSubMenu = ::GetSubMenu(hTabMenu, i);
+					if (!hSubMenu)
+						continue;
+
+					const int nbSubItem = ::GetMenuItemCount(hSubMenu);
+					for (int j = 0; j < nbSubItem; ++j)
+					{
+						if (::GetMenuItemID(hSubMenu, j) == IDM_EDIT_FULLPATHTOCLIP)
+						{
+							hCopySubMenu = hSubMenu;
+							copyPathPosInSubMenu = j;
+							break;
+						}
+					}
+				}
+
+				if (hCopySubMenu)
+				{
+					const int nbSubItem = ::GetMenuItemCount(hCopySubMenu);
+					for (int j = 0; j < nbSubItem; ++j)
+					{
+						if (::GetMenuItemID(hCopySubMenu, j) == IDM_EDIT_CURRENTDIRTOCLIP)
+						{
+							copyDirPosInSubMenu = j;
+							break;
+						}
+					}
+
+					// Removed before "Copy Full File Path", which sits above it, so the recorded positions stay valid.
+					if (copyDirPosInSubMenu > copyPathPosInSubMenu &&
+						::GetMenuString(hCopySubMenu, copyDirPosInSubMenu, copyDirName, MAX_PATH, MF_BYPOSITION) > 0)
+					{
+						isCopyDirRemoved = ::RemoveMenu(hCopySubMenu, copyDirPosInSubMenu, MF_BYPOSITION) != FALSE;
+					}
+				}
+
+				if (hCopySubMenu && ::GetMenuString(hCopySubMenu, copyPathPosInSubMenu, copyPathName, MAX_PATH, MF_BYPOSITION) > 0)
+					isCopyPathRemoved = ::RemoveMenu(hCopySubMenu, copyPathPosInSubMenu, MF_BYPOSITION) != FALSE;
+			}
+
 			_tabPopupMenu.display(p);
+
+			if (isCopyPathRemoved)
+				::InsertMenu(hCopySubMenu, copyPathPosInSubMenu, MF_BYPOSITION | MF_STRING, IDM_EDIT_FULLPATHTOCLIP, copyPathName);
+			if (isCopyDirRemoved)
+				::InsertMenu(hCopySubMenu, copyDirPosInSubMenu, MF_BYPOSITION | MF_STRING, IDM_EDIT_CURRENTDIRTOCLIP, copyDirName);
+
 			return TRUE;
 		}
 

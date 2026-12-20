@@ -591,7 +591,7 @@ std::vector<BufferViewInfo> VerticalFileSwitcherListView::getSelectedFiles(bool 
 		if (isChosen)
 		{
 			const auto& odi = getOpenedDocInfo(static_cast<size_t>(i));
-			files.emplace_back(static_cast<Buffer*>(odi->_bufID), odi->_iView);
+			files.emplace_back(static_cast<BufferID>(odi->_bufID), odi->_iView);
 		}
 	}
 

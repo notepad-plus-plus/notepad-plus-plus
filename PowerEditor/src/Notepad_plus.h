@@ -32,6 +32,7 @@
 #include "AboutDlg.h"
 #include "AutoCompletion.h"
 #include "Buffer.h"
+#include "Common.h"
 #include "ContextMenu.h"
 #include "DocTabView.h"
 #include "Docking.h"
@@ -136,7 +137,7 @@ struct QuoteParams
 	enum Speed { slow = 0, rapid, speedOfLight };
 
 	QuoteParams() {}
-	QuoteParams(const wchar_t* quoter, Speed speed, bool shouldBeTrolling, int encoding, LangType lang, const wchar_t* quote) :
+	constexpr QuoteParams(const wchar_t* quoter, Speed speed, bool shouldBeTrolling, int encoding, LangType lang, const wchar_t* quote) :
 		_quoter(quoter), _speed(speed), _shouldBeTrolling(shouldBeTrolling), _encoding(encoding), _lang(lang), _quote(quote) {}
 
 	void reset() {
@@ -299,7 +300,7 @@ public:
 
 	void changeReadOnlyUserModeForAllOpenedTabs(const bool ro);
 
-	bool isInternalPanel(int id) const {
+	static bool isInternalPanel(int id) {
 		return (id == IDM_VIEW_FUNC_LIST || id == IDM_VIEW_FILEBROWSER || id == IDM_VIEW_DOCLIST ||
 			id == IDM_VIEW_PROJECT_PANEL_1 || id == IDM_VIEW_PROJECT_PANEL_2 || id == IDM_VIEW_PROJECT_PANEL_3 ||
 			id == IDM_VIEW_DOC_MAP || id == IDM_EDIT_CHAR_PANEL || id == IDM_EDIT_CLIPBOARDHISTORY_PANEL);
@@ -470,19 +471,19 @@ private:
 	bool viewVisible(int whichOne);
 	void hideView(int whichOne);
 	void hideCurrentView();
-	bool bothActive() { return (_mainWindowStatus & WindowBothActive) == WindowBothActive; }
+	bool bothActive() const { return (_mainWindowStatus & WindowBothActive) == WindowBothActive; }
 	bool reloadLang();
 	bool loadStyles();
 
-	int currentView() {
+	int currentView() const {
 		return _activeView;
 	}
 
-	int otherView() {
+	int otherView() const {
 		return (_activeView == MAIN_VIEW?SUB_VIEW:MAIN_VIEW);
 	}
 
-	int otherFromView(int whichOne) {
+	static int otherFromView(int whichOne) {
 		return (whichOne == MAIN_VIEW?SUB_VIEW:MAIN_VIEW);
 	}
 
@@ -633,8 +634,8 @@ private:
 	void setWorkingDir(const wchar_t *dir);
 
 	bool getIntegralDockingData(DockedWidgetData & dockData, int & iCont, bool & isVisible);
-	int getLangFromMenuName(const wchar_t * langName);
-	std::wstring getLangFromMenu(const Buffer * buf);
+	int getLangFromMenuName(const wchar_t* langName) const;
+	std::wstring getLangFromMenu(const Buffer* buf) const;
 
     std::wstring exts2Filters(const std::wstring& exts, int maxExtsLen = -1) const; // maxExtsLen default value -1 makes no limit of whole exts length
 	int setFileOpenSaveDlgFilters(CustomFileDialog & fDlg, bool showAllExt, int langType = -1); // showAllExt should be true if it's used for open file dialog - all set exts should be used for filtering files
@@ -663,7 +664,7 @@ private:
 	void launchClipboardHistoryPanel();
 	void launchDocumentListPanel();
 	void changeDocumentListIconSet(bool changeFromBtnCmd);
-	void checkProjectMenuItem();
+	void checkProjectMenuItem() const;
 	void launchProjectPanel(int cmdID, ProjectPanel ** pProjPanel, int panelID);
 	void launchDocMap();
 	void launchFunctionList();

@@ -27,19 +27,18 @@
 #include <cassert>
 #include <cctype>
 #include <chrono>
-#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <ctime>
+#include <cwchar>
 #include <exception>
 #include <memory>
 #include <mutex>
 #include <string>
-#include <string.h>
 #include <unordered_set>
 #include <utility>
 #include <vector>
-#include <wchar.h>
 
 #include <SciLexer.h>
 #include <Sci_Position.h>
@@ -5120,7 +5119,7 @@ void Notepad_plus::undockUserDlg()
 void Notepad_plus::docOpenInNewInstance(FileTransferMode mode, const POINT* pos)
 {
 	BufferID bufferID = _pEditView->getCurrentBufferID();
-	Buffer * buf = MainFileManager.getBufferByID(bufferID);
+	const Buffer * buf = FileManager::getBufferByID(bufferID);
 	if (buf->isUntitled() || buf->isDirty())
 		return;
 
@@ -5182,7 +5181,7 @@ void Notepad_plus::docGotoAnotherEditView(FileTransferMode mode)
 	//First put the doc in the other view if not present (if it is, activate it).
 	//Then if needed close in the original tab
 	BufferID current = _pEditView->getCurrentBufferID();
-	Buffer* buf = MainFileManager.getBufferByID(current);
+	Buffer* buf = FileManager::getBufferByID(current);
 
 	int viewToGo = otherView();
 	int indexFound = _pNonDocTab->getIndexByBuffer(current);
@@ -5246,6 +5245,7 @@ void Notepad_plus::docGotoAnotherEditView(FileTransferMode mode)
 
 	if (_pDocumentListPanel != nullptr)
 	{
+		_pDocumentListPanel->setItemIconStatus(buf);
 		_pDocumentListPanel->setItemColor(buf);
 	}
 }
@@ -5260,7 +5260,7 @@ bool Notepad_plus::activateBuffer(BufferID id, int whichOne, bool forceApplyHili
 		MainFileManager.backupCurrentBuffer();
 	}
 
-	Buffer * pBuf = MainFileManager.getBufferByID(id);
+	Buffer* pBuf = FileManager::getBufferByID(id);
 	bool reload = pBuf->getNeedReload();
 	if (reload)
 	{
@@ -6682,7 +6682,7 @@ bool Notepad_plus::dumpFiles(const wchar_t* outdir, const wchar_t* fileprefix)
 		else
 			somedirty = true;
 
-		ULARGE_INTEGER minBytesRequested;
+		ULARGE_INTEGER minBytesRequested{};
 		minBytesRequested.QuadPart = docbuf->docLength();
 		if (!isEnoughFreeDiskSpace(outdir, minBytesRequested, false))
 			break; // cannot proceed, not enough free space on the outdir disk!
@@ -7363,7 +7363,7 @@ void Notepad_plus::setWorkingDir(const wchar_t *dir)
 	}
 }
 
-int Notepad_plus::getLangFromMenuName(const wchar_t * langName)
+int Notepad_plus::getLangFromMenuName(const wchar_t* langName) const
 {
 	int	id	= 0;
 	wchar_t menuLangName[menuItemStrLenMax];
@@ -7393,7 +7393,7 @@ int Notepad_plus::getLangFromMenuName(const wchar_t * langName)
 	return id;
 }
 
-wstring Notepad_plus::getLangFromMenu(const Buffer * buf)
+wstring Notepad_plus::getLangFromMenu(const Buffer* buf) const
 {
 	int	id;
 	wstring userLangName;
@@ -7797,7 +7797,7 @@ void Notepad_plus::launchFileBrowser(const vector<wstring> & folders, const wstr
 	_pFileBrowser->setClosed(false);
 }
 
-void Notepad_plus::checkProjectMenuItem()
+void Notepad_plus::checkProjectMenuItem() const
 {
 	HMENU viewMenu = ::GetSubMenu(_mainMenuHandle, MENUINDEX_VIEW);
 	int viewMenuCount = ::GetMenuItemCount(viewMenu);
@@ -7997,14 +7997,13 @@ struct TextPlayerParams
 
 struct TextTrollerParams
 {
-	ScintillaEditView *_pCurrentView;
-	const wchar_t*_text2display;
-	BufferID _targetBufID;
-	HANDLE _mutex;
+	ScintillaEditView* _pCurrentView = nullptr;
+	const wchar_t* _text2display = nullptr;
+	BufferID _targetBufID = nullptr;
+	HANDLE _mutex = nullptr;
 };
 
-
-static const QuoteParams quotes[] =
+static constexpr QuoteParams quotes[]
 {
 	{L"Notepad++", QuoteParams::rapid, true, SC_CP_UTF8, L_TEXT, L"The creation of Notepad++ is due to my need for a decent editor to edit the source code of Notepad++"},
 	{L"Notepad++ #1", QuoteParams::rapid, true, SC_CP_UTF8, L_TEXT, L"I hate reading other people's code.\nSo I wrote mine, made it as open source project, and watch others suffer."},
@@ -8289,10 +8288,8 @@ static const QuoteParams quotes[] =
 	{L"#JeSuisCharlie", QuoteParams::rapid, false, SC_CP_UTF8, L_TEXT, L"Freedom of expression is like the air we breathe, we don't feel it, until people take it away from us.\n\nFor this reason, Je suis Charlie, not because I endorse everything they published, but because I cherish the right to speak out freely without risk even when it offends others.\nAnd no, you cannot just take someone's life for whatever he/she expressed.\n\nHence this \"Je suis Charlie\" edition.\n"}
 };
 
-
-
-const int nbWtf = 5;
-const wchar_t* wtf[nbWtf] =
+static constexpr int nbWtf = 5;
+static constexpr const wchar_t* wtf[nbWtf]
 {
 	L"WTF?!",
 	L"lol",
@@ -8301,25 +8298,23 @@ const wchar_t* wtf[nbWtf] =
 	L"Husband is not an ATM machine!!!"
 };
 
-const int nbIntervalTime = 5;
-int intervalTimeArray[nbIntervalTime] = {30,30,30,30,200};
-const int nbPauseTime = 3;
-int pauseTimeArray[nbPauseTime] = {200,400,600};
+static constexpr int nbIntervalTime = 5;
+static constexpr int intervalTimeArray[nbIntervalTime]{ 30, 30, 30, 30, 200 };
+static constexpr int nbPauseTime = 3;
+static constexpr int pauseTimeArray[nbPauseTime]{ 200, 400, 600 };
 
-const int act_doNothing = 0;
-const int act_trolling = 1;
-const int nbAct = 30;
-int actionArray[nbAct] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0};
-const int maxRange = 200;
-
+static constexpr int act_doNothing = 0;
+static constexpr int act_trolling = 1;
+static constexpr int nbAct = 30;
+static constexpr int actionArray[nbAct]{ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+static constexpr int maxRange = 200;
 
 int Notepad_plus::getRandomAction(int ranNum)
 {
 	return actionArray[ranNum % nbAct];
 }
 
-
-bool isInList(int elem, const vector<int>& elemList)
+static bool isInList(int elem, const vector<int>& elemList)
 {
 	for (auto i : elemList)
 	{

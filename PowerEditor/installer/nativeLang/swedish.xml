@@ -51,12 +51,12 @@ Translation note:
 					<Item subMenuId="search-copyStyledText" name="Kopiera stilsatt te&amp;xt"/>
 					<Item subMenuId="search-bookmark" name="&amp;Bokmärken"/>
 					<Item subMenuId="view-currentFileIn" name="&amp;Visa aktuell fil i"/>
-					<Item subMenuId="view-showSymbol" name="V&amp;isa symbol"/>
+					<Item subMenuId="view-showSymbol" name="Visa &amp;symbol"/>
 					<Item subMenuId="view-zoom" name="&amp;Zooma"/>
 					<Item subMenuId="view-moveCloneDocument" name="&amp;Flytta/klona aktuellt dokument"/>
-					<Item subMenuId="view-tab" name="F&amp;lik"/>
-					<Item subMenuId="view-collapseLevel" name="Minimera nivå"/>
-					<Item subMenuId="view-uncollapseLevel" name="Expandera nivå"/>
+					<Item subMenuId="view-tab" name="Fl&amp;ik"/>
+					<Item subMenuId="view-collapseLevel" name="Fäll ihop nivå"/>
+					<Item subMenuId="view-uncollapseLevel" name="Fäll ut nivå"/>
 					<Item subMenuId="view-project" name="Projekt"/>
 					<Item subMenuId="encoding-characterSets" name="Teckenuppsättning"/>
 					<Item subMenuId="encoding-arabic" name="Arabisk"/>
@@ -94,8 +94,8 @@ Translation note:
 					<Item id="41025" name="Mapp som arbets&amp;yta"/>
 					<Item id="41003" name="S&amp;täng"/>
 					<Item id="41004" name="Stän&amp;g alla"/>
-					<Item id="41005" name="Stäng alla FÖRUTOM aktuellt dokument"/>
-					<Item id="41026" name="Stäng alla FÖRUTOM fästa dokument"/>
+					<Item id="41005" name="Stäng alla utom det aktuella dokumentet"/>
+					<Item id="41026" name="Stäng alla utom de fästa dokumenten"/>
 					<Item id="41009" name="Stäng alla åt vänster"/>
 					<Item id="41018" name="Stäng alla åt höger"/>
 					<Item id="41024" name="Stäng alla oförändrade"/>
@@ -107,11 +107,11 @@ Translation note:
 					<Item id="41011" name="A&amp;vsluta"/>
 					<Item id="41012" name="&amp;Ladda session..."/>
 					<Item id="41013" name="S&amp;para session..."/>
-					<Item id="41014" name="&amp;Återställ från disk"/>
+					<Item id="41014" name="Läs &amp;in på nytt från disk"/>
 					<Item id="41015" name="Spara en &amp;kopia som..."/>
 					<Item id="41016" name="&amp;Flytta till papperskorgen"/>
 					<Item id="41017" name="B&amp;yt namn..."/>
-					<Item id="41021" name="Återställ stängd fil"/>
+					<Item id="41021" name="Återställ senast stängda filen"/>
 					<Item id="41022" name="Öppna mapp som a&amp;rbetsyta..."/>
 					<Item id="41023" name="Öppna i stan&amp;dardprogram"/>
 					<Item id="42001" name="&amp;Klipp ut"/>
@@ -126,11 +126,11 @@ Translation note:
 					<Item id="42084" name="Datum och tid (kort)"/>
 					<Item id="42085" name="Datum och tid (lång)"/>
 					<Item id="42086" name="Datum och tid (anpassad)"/>
-					<Item id="42008" name="Öka indrag (infoga tabb)"/>
-					<Item id="42009" name="Minska indrag (ta bort tabb)"/>
+					<Item id="42008" name="Öka indraget"/>
+					<Item id="42009" name="Minska indraget"/>
 					<Item id="42010" name="Duplicera aktuell rad"/>
 					<Item id="42079" name="Ta bort duplicerade rader"/>
-					<Item id="42077" name="Ta bort efterföljande dubbletter av rader"/>
+					<Item id="42077" name="Ta bort intilliggande duplicerade rader"/>
 					<Item id="42012" name="Dela rader"/>
 					<Item id="42013" name="Sammanfoga rader"/>
 					<Item id="42014" name="Flytta aktuell rad uppåt"/>
@@ -150,17 +150,17 @@ Translation note:
 					<Item id="42065" name="Sortera rader som decimaltal (punkt) stigande"/>
 					<Item id="42066" name="Sortera rader som decimaltal (punkt) fallande"/>
 					<Item id="42083" name="Omvänd radordning"/>
-					<Item id="42078" name="Kasta om radordning slumpartat"/>
+					<Item id="42078" name="Slumpa radordningen"/>
 					<Item id="42016" name="&amp;VERSALER"/>
 					<Item id="42017" name="&amp;gemener"/>
-					<Item id="42067" name="&amp;Inledande Versal I Varje Ord"/>
-					<Item id="42068" name="Inledande Versal I Varje BLANDAT Ord"/>
-					<Item id="42069" name="&amp;Inledande versal i varje mening"/>
-					<Item id="42070" name="Inledande versal i varje BLANDAD mening"/>
+					<Item id="42067" name="Inledande versal i varje &amp;ord"/>
+					<Item id="42068" name="Inledande versal i varje ord (blandat)"/>
+					<Item id="42069" name="Inledande versal i varje &amp;mening"/>
+					<Item id="42070" name="Inledande versal i varje mening (blandat)"/>
 					<Item id="42071" name="&amp;iNVERTERA sKIFTLÄGE"/>
-					<Item id="42072" name="&amp;sLUmpmäSSiGt SkifTLÄge"/>
+					<Item id="42072" name="&amp;sLuMpMäSsIgT sKiFtLäGe"/>
 					<Item id="42073" name="Öppna fil"/>
-					<Item id="42074" name="Öppna innehållande mapp i utforskaren"/>
+					<Item id="42074" name="Öppna mappen som innehåller filen i Utforskaren"/>
 					<Item id="42106" name="Maskera markering █ (Shift: ●)"/>
 					<Item id="42075" name="Sök på internet"/>
 					<Item id="42076" name="Ändra sökmotor..."/>
@@ -232,8 +232,8 @@ Translation note:
 					<Item id="43051" name="Ta bort rader utan bokmärken"/>
 					<Item id="43050" name="Invertera bokmärken"/>
 					<Item id="43052" name="&amp;Hitta tecken i ett intervall..."/>
-					<Item id="43053" name="Markera alla mellan mat&amp;chande {} [] eller ()"/>
-					<Item id="43009" name="G&amp;å till matchande klamrar"/>
+					<Item id="43053" name="Markera allt mellan mat&amp;chande klamrar {} [] eller ()"/>
+					<Item id="43009" name="G&amp;å till matchande klammertecken"/>
 					<Item id="43010" name="S&amp;ök föregående"/>
 					<Item id="43011" name="Steg&amp;vis sökning..."/>
 					<Item id="43013" name="Sök &amp;i filer"/>
@@ -287,8 +287,8 @@ Translation note:
 					<Item id="43502" name="Stäng andra"/>
 					<Item id="43503" name="Kopiera markerade namn"/>
 					<Item id="43504" name="Kopiera markerade sökvägar"/>
-					<Item id="44009" name="&amp;Kantlöst fönsterläge"/>
-					<Item id="44010" name="Minimera alla"/>
+					<Item id="44009" name="Kantlöst fönster&amp;läge"/>
+					<Item id="44010" name="Fäll ihop alla"/>
 					<Item id="44011" name="&amp;Distraktionsfritt läge"/>
 					<Item id="44019" name="Visa alla tecken"/>
 					<Item id="44020" name="Visa hjälplinjer för indrag"/>
@@ -298,12 +298,12 @@ Translation note:
 					<Item id="44025" name="Visa blanksteg och tabb"/>
 					<Item id="44026" name="Visa radslut"/>
 					<Item id="44027" name="&amp;Synkronisera över vyer"/>
-					<Item id="44029" name="Expandera alla"/>
-					<Item id="44030" name="Minimera aktuell nivå"/>
-					<Item id="44031" name="Expandera aktuell nivå"/>
-					<Item id="44049" name="&amp;Sammanfattning..."/>
-					<Item id="44080" name="D&amp;okumentvy"/>
-					<Item id="44070" name="Dok&amp;umentlista"/>
+					<Item id="44029" name="Fäll ut alla"/>
+					<Item id="44030" name="Fäll ihop aktuell nivå"/>
+					<Item id="44031" name="Fäll ut aktuell nivå"/>
+					<Item id="44049" name="Sa&amp;mmanfattning..."/>
+					<Item id="44080" name="Dok&amp;umentvy"/>
+					<Item id="44070" name="D&amp;okumentlista"/>
 					<Item id="44084" name="Fu&amp;nktionslista"/>
 					<Item id="44085" name="Mapp som arbetsyta"/>
 					<Item id="44086" name="Flik nr. 1"/>
@@ -331,12 +331,12 @@ Translation note:
 					<Item id="44130" name="Visa icke utskrivbara tecken"/>
 					<Item id="44131" name="Visa kontrolltecken och Unicode-radslut"/>
 					<Item id="44032" name="&amp;Helskärmsläge"/>
-					<Item id="44033" name="Åte&amp;rställ zoom"/>
+					<Item id="44033" name="Återställ &amp;zoom"/>
 					<Item id="44034" name="&amp;Alltid överst"/>
 					<Item id="44035" name="S&amp;ynkronisera vertikal rullning"/>
 					<Item id="44036" name="Synkronisera horisontell rullnin&amp;g"/>
 					<Item id="44041" name="Visa radbrytningssymbol"/>
-					<Item id="44072" name="Fokus &amp;på nästa vy"/>
+					<Item id="44072" name="Fokusera &amp;på nästa vy"/>
 					<Item id="44081" name="Projektpanel nr. &amp;1"/>
 					<Item id="44082" name="Projektpanel nr. &amp;2"/>
 					<Item id="44083" name="Projektpanel nr. &amp;3"/>
@@ -692,7 +692,7 @@ Translation note:
 					<Item id="41020" name="Öppna objektets mapp i kommandotolken"/>
 					<Item id="41027" name="Öppna objektets mapp i PowerShell"/>
 					<Item id="41025" name="Öppna objektets mapp som arbetsyta"/>
-					<Item id="41021" name="Återställ senast stängd fil"/>
+					<Item id="41021" name="Återställ senast stängda filen"/>
 					<Item id="45001" name="Konvertera radslut till Windows (CR LF)"/>
 					<Item id="45002" name="Konvertera radslut till Unix (LF)"/>
 					<Item id="45003" name="Konvertera radslut till Macintosh (CR)"/>
@@ -737,22 +737,22 @@ Translation note:
 					<Item id="44102" name="Visa aktuell fil i &amp;Edge"/>
 					<Item id="50003" name="Byt till föregående dokument"/>
 					<Item id="50004" name="Byt till nästa dokument"/>
-					<Item id="44051" name="Minimera nivå 1"/>
-					<Item id="44052" name="Minimera nivå 2"/>
-					<Item id="44053" name="Minimera nivå 3"/>
-					<Item id="44054" name="Minimera nivå 4"/>
-					<Item id="44055" name="Minimera nivå 5"/>
-					<Item id="44056" name="Minimera nivå 6"/>
-					<Item id="44057" name="Minimera nivå 7"/>
-					<Item id="44058" name="Minimera nivå 8"/>
-					<Item id="44061" name="Expandera nivå 1"/>
-					<Item id="44062" name="Expandera nivå 2"/>
-					<Item id="44063" name="Expandera nivå 3"/>
-					<Item id="44064" name="Expandera nivå 4"/>
-					<Item id="44065" name="Expandera nivå 5"/>
-					<Item id="44066" name="Expandera nivå 6"/>
-					<Item id="44067" name="Expandera nivå 7"/>
-					<Item id="44068" name="Expandera nivå 8"/>
+					<Item id="44051" name="Fäll ihop nivå 1"/>
+					<Item id="44052" name="Fäll ihop nivå 2"/>
+					<Item id="44053" name="Fäll ihop nivå 3"/>
+					<Item id="44054" name="Fäll ihop nivå 4"/>
+					<Item id="44055" name="Fäll ihop nivå 5"/>
+					<Item id="44056" name="Fäll ihop nivå 6"/>
+					<Item id="44057" name="Fäll ihop nivå 7"/>
+					<Item id="44058" name="Fäll ihop nivå 8"/>
+					<Item id="44061" name="Fäll ut nivå 1"/>
+					<Item id="44062" name="Fäll ut nivå 2"/>
+					<Item id="44063" name="Fäll ut nivå 3"/>
+					<Item id="44064" name="Fäll ut nivå 4"/>
+					<Item id="44065" name="Fäll ut nivå 5"/>
+					<Item id="44066" name="Fäll ut nivå 6"/>
+					<Item id="44067" name="Fäll ut nivå 7"/>
+					<Item id="44068" name="Fäll ut nivå 8"/>
 					<Item id="44081" name="Visa/dölj projektpanel nr. 1"/>
 					<Item id="44082" name="Visa/dölj projektpanel nr. 2"/>
 					<Item id="44083" name="Visa/dölj projektpanel nr. 3"/>
@@ -805,7 +805,7 @@ Translation note:
 				<Item id="20011" name="Genomskinlighet"/>
 				<Item id="20015" name="Importera..."/>
 				<Item id="20016" name="Exportera..."/>
-				<Item id="20017" name="Frigör"/>
+				<Item id="20017" name="Docka loss"/>
 				<StylerDialog title="Stilinställning">
 					<Item id="25030" name="Teckensnitt"/>
 					<Item id="25006" name="Förgrundsfärg"/>
@@ -1040,7 +1040,7 @@ Translation note:
 					<Item id="6239" name="Behåll markering när man klickar utanför markeringen"/>
 					<Item id="6245" name="Aktivera virtuellt utrymme"/>
 					<Item id="6214" name="Kopiera/klipp ut aktuell rad när ingenting är markerat"/>
-					<Item id="6266" name="Inaktivera drag-och-släpp för markerad text"/>
+					<Item id="6266" name="Inaktivera dragning och släppning av markerad text"/>
 					<Item id="6280" name="Aktivera radbrytning som standard för varje dokument"/>
 					<Item id="6225" name="Tillämpa anpassad förgrundsfärg på markerad text"/>
 					<Item id="6651" name="Indikator för aktuell rad"/>
@@ -1169,9 +1169,9 @@ Translation note:
 					<Item id="6302" name="Blankstegstecken"/>
 					<Item id="6303" name="Indragsstorlek:"/>
 					<Item id="6310" name="Indrag använder:"/>
-					<Item id="6311" name="Tabb-tecken"/>
+					<Item id="6311" name="Tabbtecken"/>
 					<Item id="6510" name="Använd standardvärde"/>
-					<Item id="6512" name="Backsteg minskar indrag i stället för att radera blanksteg"/>
+					<Item id="6512" name="Backsteg minskar indraget i stället för att ta bort ett enstaka blanksteg"/>
 				</Indentation>
 
 				<Highlighting title="Markering">
@@ -1553,7 +1553,7 @@ Vill du ladda om den och förlora ändringarna som gjordes i Notepad++?"/>
 			<PrehistoricSystemDetected title="Förhistoriskt system upptäcktes" message="Det verkar som om du fortfarande använder ett uråldrigt system. Tyvärr fungerar endast denna funktion på ett modernt system."/><!-- HowToReproduce: Launch "Document Map" under Windows XP. -->
 			<XpUpdaterProblem title="Uppdateringsprogram för Notepad++" message="Uppdateringsprogrammet för Notepad++ är inte kompatibelt med XP på grund av ett föråldrat säkerhetslager i XP.
 Vill du gå till hemsidan för Notepad++ för att ladda ned den senaste versionen?"/><!-- HowToReproduce: Run menu "? -> Update Notepad++" under Windows XP. -->
-			<DocTooDirtyToMonitor title="Övervakningsproblem" message="Dokumentet har ändrats. Spara ändringarna innan du övervakar den."/>
+			<DocTooDirtyToMonitor title="Övervakningsproblem" message="Dokumentet har osparade ändringar. Spara det innan du börjar övervaka det."/>
 			<DocNoExistToMonitor title="Övervakningsproblem" message="Filen måste finnas för att kunna övervakas."/>
 			<FileTooBigToOpen title="Problem med filstorleken" message="Filen är för stor för att öppnas med Notepad++"/><!-- HowToReproduce: Try to open a 4GB file (it's not easy to reproduce, it depends on your system). -->
 			<FileLoadingException title="Felkod: $STR_REPLACE$" message="Ett fel uppstod när filen lästes in!"/>
@@ -1613,7 +1613,7 @@ Vill du fortsätta?"/>
 			<SwitchUnsavedThemeWarning title="$STR_REPLACE$" message="Osparade ändringar håller på att ignoreras!
 Vill du spara dina ändringar innan du byter tema?"/><!-- HowToReproduce: In the Style Configurator dialog change some theme and switch to other theme without saving. -->
 			<FullReadOnlySavingForbidden title="Misslyckades att spara" message="Kan inte spara filen.
-Det fullständiga skrivskyddet i Notepad++ förbjuder sparning och förhindrade filen från att sparas."/>
+Notepad++-läget för fullständigt skrivskydd hindrar filen från att sparas."/>
 			<NotEnoughRoom4Saving title="Misslyckades att spara" message="Misslyckades att spara filen.
 Det verkar inte finnas tillräckligt mycket diskutrymme för att spara filen. Din fil sparades inte."/>
 			<FileInaccessibleUserSession title="Filen är otillgänglig" message="Vissa filer från din manuellt sparade session &quot;$STR_REPLACE$&quot; är otillgängliga. De kan öppnas som platshållare i form av tomma och skrivskyddade dokument.
@@ -1632,7 +1632,7 @@ OBS: Om du inte skapar platshållarna eller stänger dem senare kommer din sessi
 Tryck på OK-knappen för att öppna sökdialogen eller sätta fokus på den.
 			
 Se användarmanualen för instruktioner om hur man aktiverar reguljär bakåtsökning ifall du behöver detta."/>
-			<PrintError title="0" message="Kan inte starta utskift av dokument."/><!-- Use title="0" to use Windows OS default translated "Error" title. -->
+			<PrintError title="0" message="Kan inte starta utskrift av dokumentet."/><!-- Use title="0" to use Windows OS default translated "Error" title. -->
 			<FindAutoChangeOfInSelectionWarning title="Sökvarning" message="Tillståndet hos kryssrutan &quot;I markering&quot; har ändrats automatiskt.
 Kontrollera sökvillkoren innan du utför åtgärden."/> <!-- HowToReproduce: https://github.com/notepad-plus-plus/notepad-plus-plus/issues/14897#issuecomment-2564316224 -->
 			<Need2Restart2ShowMenuShortcuts title="Notepad++ behöver startas om" message="Notepad++ behöver startas om för att visa knapparna på högersidan."/>
@@ -1693,8 +1693,8 @@ Fortsätt endast om du förstår riskerna."/>
 		<FolderAsWorkspace>
 			<PanelTitle name="Mapp som arbetsyta"/>
 			<SelectFolderFromBrowserString name="Välj en mapp att lägga till i panelen &quot;Mapp som arbetsyta&quot;"/>
-			<ExpandAllFoldersTip name="Expandera alla"/>
-			<CollapseAllFoldersTip name="Minimera alla"/>
+			<ExpandAllFoldersTip name="Fäll ut alla"/>
+			<CollapseAllFoldersTip name="Fäll ihop alla"/>
 			<LocateCurrentFileTip name="Hitta aktuell fil"/>
 			<Menu>
 				<Item id="3511" name="Ta bort"/>
@@ -1826,8 +1826,8 @@ Sök i alla filer men exkludera mapparna &quot;log&quot; eller &quot;logs&quot; 
 Texten som klistrades in i detta fält innehåller osynliga tecken (kanske radslut). De kommer att följa med i söktexten (eller ersättningstexten) om du fortsätter utan att radera dem."/>
 			<finder-find-in-finder value="Sök i detta sökresultat..."/>
 			<finder-close-this value="Stäng denna sökning"/>
-			<finder-collapse-all value="Minimera alla"/>
-			<finder-uncollapse-all value="Expandera alla"/>
+			<finder-collapse-all value="Fäll ihop alla"/>
+			<finder-uncollapse-all value="Fäll ut alla"/>
 			<finder-copy value="Kopiera markerad(e) rad(er)"/>
 			<finder-copy-selected-paths value="Kopiera markerad(e) sökväg(ar)"/>
 			<finder-clear-all value="Rensa alla"/>

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!--
-	- last change:  Notepad++ 8.9.8.1 29/Oct/2026  by Ondřej Müller (mullero@email.cz)
+	- last change:  Notepad++ 8.9.9.1 21/Dec/2026  by Ondřej Müller (mullero@email.cz)
 	- N++ Community QA:  https://notepad-plus-plus.org/community/topic/87/czech-translations
 	- contributors:  Ondřej Müller (mullero@email.cz), Tomáš Hrouda (gobbet@centrum.cz), Martin Darebný (darBis)
 	- the most recent version of this file can be downloaded from the project master-branch here: https://github.com/notepad-plus-plus/notepad-plus-plus/blob/master/PowerEditor/installer/nativeLang/czech.xml
 -->
 <NotepadPlus>
-	<Native-Langue name="Čeština" filename="czech.xml" version="8.9.8.1">
+	<Native-Langue name="Čeština" filename="czech.xml" version="8.9.9.1">
 		<Menu>
 			<Main>
 				<!-- Main Menu Entries -->
@@ -1078,6 +1078,7 @@
 					<Item id="6245" name="Povolit virtuální prostor"/>
 					<Item id="6246" name="Přepínací režim pro příkaz sbalování/rozbalování aktuální úrovně (Ctrl+Alt+F)"/>
 					<Item id="6266" name="Zakázat drag&amp;&amp;drop přetahování vybraného textu"/>
+					<Item id="6280" name="Povolit zalamování textu pro každý dokument (výchozí nastavení)"/>
 					<Item id="6651" name="Indikátor aktuálního řádku"/>
 					<Item id="6652" name="Žádný"/>
 					<Item id="6653" name="Zvýrazněné pozadí"/>
@@ -1648,6 +1649,7 @@ Z bezpečnostních důvodů musí být nejprve ověřena jeho integrita. Pokud c
 K tomu může dojít, pokud symbolické odkazy na adresáře odkazují na nadřazené složky nebo vytvářejí cyklické odkazy.
 
 Pokračujte pouze tehdy, pokud rozumíte rizikům."/>
+			<UnPin2Sort title="Dotaz ohledně řazení karet" message="Připnuté soubory nelze seřadit. Chcete nejprve odepnout všechny připnuté soubory?"/>
 		</MessageBox>
 		
 		<ClipboardHistory>
@@ -1795,6 +1797,7 @@ Hledat ve všech souborech, ale rekurzivně vynechat všechny složky log nebo l
 *.* !\\log*+"/><!-- HowToReproduce: Tip of mouse hovered on "Filters" label in "Find in Files" section of Find dialog. -->
 			<find-in-files-select-folder value="Vyberte složku, kde chcete vyhledávat"/><!-- HowToReproduce: Search > Find in Files > [...] -->
 			<find-in-files-dir-from-active-doc-tip value="Vyplní políčko &quot;Adresář:&quot; podle aktivního dokumentu."/><!-- HowToReproduce: Search > Find in Files > [<<] -->
+			<find-highlight-mode-tip value="Během zadávání zvýrazňovat v aktivním dokumentu všechny výskyty aktuálně hledaného výrazu"/>
 			<find-status-top-reached value="Vyhledávání: Dosažen začátek dokumentu, nalezen první výskyt zdola."/>
 			<find-status-end-reached value="Vyhledávání: Dosažen konec dokumentu, nalezen první výskyt shora."/>
 			<find-status-replaceinfiles-1-replaced value="Nahrazování v souborech: 1 výskyt nahrazen"/>

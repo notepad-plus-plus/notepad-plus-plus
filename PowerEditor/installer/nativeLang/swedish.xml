@@ -51,12 +51,12 @@ Translation note:
 					<Item subMenuId="search-copyStyledText" name="Kopiera stilsatt te&amp;xt"/>
 					<Item subMenuId="search-bookmark" name="&amp;Bokmärken"/>
 					<Item subMenuId="view-currentFileIn" name="&amp;Visa aktuell fil i"/>
-					<Item subMenuId="view-showSymbol" name="V&amp;isa symbol"/>
+					<Item subMenuId="view-showSymbol" name="Visa &amp;symbol"/>
 					<Item subMenuId="view-zoom" name="&amp;Zooma"/>
 					<Item subMenuId="view-moveCloneDocument" name="&amp;Flytta/klona aktuellt dokument"/>
-					<Item subMenuId="view-tab" name="F&amp;lik"/>
-					<Item subMenuId="view-collapseLevel" name="Minimera nivå"/>
-					<Item subMenuId="view-uncollapseLevel" name="Expandera nivå"/>
+					<Item subMenuId="view-tab" name="Fl&amp;ik"/>
+					<Item subMenuId="view-collapseLevel" name="Fäll ihop nivå"/>
+					<Item subMenuId="view-uncollapseLevel" name="Fäll ut nivå"/>
 					<Item subMenuId="view-project" name="Projekt"/>
 					<Item subMenuId="encoding-characterSets" name="Teckenuppsättning"/>
 					<Item subMenuId="encoding-arabic" name="Arabisk"/>
@@ -94,8 +94,8 @@ Translation note:
 					<Item id="41025" name="Mapp som arbets&amp;yta"/>
 					<Item id="41003" name="S&amp;täng"/>
 					<Item id="41004" name="Stän&amp;g alla"/>
-					<Item id="41005" name="Stäng alla FÖRUTOM det aktuella dokumentet"/>
-					<Item id="41026" name="Stäng alla FÖRUTOM de fästa dokumenten"/>
+					<Item id="41005" name="Stäng alla utom det aktuella dokumentet"/>
+					<Item id="41026" name="Stäng alla utom de fästa dokumenten"/>
 					<Item id="41009" name="Stäng alla åt vänster"/>
 					<Item id="41018" name="Stäng alla åt höger"/>
 					<Item id="41024" name="Stäng alla oförändrade"/>
@@ -107,7 +107,7 @@ Translation note:
 					<Item id="41011" name="A&amp;vsluta"/>
 					<Item id="41012" name="&amp;Ladda session..."/>
 					<Item id="41013" name="S&amp;para session..."/>
-					<Item id="41014" name="&amp;Återställ från disk"/>
+					<Item id="41014" name="Läs in på nytt från &amp;disk"/>
 					<Item id="41015" name="Spara en &amp;kopia som..."/>
 					<Item id="41016" name="&amp;Flytta till papperskorgen"/>
 					<Item id="41017" name="B&amp;yt namn..."/>
@@ -150,17 +150,17 @@ Translation note:
 					<Item id="42065" name="Sortera rader som decimaltal (punkt) stigande"/>
 					<Item id="42066" name="Sortera rader som decimaltal (punkt) fallande"/>
 					<Item id="42083" name="Omvänd radordning"/>
-					<Item id="42078" name="Kasta om radordning slumpartat"/>
+					<Item id="42078" name="Slumpa radordningen"/>
 					<Item id="42016" name="&amp;VERSALER"/>
 					<Item id="42017" name="&amp;gemener"/>
-					<Item id="42067" name="&amp;Inledande Versal I Varje Ord"/>
-					<Item id="42068" name="Inledande Versal I Varje BLANDAT Ord"/>
-					<Item id="42069" name="&amp;Inledande versal i varje mening"/>
-					<Item id="42070" name="Inledande versal i varje BLANDAD mening"/>
+					<Item id="42067" name="Inledande versal i varje &amp;ord"/>
+					<Item id="42068" name="Inledande versal i varje ord (blandat)"/>
+					<Item id="42069" name="Inledande versal i varje &amp;mening"/>
+					<Item id="42070" name="Inledande versal i varje mening (blandat)"/>
 					<Item id="42071" name="&amp;iNVERTERA sKIFTLÄGE"/>
-					<Item id="42072" name="&amp;sLUmpmäSSiGt SkifTLÄge"/>
+					<Item id="42072" name="&amp;sLuMpMäSsIgT sKiFtLäGe"/>
 					<Item id="42073" name="Öppna fil"/>
-					<Item id="42074" name="Öppna innehållande mapp i utforskaren"/>
+					<Item id="42074" name="Öppna den innehållande mappen i Utforskaren"/>
 					<Item id="42106" name="Maskera markering █ (Skift: ●)"/>
 					<Item id="42075" name="Sök på internet"/>
 					<Item id="42076" name="Ändra sökmotor..."/>
@@ -233,7 +233,7 @@ Translation note:
 					<Item id="43050" name="Invertera bokmärken"/>
 					<Item id="43052" name="&amp;Hitta tecken i ett intervall..."/>
 					<Item id="43053" name="Markera allt mellan mat&amp;chande klamrar {} [] eller ()"/>
-					<Item id="43009" name="G&amp;å till matchande klamrar"/>
+					<Item id="43009" name="G&amp;å till matchande klammertecken"/>
 					<Item id="43010" name="S&amp;ök föregående"/>
 					<Item id="43011" name="Steg&amp;vis sökning..."/>
 					<Item id="43013" name="Sök &amp;i filer"/>
@@ -287,8 +287,8 @@ Translation note:
 					<Item id="43502" name="Stäng andra"/>
 					<Item id="43503" name="Kopiera markerade namn"/>
 					<Item id="43504" name="Kopiera markerade sökvägar"/>
-					<Item id="44009" name="&amp;Kantlöst fönsterläge"/>
-					<Item id="44010" name="Minimera alla"/>
+					<Item id="44009" name="Kantlöst fönster&amp;läge"/>
+					<Item id="44010" name="Fäll ihop alla"/>
 					<Item id="44011" name="&amp;Distraktionsfritt läge"/>
 					<Item id="44019" name="Visa alla tecken"/>
 					<Item id="44020" name="Visa hjälplinjer för indrag"/>
@@ -298,12 +298,12 @@ Translation note:
 					<Item id="44025" name="Visa blanksteg och tabb"/>
 					<Item id="44026" name="Visa radslut"/>
 					<Item id="44027" name="&amp;Synkronisera över vyer"/>
-					<Item id="44029" name="Expandera alla"/>
-					<Item id="44030" name="Minimera aktuell nivå"/>
-					<Item id="44031" name="Expandera aktuell nivå"/>
+					<Item id="44029" name="Fäll ut alla"/>
+					<Item id="44030" name="Fäll ihop aktuell nivå"/>
+					<Item id="44031" name="Fäll ut aktuell nivå"/>
 					<Item id="44049" name="Sa&amp;mmanfattning..."/>
-					<Item id="44080" name="D&amp;okumentvy"/>
-					<Item id="44070" name="Dokument&amp;lista"/>
+					<Item id="44080" name="Dok&amp;umentvy"/>
+					<Item id="44070" name="D&amp;okumentlista"/>
 					<Item id="44084" name="Fu&amp;nktionslista"/>
 					<Item id="44085" name="Mapp som arbetsyta"/>
 					<Item id="44086" name="Flik nr. 1"/>
@@ -336,7 +336,7 @@ Translation note:
 					<Item id="44035" name="S&amp;ynkronisera vertikal rullning"/>
 					<Item id="44036" name="Synkronisera horisontell rullnin&amp;g"/>
 					<Item id="44041" name="Visa radbrytningssymbol"/>
-					<Item id="44072" name="Fokusera på nästa &amp;vy"/>
+					<Item id="44072" name="Fokusera &amp;på nästa vy"/>
 					<Item id="44081" name="Projektpanel nr. &amp;1"/>
 					<Item id="44082" name="Projektpanel nr. &amp;2"/>
 					<Item id="44083" name="Projektpanel nr. &amp;3"/>
@@ -737,22 +737,22 @@ Translation note:
 					<Item id="44102" name="Visa aktuell fil i &amp;Edge"/>
 					<Item id="50003" name="Byt till föregående dokument"/>
 					<Item id="50004" name="Byt till nästa dokument"/>
-					<Item id="44051" name="Minimera nivå 1"/>
-					<Item id="44052" name="Minimera nivå 2"/>
-					<Item id="44053" name="Minimera nivå 3"/>
-					<Item id="44054" name="Minimera nivå 4"/>
-					<Item id="44055" name="Minimera nivå 5"/>
-					<Item id="44056" name="Minimera nivå 6"/>
-					<Item id="44057" name="Minimera nivå 7"/>
-					<Item id="44058" name="Minimera nivå 8"/>
-					<Item id="44061" name="Expandera nivå 1"/>
-					<Item id="44062" name="Expandera nivå 2"/>
-					<Item id="44063" name="Expandera nivå 3"/>
-					<Item id="44064" name="Expandera nivå 4"/>
-					<Item id="44065" name="Expandera nivå 5"/>
-					<Item id="44066" name="Expandera nivå 6"/>
-					<Item id="44067" name="Expandera nivå 7"/>
-					<Item id="44068" name="Expandera nivå 8"/>
+					<Item id="44051" name="Fäll ihop nivå 1"/>
+					<Item id="44052" name="Fäll ihop nivå 2"/>
+					<Item id="44053" name="Fäll ihop nivå 3"/>
+					<Item id="44054" name="Fäll ihop nivå 4"/>
+					<Item id="44055" name="Fäll ihop nivå 5"/>
+					<Item id="44056" name="Fäll ihop nivå 6"/>
+					<Item id="44057" name="Fäll ihop nivå 7"/>
+					<Item id="44058" name="Fäll ihop nivå 8"/>
+					<Item id="44061" name="Fäll ut nivå 1"/>
+					<Item id="44062" name="Fäll ut nivå 2"/>
+					<Item id="44063" name="Fäll ut nivå 3"/>
+					<Item id="44064" name="Fäll ut nivå 4"/>
+					<Item id="44065" name="Fäll ut nivå 5"/>
+					<Item id="44066" name="Fäll ut nivå 6"/>
+					<Item id="44067" name="Fäll ut nivå 7"/>
+					<Item id="44068" name="Fäll ut nivå 8"/>
 					<Item id="44081" name="Visa/dölj projektpanel nr. 1"/>
 					<Item id="44082" name="Visa/dölj projektpanel nr. 2"/>
 					<Item id="44083" name="Visa/dölj projektpanel nr. 3"/>
@@ -1699,8 +1699,8 @@ Fortsätt endast om du förstår riskerna."/>
 		<FolderAsWorkspace>
 			<PanelTitle name="Mapp som arbetsyta"/>
 			<SelectFolderFromBrowserString name="Välj en mapp att lägga till i panelen &quot;Mapp som arbetsyta&quot;"/>
-			<ExpandAllFoldersTip name="Expandera alla"/>
-			<CollapseAllFoldersTip name="Minimera alla"/>
+			<ExpandAllFoldersTip name="Fäll ut alla"/>
+			<CollapseAllFoldersTip name="Fäll ihop alla"/>
 			<LocateCurrentFileTip name="Hitta aktuell fil"/>
 			<Menu>
 				<Item id="3511" name="Ta bort"/>
@@ -1832,8 +1832,8 @@ Sök i alla filer men exkludera mapparna &quot;log&quot; eller &quot;logs&quot; 
 Texten som klistrades in i detta fält innehåller osynliga tecken (kanske radslut). De kommer att följa med i söktexten (eller ersättningstexten) om du fortsätter utan att radera dem."/>
 			<finder-find-in-finder value="Sök i detta sökresultat..."/>
 			<finder-close-this value="Stäng denna sökning"/>
-			<finder-collapse-all value="Minimera alla"/>
-			<finder-uncollapse-all value="Expandera alla"/>
+			<finder-collapse-all value="Fäll ihop alla"/>
+			<finder-uncollapse-all value="Fäll ut alla"/>
 			<finder-copy value="Kopiera markerad(e) rad(er)"/>
 			<finder-copy-selected-paths value="Kopiera markerad(e) sökväg(ar)"/>
 			<finder-clear-all value="Rensa alla"/>

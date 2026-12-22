@@ -770,7 +770,7 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 
 		case NPPM_INTERNAL_DOCORDERCHANGED :
 		{
-			if (_pDocumentListPanel)
+			if (wParam == TRUE && _pDocumentListPanel)
 			{
 				_pDocumentListPanel->updateTabOrder();
 			}
@@ -1346,7 +1346,7 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 				for (size_t i = 0; i < _mainDocTab.nbItem() && j < nbFileNames; ++i)
 				{
 					BufferID id = _mainDocTab.getBufferByIndex(i);
-					Buffer * buf = MainFileManager.getBufferByID(id);
+					const Buffer* buf = FileManager::getBufferByID(id);
 					lstrcpy(fileNames[j++], buf->getFullPathName());
 				}
 			}
@@ -1356,7 +1356,7 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 				for (size_t i = 0; i < _subDocTab.nbItem() && j < nbFileNames; ++i)
 				{
 					BufferID id = _subDocTab.getBufferByIndex(i);
-					Buffer * buf = MainFileManager.getBufferByID(id);
+					const Buffer* buf = FileManager::getBufferByID(id);
 					lstrcpy(fileNames[j++], buf->getFullPathName());
 				}
 			}
@@ -1371,12 +1371,28 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 			TaskListInfo * tli = reinterpret_cast<TaskListInfo *>(wParam);
 			getTaskListInfo(tli);
 
-			if (lParam != 0)
+			if (lParam == TRUE) // for document list
 			{
-				for (size_t idx = 0; idx < tli->_openedDocInfoList.size(); ++idx)
+				auto& odiList = tli->_openedDocInfoList;
+				if (odiList.front()._iView != MAIN_VIEW) // main view items should always be first
 				{
-					if (tli->_openedDocInfoList[idx]._iView == currentView() &&
-						tli->_openedDocInfoList[idx]._docIndex == _pDocTab->getCurrentTabIndex())
+					const auto boundary = std::find_if(odiList.begin(), odiList.end(),
+						[](const OpenedDocInfo& odi) { return odi._iView == MAIN_VIEW; });
+
+					std::rotate(odiList.begin(), boundary, odiList.end());
+				}
+
+				// pinned items should be first
+				std::ranges::stable_partition(
+					odiList,
+					[](void* bufID) { return static_cast<Buffer*>(bufID)->isPinned(); },
+					&OpenedDocInfo::_bufID
+				);
+
+				for (size_t idx = 0; idx < odiList.size(); ++idx)
+				{
+					if (odiList[idx]._iView == currentView()
+						&& odiList[idx]._docIndex == _pDocTab->getCurrentTabIndex())
 					{
 						tli->_currentIndex = static_cast<int>(idx);
 						break;
@@ -4022,7 +4038,7 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 					BufferID id = pTabView->getBufferByIndex(i);
 					if (id != BUFFER_INVALID)
 					{
-						Buffer* buf = MainFileManager.getBufferByID(id);
+						Buffer* buf = FileManager::getBufferByID(id);
 						if (buf != nullptr)
 							buf->refreshCompactFileName();
 					}
@@ -4534,7 +4550,7 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 			{
 				for (size_t i = 0, len = pTab[v]->nbItem(); i < len; ++i)
 				{
-					pBuf = MainFileManager.getBufferByID(pTab[v]->getBufferByIndex(i));
+					pBuf = FileManager::getBufferByID(pTab[v]->getBufferByIndex(i));
 
 					if (pBuf->getLangType() == L_SQL)
 					{
@@ -4664,7 +4680,7 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 						}
 						activateBuffer(_pDocTab->getBufferByIndex(_pDocTab->getCurrentTabIndex()), currentView());
 
-						::SendMessage(_pDocTab->getHParent(), NPPM_INTERNAL_DOCORDERCHANGED, 0, _pDocTab->getCurrentTabIndex());
+						::SendMessage(_pDocTab->getHParent(), NPPM_INTERNAL_DOCORDERCHANGED, TRUE, _pDocTab->getCurrentTabIndex());
 
 						break;
 					}

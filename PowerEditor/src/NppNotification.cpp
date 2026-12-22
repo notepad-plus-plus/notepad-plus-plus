@@ -929,16 +929,16 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 			if (_mainDocTab.getHSelf() == notification->nmhdr.hwndFrom)
 			{
 				if (!isPinned)
-					_mainDocTab.tabToStart(index);
+					_mainDocTab.tabToStart(index, false);
 				else
-					_mainDocTab.tabToEnd(index);
+					_mainDocTab.tabToEnd(index, false);
 			}
 			else if (_subDocTab.getHSelf() == notification->nmhdr.hwndFrom)
 			{
 				if (!isPinned)
-					_subDocTab.tabToStart(index);
+					_subDocTab.tabToStart(index, false);
 				else
-					_subDocTab.tabToEnd(index);
+					_subDocTab.tabToEnd(index, false);
 			}
 			else
 				return FALSE;
@@ -947,7 +947,7 @@ BOOL Notepad_plus::notify(SCNotification *notification)
 
 			if(_pDocumentListPanel != nullptr)
 			{
-				_pDocumentListPanel->setItemIconStatus(bufferToBePinned);
+				_pDocumentListPanel->reload();
 			}
 
 			break;

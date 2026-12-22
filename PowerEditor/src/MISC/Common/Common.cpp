@@ -2214,6 +2214,7 @@ struct GetAttrExParamResult
 
 static DWORD WINAPI getFileAttributesExWorker(void* data)
 {
+	::SetThreadErrorMode(::GetThreadErrorMode() | SEM_FAILCRITICALERRORS, nullptr); // suppress possible system error messageboxes
 	GetAttrExParamResult* inAndOut = static_cast<GetAttrExParamResult*>(data);
 	::SetLastError(NO_ERROR);
 	inAndOut->_result = ::GetFileAttributesExW(inAndOut->_filePath.c_str(), GetFileExInfoStandard, &(inAndOut->_attributes));

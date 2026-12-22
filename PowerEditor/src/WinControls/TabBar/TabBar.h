@@ -163,8 +163,8 @@ public :
 	static void setColour(COLORREF colour2Set, tabColourIndex i, DPIManagerV2* pDPIManager);
 	virtual int getIndividualTabColourId(int tabIndex) = 0;
 
-	void tabToStart(int index = -1);
-	void tabToEnd(int index = -1);
+	void tabToStart(int index = -1, bool updateDocListOrder = true);
+	void tabToEnd(int index = -1, bool updateDocListOrder = true);
 
 	void setCloseBtnImageList();
 	void setPinBtnImageList();

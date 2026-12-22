@@ -21,7 +21,6 @@
 
 #include <commctrl.h>
 
-#include <algorithm>
 #include <memory>
 #include <stdexcept>
 #include <string>
@@ -177,21 +176,6 @@ void VerticalFileSwitcherListView::initList()
 	::SendMessage(nppHwnd, WM_GETTASKLISTINFO, reinterpret_cast<WPARAM>(&taskListInfo), TRUE);
 
 	auto& odiList = taskListInfo._openedDocInfoList;
-
-	if (odiList.front()._iView != MAIN_VIEW) // main view items should always be first
-	{
-		const auto boundary = std::find_if(odiList.begin(), odiList.end(),
-			[](const OpenedDocInfo& odi) { return odi._iView == MAIN_VIEW; });
-
-		std::rotate(odiList.begin(), boundary, odiList.end());
-	}
-
-	// pinned items should be first
-	std::ranges::stable_partition(
-		odiList,
-		[](void* bufID) { return static_cast<Buffer*>(bufID)->isPinned(); },
-		&OpenedDocInfo::_bufID
-	);
 
 	const size_t len = odiList.size();
 	_items.reserve(len);

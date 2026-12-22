@@ -484,7 +484,7 @@ void TabBarPlus::setColour(COLORREF colour2Set, tabColourIndex i, DPIManagerV2* 
 	triggerOwnerDrawTabbar(pDPIManager);
 }
 
-void TabBarPlus::tabToStart(int index)
+void TabBarPlus::tabToStart(int index, bool updateDocListOrder)
 {
 	if (index < 0 || index >= static_cast<int>(_nbItem))
 		index = getCurrentTabIndex();
@@ -499,11 +499,11 @@ void TabBarPlus::tabToStart(int index)
 			break;
 		}
 	}
-	::SendMessage(_hParent, NPPM_INTERNAL_DOCORDERCHANGED, 0, i);
+	::SendMessage(_hParent, NPPM_INTERNAL_DOCORDERCHANGED, updateDocListOrder ? TRUE : FALSE, i);
 	setActiveTab(i);
 }
 
-void TabBarPlus::tabToEnd(int index)
+void TabBarPlus::tabToEnd(int index, bool updateDocListOrder)
 {
 	if (index < 0 || index >= static_cast<int>(_nbItem))
 		index = getCurrentTabIndex();
@@ -516,7 +516,7 @@ void TabBarPlus::tabToEnd(int index)
 		if (!exchangeTabItemData(i, j, false))
 			break;
 	}
-	::SendMessage(_hParent, NPPM_INTERNAL_DOCORDERCHANGED, 0, i);
+	::SendMessage(_hParent, NPPM_INTERNAL_DOCORDERCHANGED, updateDocListOrder ? TRUE : FALSE, i);
 	setActiveTab(i);
 }
 
@@ -1127,7 +1127,7 @@ LRESULT TabBarPlus::runProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lPara
 					_isDragging = false;
 				}
 
-				::SendMessage(_hParent, NPPM_INTERNAL_DOCORDERCHANGED, 0, currentTabOn);
+				::SendMessage(_hParent, NPPM_INTERNAL_DOCORDERCHANGED, TRUE, currentTabOn);
 				notify(_isDraggingInside?TCN_TABDROPPED:TCN_TABDROPPEDOUTSIDE, currentTabOn);
 				return 0;
 			}
@@ -1958,7 +1958,7 @@ bool TabBarPlus::exchangeTabItemData(int oldTab, int newTab, bool setToActive/* 
 		// Tell Notepad_plus to notifiy plugins that a D&D operation was done (so doc index has been changed)
 		if (!_isDragging)
 		{
-			::SendMessage(_hParent, NPPM_INTERNAL_DOCORDERCHANGED, 0, oldTab);
+			::SendMessage(_hParent, NPPM_INTERNAL_DOCORDERCHANGED, TRUE, oldTab);
 		}
 
 		// 2. set to focus

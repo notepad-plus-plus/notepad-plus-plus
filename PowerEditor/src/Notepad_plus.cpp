@@ -5234,7 +5234,11 @@ void Notepad_plus::docGotoAnotherEditView(FileTransferMode mode)
 	if (buf->isPinned())
 	{
 		buf->setPinned(false);
-		_pDocTab->tabToStart();
+		_pDocTab->tabToStart(-1, false);
+		if (mode == TransferClone)
+		{
+			_pNonDocTab->tabToStart(-1, false);
+		}
 		buf->setPinned(true);
 	}
 
@@ -5245,8 +5249,7 @@ void Notepad_plus::docGotoAnotherEditView(FileTransferMode mode)
 
 	if (_pDocumentListPanel != nullptr)
 	{
-		_pDocumentListPanel->setItemIconStatus(buf);
-		_pDocumentListPanel->setItemColor(buf);
+		_pDocumentListPanel->reload();
 	}
 }
 

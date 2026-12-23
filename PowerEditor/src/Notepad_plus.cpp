@@ -6930,6 +6930,8 @@ void Notepad_plus::notifyBufferChanged(Buffer * buffer, int mask)
 					{
 						// buffer in Notepad++ is not synchronized anymore with the file on disk
 						buffer->setUnsync(true);
+						// we need the backup system (if periodic snapshots is ON, we are now in a similar situation as with the unsaved newxxx tabs)
+						buffer->setModifiedStatus(true); // ensures a possible snapshot creation later
 					}
 				}
 				break;

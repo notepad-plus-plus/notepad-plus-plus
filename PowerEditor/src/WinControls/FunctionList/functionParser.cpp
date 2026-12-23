@@ -585,7 +585,7 @@ void FunctionZoneParser::classParse(
 	const std::string& /*classStructName*/
 )
 {
-	if (begin >= end)
+	if (begin >= end || _rangeExpr.empty())
 		return;
 
 	static constexpr int flags = SCFIND_REGEXP | SCFIND_POSIX | SCFIND_REGEXP_DOTMATCHESNL;

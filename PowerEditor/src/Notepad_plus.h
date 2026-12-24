@@ -496,7 +496,7 @@ private:
 		return (_activeView == MAIN_VIEW ? &_subEditView : &_mainEditView);
 	}
 
-	void docGotoAnotherEditView(FileTransferMode mode);	//TransferMode
+	void docGotoAnotherEditView(FileTransferMode mode, bool movingMultipleTabs = false);	//TransferMode
 	void docOpenInNewInstance(FileTransferMode mode, const POINT* pos = nullptr);
 
 	void loadBufferIntoView(BufferID id, int whichOne, bool dontClose = false);		//Doesn't _activate_ the buffer

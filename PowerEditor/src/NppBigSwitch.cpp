@@ -1018,9 +1018,17 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 				HWND hMain = _mainEditView.getHSelf(), hSec = _subEditView.getHSelf();
 				HWND hFocus = reinterpret_cast<HWND>(lParam);
 				if (hMain == hFocus)
+				{
 					switchEditViewTo(MAIN_VIEW);
+					checkClipboard();
+					checkUndoState();
+				}
 				else if (hSec == hFocus)
+				{
 					switchEditViewTo(SUB_VIEW);
+					checkClipboard();
+					checkUndoState();
+				}
 				else
 				{
 					//Other Scintilla, ignore

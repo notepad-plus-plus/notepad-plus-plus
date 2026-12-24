@@ -353,8 +353,16 @@ int getGhostTypingSpeedFromParam(ParamVector & params)
 	std::wstring speedStr;
 	if (!getParamValFromString(L"-qSpeed", params, speedStr))
 		return -1;
-	
-	int speed = std::stoi(speedStr, 0);
+
+	int speed = -1;
+	try {
+		speed = std::stoi(speedStr, 0);
+	}
+	catch (...)
+	{
+		return -1;
+	}
+
 	if (speed <= 0 || speed > 3)
 		return -1;
 

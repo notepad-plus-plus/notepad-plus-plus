@@ -1191,7 +1191,7 @@ NppXml::Element NativeLangSpeaker::searchDlgNode(NppXml::Element node, const cha
 		childNode;
 		childNode = NppXml::nextSibling(childNode))
 	{
-		dlgNode = searchDlgNode(childNode, dlgTagName);
+		dlgNode = NppXml::firstChildElement(childNode, dlgTagName);
 		if (dlgNode) return dlgNode;
 	}
 	return {};

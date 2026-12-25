@@ -49,7 +49,6 @@ public:
 	virtual void init(HINSTANCE hInst, HWND hParent, UINT_PTR listViewID, HIMAGELIST hImaLst);
 	void destroy() override;
 	void initList();
-	BufferID getBufferInfoFromIndex(int index, int & view) const;
 	int newItem(BufferID bufferID, int iView);
 	int closeItem(BufferID bufferID, int iView);
 	void activateItem(BufferID bufferID, int iView);
@@ -57,7 +56,7 @@ public:
 	std::wstring getFullFilePath(size_t i) const;
 	void setItemColor(BufferID bufferID);
 	
-	void insertColumn(const wchar_t *name, int width, int index);
+	void insertColumn(const wchar_t* name, int width, int index, bool fixedWidth = false);
 	void resizeColumns(int totalWidth);
 	void deleteColumn(size_t i) {
 		ListView_DeleteColumn(_hSelf, i);
@@ -95,7 +94,7 @@ public:
 		return ListView_SetImageList(_hSelf, hImgLst, LVSIL_SMALL);
 	}
 
-	OpenedDocInfo* getOpenedDocInfo(size_t index) const {
+	[[nodiscard]] OpenedDocInfo* getOpenedDocInfo(size_t index) const {
 		LVITEM item{};
 		item.mask = LVIF_PARAM;
 		item.iItem = static_cast<int>(index);
@@ -103,8 +102,19 @@ public:
 		return _items.at(static_cast<size_t>(item.lParam))._odi.get();
 	}
 
-	int getDocColor(size_t index) const {
+	[[nodiscard]] int getDocColor(size_t index) const {
 		return getOpenedDocInfo(index)->_docColor;
+	}
+
+	[[nodiscard]] int isPinned(size_t index) const {
+		return static_cast<Buffer*>(getOpenedDocInfo(index)->_bufID)->isPinned();
+	}
+
+	bool setPinColImg(size_t index, int iCol) const;
+
+	[[nodiscard]] int geColCount() const noexcept {
+		HWND hHeader = ListView_GetHeader(_hSelf);
+		return (hHeader != nullptr) ? Header_GetItemCount(hHeader) : 0;
 	}
 
 protected:
@@ -153,7 +163,7 @@ protected:
 		}
 	};
 
-	std::vector<VFSItem> _items;
+	static std::vector<VFSItem> _items;
 
 	int _currentIndex = 0;
 

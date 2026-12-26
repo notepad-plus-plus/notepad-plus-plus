@@ -114,7 +114,7 @@ private :
 	void updateFontName();
 	void updateFontSize();
 	void updateUserKeywords();
-	void switchToTheme();
+	bool switchToTheme();
 	static void updateThemeName(const std::wstring& themeName);
 	void loadLangListFromNppParam();
 	void enableFontStyle(bool isEnable) const;

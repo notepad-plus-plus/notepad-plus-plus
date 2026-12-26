@@ -1197,7 +1197,8 @@ NppParameters::~NppParameters()
 
 bool NppParameters::reloadStylers(const wchar_t* stylePath)
 {
-	delete _pXmlUserStylerDoc._doc;
+	auto oldPath = _pXmlUserStylerDoc._path;
+	auto oldDoc = _pXmlUserStylerDoc._doc;
 
 	_pXmlUserStylerDoc._path = stylePath ? stylePath : _stylerPath.c_str();
 	_pXmlUserStylerDoc._doc = new NppXml::NewDocument();
@@ -1220,7 +1221,8 @@ bool NppParameters::reloadStylers(const wchar_t* stylePath)
 				_pXmlUserStylerDoc._path.c_str());
 		}
 		delete _pXmlUserStylerDoc._doc;
-		_pXmlUserStylerDoc._doc = nullptr;
+		_pXmlUserStylerDoc._doc = oldDoc;
+		_pXmlUserStylerDoc._path = oldPath;
 		return false;
 	}
 	_lexerStylerVect.clear();
@@ -1236,6 +1238,8 @@ bool NppParameters::reloadStylers(const wchar_t* stylePath)
 		if (root)
 			feedStylerArray(root);
 	}
+
+	delete oldDoc;
 	return true;
 }
 

@@ -911,7 +911,7 @@ void WordStyleDlg::updateFontStyleStatus(fontStyleType whitchStyle)
 	}
 }
 
-void WordStyleDlg::switchToTheme()
+bool WordStyleDlg::switchToTheme()
 {
 	auto iSel = ::SendMessage(_hSwitch2ThemeCombo, CB_GETCURSEL, 0, 0);
 
@@ -940,16 +940,32 @@ void WordStyleDlg::switchToTheme()
 		if ( mb_response == IDYES )
 			(NppParameters::getInstance()).writeStyles(_lsArray, _globalStyles);
 	}
-	nppParamInst.reloadStylers(_themeName.c_str());
+
+	if (!nppParamInst.reloadStylers(_themeName.c_str()))
+	{
+		_themeName = prevThemeName;
+		for (size_t i = 0; i < themeSwitcher.size(); ++i)
+		{
+			if (themeSwitcher.getElementFromIndex(i).second == prevThemeName)
+			{
+				::SendMessage(_hSwitch2ThemeCombo, CB_SETCURSEL, i, 0);
+				break;
+			}
+		}
+		return false;
+	}
 
 	loadLangListFromNppParam();
 	_restoreInvalid = true;
 
+	return true;;
 }
 
 void WordStyleDlg::applyCurrentSelectedThemeAndUpdateUI()
 {
-	switchToTheme();
+	if (!switchToTheme())
+		return;
+
 	setVisualFromStyleList();
 	notifyDataModified();
 	_isThemeDirty = false;

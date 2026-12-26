@@ -1257,17 +1257,19 @@ bool NppParameters::reloadLang()
 			return false;
 	}
 
-	delete _pXmlNativeLangDoc;
+	auto oldDoc = _pXmlNativeLangDoc;
 
 	_pXmlNativeLangDoc = new NppXml::NewDocument();
 	const bool loadOkay = NppXml::loadFileNativeLang(_pXmlNativeLangDoc, nativeLangPath.c_str());
 	if (!loadOkay)
 	{
 		delete _pXmlNativeLangDoc;
-		_pXmlNativeLangDoc = nullptr;
+		_pXmlNativeLangDoc = oldDoc;
 		return false;
 	}
-	return loadOkay;
+
+	delete oldDoc;
+	return true;
 }
 
 std::wstring NppParameters::getSpecialFolderLocation(int folderKind)

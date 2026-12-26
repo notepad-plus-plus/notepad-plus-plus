@@ -3301,9 +3301,9 @@ bool FindReplaceDlg::processReplace(const wchar_t *txt2find, const wchar_t *txt2
 				{
 					int stringSizeReplace = lstrlen(txt2replace);
 					wchar_t *pText2ReplaceExtended = new wchar_t[stringSizeReplace + 1];
-					Searching::convertExtendedToString(txt2replace, pText2ReplaceExtended, stringSizeReplace);
+					stringSizeReplace = Searching::convertExtendedToString(txt2replace, pText2ReplaceExtended, stringSizeReplace);
 
-					replacedLen = (*_ppEditView)->replaceTarget(pText2ReplaceExtended);
+					replacedLen = (*_ppEditView)->replaceTarget(pText2ReplaceExtended, -1, -1, stringSizeReplace);
 
 					delete[] pText2ReplaceExtended;
 				}
@@ -3764,7 +3764,7 @@ int FindReplaceDlg::processRange(ProcessOperation op, FindReplaceInfo& findRepla
 				if (isRegExp)
 					replacedLength = pEditView->replaceTargetRegExMode(pTextReplace);
 				else
-					replacedLength = pEditView->replaceTarget(pTextReplace);
+					replacedLength = pEditView->replaceTarget(pTextReplace, -1, -1, static_cast<int>(stringSizeReplace));
 
 				replaceDelta = replacedLength - foundTextLen;
 				break;

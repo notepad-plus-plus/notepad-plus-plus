@@ -21,6 +21,7 @@
 
 #include <shlwapi.h>
 
+#include <cstdio>
 #include <cstdlib>
 #include <cwchar>
 #include <memory>
@@ -341,8 +342,7 @@ intptr_t CALLBACK WordStyleDlg::run_dlgProc(UINT Message, WPARAM wParam, LPARAM 
 							NppParameters& nppParamInst = NppParameters::getInstance();
 							if (_restoreInvalid)
 							{
-								wstring str(nppParamInst.getNppGUI()._themeName);
-								nppParamInst.reloadStylers(str.c_str());
+								nppParamInst.reloadStylers(nppParamInst.getNppGUI()._themeName.c_str());
 								loadLangListFromNppParam();
 							}
 
@@ -359,6 +359,12 @@ intptr_t CALLBACK WordStyleDlg::run_dlgProc(UINT Message, WPARAM wParam, LPARAM 
 								globalStyles = _globalStyles = _gstyles2restored;
 								lsArray = _lsArray = _styles2restored;
 							}
+
+							// restore _themeName, changed by:
+							// WM_COMMAND + CBN_SELCHANGE + IDC_SWITCH2THEME_COMBO
+							//     -> applyCurrentSelectedThemeAndUpdateUI()
+							//         -> switchToTheme()
+							_themeName = nppParamInst.getNppGUI()._themeName;
 
 							restoreGlobalOverrideValues();
 							nppParamInst.initTabCustomColors();
@@ -915,12 +921,11 @@ bool WordStyleDlg::switchToTheme()
 {
 	auto iSel = ::SendMessage(_hSwitch2ThemeCombo, CB_GETCURSEL, 0, 0);
 
-	wstring prevThemeName(_themeName);
-	_themeName.clear();
+	const std::wstring prevThemeName = _themeName;
 
 	NppParameters& nppParamInst = NppParameters::getInstance();
 	ThemeSwitcher & themeSwitcher = nppParamInst.getThemeSwitcher();
-	pair<wstring, wstring> & themeInfo = themeSwitcher.getElementFromIndex(iSel);
+	const std::pair<std::wstring, std::wstring>& themeInfo = themeSwitcher.getElementFromIndex(iSel);
 	_themeName = themeInfo.second;
 
 	if (_isThemeDirty)

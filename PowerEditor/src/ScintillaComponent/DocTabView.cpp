@@ -185,33 +185,31 @@ void DocTabView::bufferUpdated(const Buffer* buffer, int mask)
 	}
 
 	//We must make space for the added ampersand characters.
-	wchar_t encodedLabel[2 * MAX_PATH] = { '\0' };
+	std::wstring encodedLabel;
 
 	if (mask & BufferChangeFilename)
 	{
-		tie.mask |= TCIF_TEXT;
-		tie.pszText = encodedLabel;
+		const wchar_t* in = buffer->getCompactFileName();
 
+		//This code will read in one character at a time and duplicate every first ampersand(&).
+		//ex. If input is "test & test && test &&&" then output will be "test && test &&& test &&&&".
+		//Tab's caption must be encoded like this because otherwise tab control would make tab too small or too big for the text.
+		while (*in != 0)
 		{
-			const wchar_t* in = buffer->getCompactFileName();
-			wchar_t* out = encodedLabel;
-
-			//This code will read in one character at a time and duplicate every first ampersand(&).
-			//ex. If input is "test & test && test &&&" then output will be "test && test &&& test &&&&".
-			//Tab's caption must be encoded like this because otherwise tab control would make tab too small or too big for the text.
-
-			while (*in != 0)
 			if (*in == '&')
 			{
-				*out++ = '&';
-				*out++ = '&';
+				encodedLabel += L"&&";
 				while (*(++in) == '&')
-					*out++ = '&';
+					encodedLabel += L'&';
 			}
 			else
-				*out++ = *in++;
-			*out = '\0';
+			{
+				encodedLabel += *in++;
+			}
 		}
+
+		tie.mask |= TCIF_TEXT;
+		tie.pszText = encodedLabel.data();
 	}
 
 	::SendMessage(_hSelf, TCM_SETITEM, index, reinterpret_cast<LPARAM>(&tie));

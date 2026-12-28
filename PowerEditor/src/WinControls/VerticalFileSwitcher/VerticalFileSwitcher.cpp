@@ -57,8 +57,8 @@ static int CALLBACK ListViewCompareProc(LPARAM lParam1, LPARAM lParam2, LPARAM l
 	wchar_t str1[MAX_PATH] = { '\0' };
 	wchar_t str2[MAX_PATH] = { '\0' };
 
-	ListView_GetItemText(sortData->hListView, lParam1, sortData->columnIndex, str1, sizeof(str1));
-	ListView_GetItemText(sortData->hListView, lParam2, sortData->columnIndex, str2, sizeof(str2));
+	ListView_GetItemText(sortData->hListView, lParam1, sortData->columnIndex, str1, _countof(str1));
+	ListView_GetItemText(sortData->hListView, lParam2, sortData->columnIndex, str2, _countof(str2));
 
 	int result = lstrcmp(str1, str2);
 

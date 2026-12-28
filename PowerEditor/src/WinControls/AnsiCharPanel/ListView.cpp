@@ -252,7 +252,7 @@ size_t ListView::findAlphabeticalOrderPos(const std::wstring& string2Cmp, SortDi
 	for (size_t i = 0; i < itemCount; ++i)
 	{
 		wchar_t str[MAX_PATH] = { '\0' };
-		ListView_GetItemText(_hSelf, i, 0, str, sizeof(str));
+		ListView_GetItemText(_hSelf, i, 0, str, _countof(str));
 
 		const int res = string2Cmp.compare(str);
 

@@ -66,8 +66,14 @@ static void convertTo(wchar_t* dest, const wchar_t* toConvert, const wchar_t* pr
 {
 	bool inGroup = false;
 	size_t index = std::wcslen(dest);
+
+	// room for separator + 2 prefix characters + terminator
+	if (index + 3 > max_char)
+		return;
+
 	if (index > 0)
 		dest[index++] = ' ';
+
 	dest[index++] = prefix[0];
 	dest[index++] = prefix[1];
 
@@ -86,7 +92,7 @@ static void convertTo(wchar_t* dest, const wchar_t* toConvert, const wchar_t* pr
 			++i;    // skip space
 		}
 
-		if (inGroup && toConvert[i - 1] == ')' && toConvert[i - 2] == ')')
+		if (inGroup && i >= 2 && toConvert[i - 1] == ')' && toConvert[i - 2] == ')')
 		{
 			inGroup = false;
 		}

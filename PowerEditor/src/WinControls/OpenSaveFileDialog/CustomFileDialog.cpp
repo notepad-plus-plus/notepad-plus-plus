@@ -390,6 +390,8 @@ public:
 
 	const wstring& getLastUsedFolder() const { return _lastUsedFolder; }
 
+	bool getOpenCopyAfterSave() const { return _openCopyAfterSave; }
+
 private:
 	FileDialogEventHandler(const FileDialogEventHandler&) = delete;
 	FileDialogEventHandler& operator=(const FileDialogEventHandler&) = delete;
@@ -520,6 +522,7 @@ private:
 	{
 		if (!_dialog)
 			return;
+		_openCopyAfterSave = _isSaveAsCopy && ((GetKeyState(VK_SHIFT) & 0x8000) != 0);
 		// Get the entered name.
 		wstring fileName = getDialogFileName(_dialog);
 		expandEnv(fileName);
@@ -711,6 +714,7 @@ private:
 	UINT _lastSelectedType = 0;  // Last selected non-wildcard file type.
 	UINT _wildcardType = 0;  // Wildcard *.* file type index (usually 1).
 	bool _isSaveAsCopy = false;
+	bool _openCopyAfterSave = false;
 	bool _isImeComposing = false;  // True while an IME composes text in the file name edit box.
 };
 std::unordered_map<HWND, FileDialogEventHandler*> FileDialogEventHandler::s_handleMap;
@@ -876,7 +880,7 @@ public:
 			hr = _dialog->Show(_hwndOwner);
 			okPressed = SUCCEEDED(hr);
 
-			if (((_savingAsCopyInfo & SAVE_AS_COPY_DLG) != 0) && okPressed && ((GetKeyState(VK_SHIFT) & 0x8000) != 0))
+			if (((_savingAsCopyInfo & SAVE_AS_COPY_DLG) != 0) && okPressed && _events->getOpenCopyAfterSave())
 			{
 				_savingAsCopyInfo |= SAVE_AS_COPY_OPEN;
 			}

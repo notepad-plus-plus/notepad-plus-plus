@@ -3976,7 +3976,7 @@ void Notepad_plus::maintainIndentation(wchar_t ch)
 				_pEditView->execute(SCI_SETSEARCHFLAGS, SCFIND_REGEXP | SCFIND_POSIX);
 				_pEditView->execute(SCI_SETTARGETRANGE, startPos2, endPos2);
 
-				const char braceExpr[] = "[ \t]*\\{.*";
+				const char braceExpr[] = "\\{[ \t]*(//.*)?$";
 
 				intptr_t posFound = _pEditView->execute(SCI_SEARCHINTARGET, strlen(braceExpr), reinterpret_cast<LPARAM>(braceExpr));
 				if (posFound >= 0)

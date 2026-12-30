@@ -5068,6 +5068,8 @@ int Notepad_plus::switchEditViewTo(int gid)
 	}
 
 	notifyBufferActivated(_pEditView->getCurrentBufferID(), currentView());
+	checkClipboard();
+	checkUndoState();
 	return oldView;
 }
 

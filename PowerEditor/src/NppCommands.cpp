@@ -33,6 +33,7 @@
 #include <Scintilla.h>
 
 #include "Common.h"
+#include "DockingDlgInterface.h"
 #include "DocTabView.h"
 #include "EncodingMapper.h"
 #include "FindReplaceDlg.h"
@@ -49,10 +50,13 @@
 #include "ShortcutMapper.h"
 #include "SortLocale.h"
 #include "Sorters.h"
+#include "Splitter.h"
 #include "SplitterContainer.h"
+#include "StaticDialog.h"
 #include "TabBar.h"
 #include "TaskListDlg.h"
 #include "UserDefineDialog.h"
+#include "UserDefineResource.h"
 #include "VerticalFileSwitcher.h"
 #include "Window.h"
 #include "WindowsDlg.h"
@@ -386,7 +390,7 @@ void Notepad_plus::command(int id)
 				std::vector<Buffer*> buffers;
 				auto files = _pDocumentListPanel->getSelectedFiles(false);
 				for (auto&& sel : files)
-					buffers.push_back(MainFileManager.getBufferByID(sel._bufID));
+					buffers.push_back(FileManager::getBufferByID(sel._bufID));
 				buf2Clipboard(buffers, id == IDM_DOCLIST_COPYPATHS, _pDocumentListPanel->getHSelf());
 			}
 			break;
@@ -1438,7 +1442,7 @@ void Notepad_plus::command(int id)
 			::SendMessage(_pDocTab->getHSelf(), TCM_SETCURSEL, newTabIndex, 0);
 
 			// Notify plugins that the document order has changed
-			::SendMessage(_pDocTab->getHParent(), NPPM_INTERNAL_DOCORDERCHANGED, 0, newTabIndex);
+			::SendMessage(_pDocTab->getHParent(), NPPM_INTERNAL_DOCORDERCHANGED, TRUE, newTabIndex);
 		}
 		break;
 
@@ -1548,7 +1552,7 @@ void Notepad_plus::command(int id)
 					for (size_t i = 0, len = docTab->nbItem(); i < len; ++i)
 					{
 						BufferID bufID = docTab->getBufferByIndex(i);
-						Buffer* buf = MainFileManager.getBufferByID(bufID);
+						Buffer* buf = FileManager::getBufferByID(bufID);
 						// Don't add duplicates because a buffer might be cloned in other view.
 						if (docTabs.size() < 2 || std::find(buffers.begin(), buffers.end(), buf) == buffers.end())
 							buffers.push_back(buf);
@@ -4260,7 +4264,7 @@ void Notepad_plus::command(int id)
 			restoreMinimizeDialogs();
 
 			BufferID bufferID = _pEditView->getCurrentBufferID();
-			Buffer * buf = MainFileManager.getBufferByID(bufferID);
+			const Buffer* buf = FileManager::getBufferByID(bufferID);
 			if (!buf->isUntitled() || buf->docLength() != 0)
 			{
 				fileNew();

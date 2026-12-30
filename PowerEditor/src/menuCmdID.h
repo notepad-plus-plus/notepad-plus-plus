@@ -409,6 +409,7 @@
     #define    IDM_VIEW_LOAD_IN_NEW_INSTANCE     10004
     #define    IDM_VIEW_GOTO_START               10005
     #define    IDM_VIEW_GOTO_END                 10006
+    #define    IDM_VIEW_MOVE_ALL_TO_OTHER_VIEW   10007
 
 #define    IDM_FORMAT    (IDM + 5000)
     #define    IDM_FORMAT_TODOS             (IDM_FORMAT + 1)

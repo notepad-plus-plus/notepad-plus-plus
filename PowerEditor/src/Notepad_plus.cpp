@@ -2823,6 +2823,7 @@ void Notepad_plus::checkDocState()
 	}
 
 	enableCommand(IDM_VIEW_GOTO_ANOTHER_VIEW, !curBuf->isInaccessible(), MENU);
+	enableCommand(IDM_VIEW_MOVE_ALL_TO_OTHER_VIEW, bothActive(), MENU);
 	enableCommand(IDM_VIEW_CLONE_TO_ANOTHER_VIEW, !curBuf->isInaccessible(), MENU);
 	enableCommand(IDM_VIEW_GOTO_NEW_INSTANCE, !curBuf->isInaccessible() && !curBuf->isDirty() && !curBuf->isUntitled(), MENU);
 	enableCommand(IDM_VIEW_LOAD_IN_NEW_INSTANCE, !curBuf->isInaccessible() && !curBuf->isDirty() && !curBuf->isUntitled(), MENU);
@@ -5166,7 +5167,7 @@ void Notepad_plus::docOpenInNewInstance(FileTransferMode mode, const POINT* pos)
 	}
 }
 
-void Notepad_plus::docGotoAnotherEditView(FileTransferMode mode)
+void Notepad_plus::docGotoAnotherEditView(FileTransferMode mode, bool movingMultipleTabs)
 {
 	// Test if it's only doc to transfer on the hidden view
 	// If so then do nothing
@@ -5208,7 +5209,14 @@ void Notepad_plus::docGotoAnotherEditView(FileTransferMode mode)
 		_pEditView->saveCurrentPos();	//allow copying of position
 		buf->setPosition(buf->getPosition(_pEditView), _pNonEditView);
 		_pNonEditView->restoreCurrentPosPreStep();	//set position
-		activateBuffer(current, viewToGo);
+		if (!movingMultipleTabs)
+			activateBuffer(current, viewToGo);
+	}
+
+	if (movingMultipleTabs)	// No monitoring. I hardly use it.
+	{
+		doClose(current, currentView());
+		return;
 	}
 
 	//Open the view if it was hidden

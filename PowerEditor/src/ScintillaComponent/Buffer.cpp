@@ -1126,7 +1126,9 @@ bool FileManager::reloadBuffer(BufferID id)
 	char* data = new char[blockSize + 8]; // +8 for incomplete multibyte char
 
 	buf->_canNotify = false;	//disable notify during file load, we don't want dirty status to be triggered
-	bool res = loadFileData(doc, fileSize, buf->getFullPathName(), data, &unicodeConvertor, loadedFileFormat);
+	// Preserve the undo history if the user has enabled "undo after file reload"
+	const bool purgeUndoBuffer = !NppParameters::getInstance().getSVP()._doUndoAfterReload;
+	bool res = loadFileData(doc, fileSize, buf->getFullPathName(), data, &unicodeConvertor, loadedFileFormat, purgeUndoBuffer);
 	buf->_canNotify = true;
 
 	delete[] data;
@@ -2125,7 +2127,7 @@ LangType FileManager::detectLanguageFromTextBeginning(const unsigned char *data,
 	return L_TEXT;
 }
 
-bool FileManager::loadFileData(Document doc, int64_t fileSize, const wchar_t * filename, char* data, Utf8_16_Read * unicodeConvertor, LoadedFileFormat& fileFormat)
+bool FileManager::loadFileData(Document doc, int64_t fileSize, const wchar_t * filename, char* data, Utf8_16_Read * unicodeConvertor, LoadedFileFormat& fileFormat, bool purgeUndoBuffer)
 {
 	// Check file size firstly
 	// size/6 is the normal room Scintilla keeps for editing, but here we limit it to 1MiB when loading (maybe we want to load big files without editing them too much)
@@ -2201,8 +2203,13 @@ bool FileManager::loadFileData(Document doc, int64_t fileSize, const wchar_t * f
 	{
 		_pscratchTilla->execute(SCI_SETREADONLY, false);
 	}
+	// When the undo history must be preserved (undo after file reload), group the clear+fill
+	// into a single undoable action instead of purging the undo buffer.
+	if (!purgeUndoBuffer)
+		_pscratchTilla->execute(SCI_BEGINUNDOACTION);
 	_pscratchTilla->execute(SCI_CLEARALL);
-	_pscratchTilla->execute(SCI_SETUNDOCOLLECTION, false); // disable undocollection while loading a file
+	if (purgeUndoBuffer)
+		_pscratchTilla->execute(SCI_SETUNDOCOLLECTION, false); // disable undocollection while loading a file
 
 
 	if (fileFormat._language < L_EXTERNAL)
@@ -2301,7 +2308,10 @@ bool FileManager::loadFileData(Document doc, int64_t fileSize, const wchar_t * f
 	}
 
 
-	_pscratchTilla->execute(SCI_EMPTYUNDOBUFFER);
+	if (purgeUndoBuffer)
+		_pscratchTilla->execute(SCI_EMPTYUNDOBUFFER);
+	else
+		_pscratchTilla->execute(SCI_ENDUNDOACTION);
 	_pscratchTilla->execute(SCI_SETSAVEPOINT);
 	_pscratchTilla->execute(SCI_SETUNDOCOLLECTION, true);
 

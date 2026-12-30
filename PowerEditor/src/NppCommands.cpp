@@ -4603,6 +4603,63 @@ void Notepad_plus::command(int id)
 			case IDM_FORMAT_TODOS  :
 			case IDM_FORMAT_TOUNIX :
 			case IDM_FORMAT_TOMAC  :
+			// Encoding conversion commands (Encoding menu: top-level, character sets, and "Convert to")
+			case IDM_FORMAT_ANSI :
+			case IDM_FORMAT_AS_UTF_8 :
+			case IDM_FORMAT_UTF_8 :
+			case IDM_FORMAT_UTF_16BE :
+			case IDM_FORMAT_UTF_16LE :
+			case IDM_FORMAT_CONV2_ANSI :
+			case IDM_FORMAT_CONV2_AS_UTF_8 :
+			case IDM_FORMAT_CONV2_UTF_8 :
+			case IDM_FORMAT_CONV2_UTF_16BE :
+			case IDM_FORMAT_CONV2_UTF_16LE :
+			case IDM_FORMAT_WIN_1250 :
+			case IDM_FORMAT_WIN_1251 :
+			case IDM_FORMAT_WIN_1252 :
+			case IDM_FORMAT_WIN_1253 :
+			case IDM_FORMAT_WIN_1254 :
+			case IDM_FORMAT_WIN_1255 :
+			case IDM_FORMAT_WIN_1256 :
+			case IDM_FORMAT_WIN_1257 :
+			case IDM_FORMAT_WIN_1258 :
+			case IDM_FORMAT_ISO_8859_1  :
+			case IDM_FORMAT_ISO_8859_2  :
+			case IDM_FORMAT_ISO_8859_3  :
+			case IDM_FORMAT_ISO_8859_4  :
+			case IDM_FORMAT_ISO_8859_5  :
+			case IDM_FORMAT_ISO_8859_6  :
+			case IDM_FORMAT_ISO_8859_7  :
+			case IDM_FORMAT_ISO_8859_8  :
+			case IDM_FORMAT_ISO_8859_9  :
+			case IDM_FORMAT_ISO_8859_13 :
+			case IDM_FORMAT_ISO_8859_14 :
+			case IDM_FORMAT_ISO_8859_15 :
+			case IDM_FORMAT_DOS_437 :
+			case IDM_FORMAT_DOS_720 :
+			case IDM_FORMAT_DOS_737 :
+			case IDM_FORMAT_DOS_775 :
+			case IDM_FORMAT_DOS_850 :
+			case IDM_FORMAT_DOS_852 :
+			case IDM_FORMAT_DOS_855 :
+			case IDM_FORMAT_DOS_857 :
+			case IDM_FORMAT_DOS_858 :
+			case IDM_FORMAT_DOS_860 :
+			case IDM_FORMAT_DOS_861 :
+			case IDM_FORMAT_DOS_862 :
+			case IDM_FORMAT_DOS_863 :
+			case IDM_FORMAT_DOS_865 :
+			case IDM_FORMAT_DOS_866 :
+			case IDM_FORMAT_DOS_869 :
+			case IDM_FORMAT_BIG5 :
+			case IDM_FORMAT_GB2312 :
+			case IDM_FORMAT_SHIFT_JIS :
+			case IDM_FORMAT_KOREAN_WIN :
+			case IDM_FORMAT_EUC_KR :
+			case IDM_FORMAT_TIS_620 :
+			case IDM_FORMAT_MAC_CYRILLIC :
+			case IDM_FORMAT_KOI8U_CYRILLIC :
+			case IDM_FORMAT_KOI8R_CYRILLIC :
 			case IDM_VIEW_IN_FIREFOX :
 			case IDM_VIEW_IN_CHROME  :
 			case IDM_VIEW_IN_EDGE    :

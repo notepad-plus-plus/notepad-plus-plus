@@ -28,12 +28,39 @@
 #include "Parameters.h"
 #include "resource.h"
 
+static LRESULT CALLBACK FlexIntPasteProc(HWND hWnd, UINT msg, WPARAM wp, LPARAM lp, UINT_PTR id, DWORD_PTR)
+{
+	switch (msg)
+	{
+		case WM_PASTE:
+		{
+			std::wstring s = strFromClipboard();
+
+			// find the first digit in the string
+			s.erase(s.begin(), std::find_if(s.begin(), s.end(), ::iswdigit));
+			s.erase(std::find_if_not(s.begin(), s.end(), ::iswdigit), s.end());
+
+			// replace the input with the digit or empty value
+			::SendMessageW(hWnd, EM_REPLACESEL, TRUE, reinterpret_cast<LPARAM>(s.c_str()));
+			return 0;
+		}
+
+		case WM_NCDESTROY:
+			::RemoveWindowSubclass(hWnd, FlexIntPasteProc, id);
+	}
+
+	return ::DefSubclassProc(hWnd, msg, wp, lp);
+}
+
 intptr_t CALLBACK GoToLineDlg::run_dlgProc(UINT message, WPARAM wParam, LPARAM lParam)
 {
 	switch (message)
 	{
 		case WM_INITDIALOG:
 		{
+			// intercept Windows messages to the ID_GOLINE_EDIT input
+			::SetWindowSubclass(::GetDlgItem(_hSelf, ID_GOLINE_EDIT), FlexIntPasteProc, 1, 0);
+
 			NppDarkMode::autoSubclassAndThemeChildControls(_hSelf);
 
 			setChecked(IDC_RADIO_GOTOLINE);

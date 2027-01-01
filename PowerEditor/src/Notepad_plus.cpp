@@ -4364,6 +4364,14 @@ void Notepad_plus::setTitle()
 	Buffer * buf = _pEditView->getCurrentBuffer();
 
 	wstring result = L"";
+
+	wstring tbPre = nppParams.getTitleBarPre();
+	if (!tbPre.empty())
+	{
+		result += tbPre;
+		result += L" - ";
+	}
+
 	if (buf->isDirty())
 	{
 		result += L"*";

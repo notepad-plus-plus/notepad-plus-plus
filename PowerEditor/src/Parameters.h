@@ -1773,6 +1773,12 @@ public:
 
 	const std::wstring& getTitleBarAdd() const { return _titleBarAdditional; }
 
+	void setTitleBarPre(const std::wstring& titlePre) {
+		_titleBarPrefix = titlePre;
+	}
+
+	const std::wstring& getTitleBarPre() const { return _titleBarPrefix; }
+
 	std::wstring static getSpecialFolderLocation(int folderKind);
 
 	void setUdlXmlDirtyFromIndex(size_t i);
@@ -1864,6 +1870,7 @@ private:
 
 	std::wstring _cmdSettingsDir;
 	std::wstring _titleBarAdditional;
+	std::wstring _titleBarPrefix;
 
 	std::wstring _loadedSessionFullFilePath;
 

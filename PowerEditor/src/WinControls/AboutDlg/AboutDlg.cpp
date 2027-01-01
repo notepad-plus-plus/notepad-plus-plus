@@ -711,7 +711,8 @@ notepad++ [--help] [-multiInst] [-noPlugin] [-lLanguage] [-udl=\"My UDL Name\"]\
 [-alwaysOnTop] [-ro] [-fullReadOnly] [-fullReadOnlySavingForbidden] [-openSession] [-r]\r\n\
 [-qn=\"Easter egg name\" | -qt=\"a text to display.\" | -qf=\"D:\\my quote.txt\"]\r\n\
 [-qSpeed1|2|3] [-quickPrint] [-settingsDir=\"d:\\your settings dir\\\"]\r\n\
-[-openFoldersAsWorkspace]  [-titleAdd=\"additional title bar text\"]\r\n\
+[-openFoldersAsWorkspace]\r\n\
+[-titleAdd=\"postfix title bar text\"] [-titlePrefix=\"prefix title bar text\"]\r\n\
 [filePath]\r\n\
 \r\n\
 --help: This help message\r\n\
@@ -744,7 +745,8 @@ notepad++ [--help] [-multiInst] [-noPlugin] [-lLanguage] [-udl=\"My UDL Name\"]\
 -quickPrint: Print the file given as argument then quit Notepad++\r\n\
 -settingsDir=\"d:\\your settings dir\\\": Override the default settings dir\r\n\
 -openFoldersAsWorkspace: open filePath of folder(s) as workspace\r\n\
--titleAdd=\"string\": add string to Notepad++ title bar\r\n\
+-titleAdd=\"string\": add string to end of Notepad++ title bar\r\n\
+-titlePrefix=\"string\": prefix string to beginning of Notepad++ title bar\r\n\
 filePath: file or folder name to open (absolute or relative path name)\r\n\
 ";
 

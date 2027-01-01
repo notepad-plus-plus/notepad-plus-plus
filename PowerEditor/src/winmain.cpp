@@ -388,6 +388,7 @@ const wchar_t FLAG_NOTEPAD_COMPATIBILITY[] = L"-notepadStyleCmdline";
 const wchar_t FLAG_OPEN_FOLDERS_AS_WORKSPACE[] = L"-openFoldersAsWorkspace";
 const wchar_t FLAG_SETTINGS_DIR[] = L"-settingsDir=";
 const wchar_t FLAG_TITLEBAR_ADD[] = L"-titleAdd=";
+const wchar_t FLAG_TITLEBAR_PREFIX[] = L"-titlePrefix=";
 const wchar_t FLAG_APPLY_UDL[] = L"-udl=";
 const wchar_t FLAG_PLUGIN_MESSAGE[] = L"-pluginMessage=";
 const wchar_t FLAG_MONITOR_FILES[] = L"-monitor";
@@ -845,6 +846,19 @@ int WINAPI wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE /*hPrevInstance
 			}
 		}
 		nppParameters.setTitleBarAdd(titleBarAdditional);
+	}
+
+	std::wstring titleBarPrefix;
+	if (getParamValFromString(FLAG_TITLEBAR_PREFIX, params, titleBarPrefix))
+	{
+		if (titleBarPrefix.length() >= 2)
+		{
+			if (titleBarPrefix.front() == '"' && titleBarPrefix.back() == '"')
+			{
+				titleBarPrefix = titleBarPrefix.substr(1, titleBarPrefix.length() - 2);
+			}
+		}
+		nppParameters.setTitleBarPre(titleBarPrefix);
 	}
 
 	std::wstring udlName;
